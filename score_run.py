@@ -102,6 +102,8 @@ def main(argv=None):
             track, scans, safety, recoveries, estimates, final_map = read_bag(run / "bag", args.namespace)
         except ImportError as error:
             print(f"score: no ROS 2 for the bag ({error}); event metrics only", file=sys.stderr)
+        except RuntimeError as error:  # e.g. a bag that was not closed cleanly
+            print(f"score: bag unreadable ({error}); event metrics only", file=sys.stderr)
     meta["truth"] = bool(track)
     metrics = score(world, events, track, scans, safety, recoveries, meta=meta, estimates=estimates,
                     final_map=final_map if meta.get("map") == "slam" else None)

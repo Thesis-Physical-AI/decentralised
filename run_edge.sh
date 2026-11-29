@@ -41,7 +41,13 @@ namespace="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["ro
 pids=()
 cleanup() {
   for pid in "${pids[@]}"; do kill -INT -- "-$pid" 2>/dev/null; done
-  sleep 3
+  # Give the process groups (the bag recorder in particular: it must finalise the file) up to 20 s to exit.
+  for _ in $(seq 40); do
+    alive=0
+    for pid in "${pids[@]}"; do kill -0 -- "-$pid" 2>/dev/null && alive=1; done
+    ((alive)) || break
+    sleep 0.5
+  done
   for pid in "${pids[@]}"; do kill -TERM -- "-$pid" 2>/dev/null; done
 }
 trap cleanup EXIT

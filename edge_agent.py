@@ -23,7 +23,8 @@ parser.add_argument("--world", default=os.path.join(HERE, "sim", "worlds", "one_
 parser.add_argument("--mission", default=os.path.join(HERE, "missions", "demo_one_room.json"))
 parser.add_argument("--dispatch", help="validated central dispatch JSON; overrides --mission")
 parser.add_argument("--plan-revision", type=int, default=0)
-parser.add_argument("--step-timeout-s", type=float, default=120.0)
+parser.add_argument("--step-timeout-s", type=float, default=None,
+                    help="time budget per step (default 120 s; 300 s with --map slam, where steps explore)")
 parser.add_argument("--namespace", default=None, help="robot namespace (default: the world's robot id)")
 parser.add_argument("--nav", choices=["nav2", "simple"], default="nav2",
                     help="nav2: Nav2 actions; simple: the straight-line baseline navigator over cmd_vel")
@@ -50,6 +51,8 @@ parser.add_argument("--second-view-m", type=float, default=None,
                          "(default 0.35 with --nav nav2 and the VLM, else off)")
 parser.add_argument("--ready-timeout", type=float, default=180.0, help="seconds to wait for the robot and Nav2")
 args = parser.parse_args()
+if args.step_timeout_s is None:
+    args.step_timeout_s = 300.0 if args.map == "slam" else 120.0
 if args.session_dir and not args.dispatch:
     parser.error("--session-dir requires --dispatch")
 if args.feed_hz < 1.0:

@@ -37,15 +37,27 @@ controller_server:
       stateful: true
       xy_goal_tolerance: 0.15
       yaw_goal_tolerance: 0.25
+    # Rotation Shim + Regulated Pure Pursuit. The shim turns in place to the path heading when a new path
+    # starts and to the goal heading once inside the xy tolerance; RPP only follows the path (no pivoting of its
+    # own). RPP pivoting near the goal made the robot rock: a goal ~0.15 m away has a bearing that swings with
+    # every centimetre the trot gait shifts while turning, so the turn direction kept flipping.
     FollowPath:
-      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      plugin: "nav2_rotation_shim_controller::RotationShimController"
+      primary_controller: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      angular_dist_threshold: 0.785
+      angular_disengage_threshold: 0.3
+      forward_sampling_distance: 0.5
+      rotate_to_heading_angular_vel: 0.8
+      max_angular_accel: 2.0
+      simulate_ahead_time: 1.0
+      rotate_to_goal_heading: true
+      closed_loop: true
       desired_linear_vel: 0.12
       lookahead_dist: 0.35
       min_lookahead_dist: 0.25
       max_lookahead_dist: 0.6
       lookahead_time: 1.5
       use_velocity_scaled_lookahead_dist: false
-      rotate_to_heading_angular_vel: 0.8
       transform_tolerance: 0.2
       min_approach_linear_velocity: 0.08  # the trot gait barely moves below ~0.06 m/s
       approach_velocity_scaling_dist: 0.4
@@ -55,10 +67,9 @@ controller_server:
       use_cost_regulated_linear_velocity_scaling: false
       regulated_linear_scaling_min_radius: 0.6
       regulated_linear_scaling_min_speed: 0.08
-      use_rotate_to_heading: true
+      use_rotate_to_heading: false  # the shim does all in-place turning
       rotate_to_heading_min_angle: 0.6
       allow_reversing: false
-      max_angular_accel: 2.0
       max_robot_pose_search_dist: 10.0
 
 local_costmap:
