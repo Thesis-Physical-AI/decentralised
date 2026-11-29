@@ -3,6 +3,7 @@
 #   1. Isaac Sim host (sim/sim_host.py)        - the robot "hardware"
 #   2. Nav2 (+ map server or slam_toolbox), RViz, rosbag   (ros/puppy_nav/launch/nav.launch.py)
 #   3. the edge agent (edge_agent.py)          - runs the dispatch steps, writes results.json
+#   4. the scorer (score_run.py)               - after the run: metrics.json from events + bag + world
 #
 #   ./run_edge.sh --dispatch missions/dispatch_one_room.json --world sim/worlds/one_room.json \
 #                 --perceiver ground_truth --nav nav2 --map world [--headless] [--no-rviz] [--no-bag]
@@ -73,4 +74,11 @@ python3 "$HERE/edge_agent.py" --world "$world" --out "$out" --nav "$nav" --map "
   --namespace "$namespace" "${agent_args[@]}"
 code=$?
 echo "edge: agent exited with $code"
+
+# Stop the robot side first so the bag is closed, then score the run (scoring may read sim truth).
+cleanup; pids=()
+if [[ -f "$out/events.jsonl" ]]; then
+  python3 "$HERE/score_run.py" --run "$out" --world "$world" --namespace "$namespace" \
+    || echo "edge: scoring failed (the run itself is unaffected)"
+fi
 exit $code

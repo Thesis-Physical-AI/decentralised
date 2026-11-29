@@ -47,7 +47,9 @@ def vlm_perceiver(url, threshold=None, thresholds_file=None):
 
 
 def format_event(event):
-    """One human-readable line (or a few) for an executor event."""
+    """One human-readable line (or a few) for an executor event; None for events not worth printing."""
+    if event["event"] in ("step_start", "step_end"):  # the runner prints its own step line
+        return None
     if event["event"] == "answer" and event["question"] == "analyze":
         pad = " " * 22
         text = (f"see #{event['frame_id']} \"{event['phrase']}\": action={event['action']} "
@@ -87,7 +89,9 @@ class EventLog:
         event = {"sim_t": round(self.now(), 2), "plan_revision": self.revision, **event}
         self._file.write(json.dumps(event) + "\n")
         self._file.flush()
-        print(format_event(event), flush=True)
+        line = format_event(event)
+        if line is not None:
+            print(line, flush=True)
 
     def close(self):
         self._file.close()
@@ -102,6 +106,8 @@ class MissionRunner:
 
     def execute_and_record(self, step):
         wall, sim_t0 = time.perf_counter(), self.robot.now()
+        on_event = getattr(self.executor, "on_event", None) or (lambda event: None)
+        on_event({"step_id": step.step_id, "event": "step_start", "instruction": step.instruction})
         result = self.executor.execute(step, self.robot_id)
         pose = self.robot.odom()
         record = {"step_id": step.step_id, "instruction": step.instruction, **result.to_dict(),
@@ -110,6 +116,10 @@ class MissionRunner:
                   "end_pose": [round(pose.x, 3), round(pose.y, 3), round(pose.yaw, 3)],
                   "perception_queries": self.executor.trace.queries, "live_feed": self.executor.feed_stats}
         self.records.append(record)
+        on_event({"step_id": step.step_id, "event": "step_end", "instruction": step.instruction,
+                  "status": result.status, "reason_code": result.reason_code, "reason": result.reason,
+                  "sim_seconds": record["sim_seconds"], "wall_seconds": record["wall_seconds"],
+                  "end_pose": record["end_pose"]})
         line = f"{result.status}" + (f"/{result.reason_code}" if result.reason_code else "")
         print(f"[{step.step_id}] {step.instruction:32s} {line:28s} {result.reason}  "
               f"(sim {record['sim_seconds']} s, {len(self.executor.trace.queries)} queries)", flush=True)
