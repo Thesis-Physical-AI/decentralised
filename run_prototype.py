@@ -25,9 +25,7 @@ Managed runs exit 2 for HALTED/PENDING, 0 for SUCCEEDED; legacy demo behavior is
 import argparse
 import json
 import os
-import time
 from datetime import datetime
-from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 parser = argparse.ArgumentParser()
@@ -71,31 +69,13 @@ from isaacsim import SimulationApp  # noqa: E402
 
 simulation_app = SimulationApp({"headless": args.headless})
 
-from puppy_agent.contracts import SUCCEEDED, StepAssignment  # noqa: E402
 from puppy_agent.execution import ExecutionManager  # noqa: E402
-from puppy_agent.session import ExecutionSession, Mailbox, write_json  # noqa: E402
 from puppy_agent.executor import ExecutorConfig, StepExecutor  # noqa: E402
 from puppy_agent.navigation import SimpleNavigator  # noqa: E402
-from puppy_agent.perception import GroundTruthPerceiver, VlmPerceiver  # noqa: E402
+from puppy_agent.perception import GroundTruthPerceiver  # noqa: E402
+from puppy_agent.runner import EventLog, MissionRunner, run_session, vlm_perceiver  # noqa: E402
 from puppy_agent.semantic_map import SemanticMap  # noqa: E402
 from sim.puppy_sim import CAMERA_HFOV, PuppySim  # noqa: E402
-
-
-# p_yes thresholds per model and image-splitting setting, calibrated on the 120-image benchmark set
-# (docs/ONBOARD_VLM.md): small models put most probability on "no", so 0.5 is the wrong cut-off.
-# Picked by the server's model; models not listed fall back to 0.5.
-THRESHOLDS = {
-    "SmolVLM-256M-Instruct-int8__split0": {"visible": 0.1715, "near": 0.5451},
-    "SmolVLM-256M-Instruct__split0": {"visible": 0.0102, "near": 0.0353},
-    "SmolVLM-256M-Instruct__split1": {"visible": 0.0108, "near": 0.2969},
-    "SmolVLM-500M-Instruct-int8__split0": {"visible": 0.151, "near": 0.2632},
-    "SmolVLM-500M-Instruct__split0": {"visible": 0.0151, "near": 0.3203},
-    "SmolVLM-500M-Instruct__split1": {"visible": 0.0031, "near": 0.0943},
-    "SmolVLM-Instruct__split0": {"visible": 0.4217, "near": 0.4183},
-    "SmolVLM-Instruct__split1": {"visible": 0.7071, "near": 0.5255},
-    "SmolVLM2-256M-Video-Instruct__split0": {"visible": 0.0664, "near": 0.0656},
-    "SmolVLM2-500M-Video-Instruct__split0": {"visible": 0.6478, "near": 0.5831},
-}
 
 
 def main():
@@ -114,19 +94,7 @@ def main():
 
     sim = PuppySim(simulation_app, world, args.usd)
     if args.perceiver == "vlm":
-        perceiver = VlmPerceiver(args.vlm_url)
-        server = perceiver.health()
-        key = f"{server['model']}{'-int8' if server.get('quantize') else ''}__split{int(server.get('image_splitting', 0))}"
-        calibrated = THRESHOLDS.get(key, {})
-        if args.vlm_thresholds:
-            with open(args.vlm_thresholds, encoding="utf-8") as f:
-                calibrated = json.load(f).get(key, {})
-        visible = args.vlm_threshold if args.vlm_threshold is not None else calibrated.get("visible", 0.5)
-        near = args.vlm_threshold if args.vlm_threshold is not None else calibrated.get("near", 0.5)
-        perceiver = VlmPerceiver(args.vlm_url, threshold=visible, near_threshold=near)
-        print(f"VLM server: {server['model']} profile={server.get('profile')} thresholds visible={visible:.4g} "
-              f"near={near:.4g} ({'calibrated: ' + key if calibrated and args.vlm_threshold is None else 'manual/default'})",
-              flush=True)
+        perceiver = vlm_perceiver(args.vlm_url, args.vlm_threshold, args.vlm_thresholds)
     else:
         perceiver = GroundTruthPerceiver(sim.locate, sim.camera_pose, hfov_rad=CAMERA_HFOV)
 
@@ -139,137 +107,36 @@ def main():
             Image.fromarray(image).save(os.path.join(out, f"{image_count[0]:03d}_{step_id}_{entity}_{label}.png"))
             image_count[0] += 1
 
-    current_revision = [args.plan_revision]
-    events = open(os.path.join(out, "events.jsonl"), "w", encoding="utf-8")
-
-    def log_event(event):
-        event = {"sim_t": round(sim.now(), 2), "plan_revision": current_revision[0], **event}
-        events.write(json.dumps(event) + "\n")
-        events.flush()
-        if event["event"] == "answer" and event["question"] == "analyze":
-            pad = " " * 22
-            text = (f"see #{event['frame_id']} \"{event['phrase']}\": action={event['action']} "
-                    f"visible={'yes' if event['visible'] else 'no'} where={event['where']} "
-                    f"near={'yes' if event['near'] else 'no'} blocked={'yes' if event['blocked'] else 'no'}  "
-                    f"({event['latency_s']} s, frame {event['age_s']} s old"
-                    + (f", {event['late_s']} s late" if event["late_s"] else "") + ")"
-                    + f"\n{pad}scene: {event['scene']}\n{pad}objects: {event['objects']}\n{pad}target: {event['target']}")
-        elif event["event"] == "feed":
-            text = (f"feed    {event['frames']} frames, {event['analyses']} analysed in {event['robot_seconds']} s robot time: "
-                    f"{event['frame_hz']} frames/s, {event['analysis_hz']} analyses/s, median latency "
-                    f"{event['median_latency_s']} s, {event['late']} late")
-            if event["analyses"] and event["analysis_hz"] < 1.0:
-                text += "  WARNING: below 1 analysis/s"
-        elif event["event"] == "command":
-            text = f"command {event['action']} -> {event['motion']} " + str(event.get("goal", event.get("angle_deg", event.get("distance_m", ""))))
-        elif event["event"] == "rejected":
-            text = f"reject  {event['action']}: {event['reason']}"
-        elif event["event"] == "answer":
-            answer = event.get("direction", event.get("visible", event.get("near")))
-            text = f"ask {event['question']:7s} \"{event['phrase']}\" -> {answer}  [{event['detail']}] ({event['latency_s']} s)"
-        elif event["event"] == "near_check":
-            text = f"near?   map distance {event['distance_m']} m -> {event['near']}"
-        else:
-            text = f"{event['event']:8s} goal {event['goal']}" + (f" (VLM said {event['from']})" if "from" in event else "")
-        print(f"    t={event['sim_t']:7.2f} {event['step_id']} {text}", flush=True)
-
+    events = EventLog(out, sim.now)
+    events.revision = args.plan_revision
     config = ExecutorConfig(approach=args.approach, near_source=args.near_source, camera_hfov_rad=CAMERA_HFOV,
                             max_queries={"map": 12, "visual": 60, "live": 1000}[args.approach],
                             feed_hz=args.feed_hz, feed_mode=args.feed_mode, open_tokens=args.open_tokens)
     executor = StepExecutor(sim, SimpleNavigator(sim), perceiver, SemanticMap.from_world(world),
                             camera=sim.capture, safety_check=sim.safety, config=config,
-                            on_query=save_image, on_event=log_event)
+                            on_query=save_image, on_event=events)
+    runner = MissionRunner(sim, executor, robot_id, out,
+                           meta={"perceiver": args.perceiver, "approach": args.approach,
+                                 "world": os.path.basename(args.world)})
 
-    records = []
-
-    def execute_and_record(step):
-        wall, sim_t0 = time.perf_counter(), sim.now()
-        result = executor.execute(step, robot_id)
-        pose = sim.odom()
-        record = {"step_id": step.step_id, "instruction": step.instruction, **result.to_dict(),
-                  "sim_seconds": round(sim.now() - sim_t0, 2), "wall_seconds": round(time.perf_counter() - wall, 2),
-                  "end_pose": [round(pose.x, 3), round(pose.y, 3), round(pose.yaw, 3)],
-                  "perception_queries": executor.trace.queries, "live_feed": executor.feed_stats}
-        records.append(record)
-        line = f"{result.status}" + (f"/{result.reason_code}" if result.reason_code else "")
-        print(f"[{step.step_id}] {step.instruction:32s} {line:28s} {result.reason}  "
-              f"(sim {record['sim_seconds']} s, {len(executor.trace.queries)} queries)", flush=True)
-
-        return result
-
-    def run_once(active_manager):
-        records.clear()
-        execution_report = None
-        if active_manager:
-            execution_report = active_manager.run({robot_id: execute_and_record})
-            recorded = {r["step_id"] for r in records}
-            records.extend(r for r in execution_report["steps"] if r["step_id"] not in recorded)
-        else:
-            status = {}
-            for raw in mission["steps"]:
-                step = StepAssignment.from_dict({"mission_id": mission["mission_id"],
-                                                 "plan_revision": mission.get("plan_revision", 0),
-                                                 "robot_id": robot_id, **raw})
-                blocked_by = [d for d in step.depends_on if status.get(d) != SUCCEEDED]
-                if blocked_by:
-                    status[step.step_id] = "NOT_DISPATCHED"
-                    records.append({"step_id": step.step_id, "instruction": step.instruction,
-                                    "status": "NOT_DISPATCHED",
-                                    "reason": f"dependencies not succeeded: {blocked_by}"})
-                    print(f"[{step.step_id}] NOT_DISPATCHED (waiting on {blocked_by})", flush=True)
-                    continue
-                status[step.step_id] = execute_and_record(step).status
-
-        summary = {"mission_id": mission["mission_id"], "perceiver": args.perceiver, "approach": args.approach,
-                   "world": os.path.basename(args.world), "steps": records}
-        if execution_report:
-            summary["execution"] = execution_report
-        write_json(Path(out) / "results.json", summary)
-        print(f"results: {os.path.join(out, 'results.json')}", flush=True)
-        return summary
-
-    summary = None
     if args.session_dir:
         import omni.timeline
         timeline = omni.timeline.get_timeline_interface()
-        mailbox = Mailbox(args.session_dir)
-        session = ExecutionSession(mission["mission_id"], revision=args.plan_revision,
-                                   timeout_s=args.step_timeout_s)
-        def measure_checkpoint():
-            timeline.pause()
+
+        def checkpoint():
             pose = sim.odom()
             return {"pose": [pose.x, pose.y, pose.yaw], "sim_time": sim.now(), "safety": sim.safety()}
-        mailbox.publish(session)
-        while simulation_app.is_running():
-            current_revision[0] = session.revision
-            start_pose = sim.odom()
-            summary = run_once(manager)
-            summary.update(session_id=session.session_id,
-                           start_pose=[start_pose.x, start_pose.y, start_pose.yaw])
-            sim.set_cmd_vel(0, 0)
-            timeline.pause()  # keep Kit responsive without advancing physics while awaiting a revision
-            pose = sim.odom()
-            session.idle(pose=[pose.x, pose.y, pose.yaw], sim_time=sim.now(), safety=sim.safety())
-            summary["checkpoint"] = session.state()
-            write_json(mailbox.root / "reports" / f"{session.revision}.json", summary)
-            write_json(Path(out) / "results.json", summary)
-            mailbox.publish(session)
-            deadline = time.monotonic() + args.session_idle_timeout
-            manager = None
-            while simulation_app.is_running() and session.phase == "IDLE":
-                manager = mailbox.next_command(session, measure_checkpoint)
-                if time.monotonic() > deadline:
-                    session.phase, session.token = "CLOSED", None
-                    mailbox.publish(session)
-                simulation_app.update()
-                time.sleep(.02)
-            if session.phase == "CLOSED" or manager is None:
-                break
-            timeline.play()
-        session.phase, session.token = "CLOSED", None
-        mailbox.publish(session)
+
+        def set_revision(revision):
+            events.revision = revision
+
+        summary = run_session(runner, manager, mission, args.session_dir, revision=args.plan_revision,
+                              timeout_s=args.step_timeout_s, idle_timeout_s=args.session_idle_timeout,
+                              checkpoint=checkpoint, pause=timeline.pause, resume=timeline.play,
+                              keep_alive=simulation_app.update, alive=simulation_app.is_running,
+                              on_revision=set_revision)
     else:
-        summary = run_once(manager)
+        summary = runner.run_once(manager, mission)
     events.close()
     execution_report = summary.get("execution") if summary else None
 

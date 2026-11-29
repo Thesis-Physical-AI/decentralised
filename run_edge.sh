@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Start the whole ROS 2 robot side for one mission and stop it when the edge agent finishes:
+#   1. Isaac Sim host (sim/sim_host.py)        - the robot "hardware"
+#   2. Nav2 (+ map server or slam_toolbox), RViz, rosbag   (ros/puppy_nav/launch/nav.launch.py)
+#   3. the edge agent (edge_agent.py)          - runs the dispatch steps, writes results.json
+#
+#   ./run_edge.sh --dispatch missions/dispatch_one_room.json --world sim/worlds/one_room.json \
+#                 --perceiver ground_truth --nav nav2 --map world [--headless] [--no-rviz] [--no-bag]
+#
+# Launcher options: --world FILE, --out DIR, --nav nav2|simple, --map world|slam, --headless,
+# --no-rviz, --no-bag, --odom-noise SIGMA. Every other option goes to edge_agent.py unchanged.
+# Exit code: the edge agent's (0 SUCCEEDED, 2 HALTED/PENDING).
+set -uo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ISAACSIM_PATH="${ISAACSIM_PATH:-$HERE/../isaacsim/_build/linux-x86_64/release}"
+
+world="$HERE/sim/worlds/one_room.json"; out=""; nav="nav2"; map="world"
+headless=""; rviz="true"; bag="true"; odom_noise="0"; agent_args=()
+while (($#)); do
+  case "$1" in
+    --world) world="$2"; shift 2 ;;
+    --out) out="$2"; shift 2 ;;
+    --nav) nav="$2"; shift 2 ;;
+    --map) map="$2"; shift 2 ;;
+    --headless) headless="--headless"; rviz="false"; shift ;;
+    --no-rviz) rviz="false"; shift ;;
+    --no-bag) bag="false"; shift ;;
+    --odom-noise) odom_noise="$2"; shift 2 ;;
+    *) agent_args+=("$1"); shift ;;
+  esac
+done
+out="${out:-$HERE/runs/$(date +%Y%m%d-%H%M%S)-edge-$nav}"
+mkdir -p "$out"
+world="$(realpath "$world")"
+
+set +u; source /opt/ros/jazzy/setup.bash; set -u
+export RMW_IMPLEMENTATION="${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}"
+namespace="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["robot"]["id"])' "$world")"
+
+pids=()
+cleanup() {
+  for pid in "${pids[@]}"; do kill -INT -- "-$pid" 2>/dev/null; done
+  sleep 3
+  for pid in "${pids[@]}"; do kill -TERM -- "-$pid" 2>/dev/null; done
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+
+map_frame="none"; map_yaml=""
+if [[ "$map" == "world" ]]; then
+  map_frame="world"
+  map_yaml="$(python3 "$HERE/sim/occupancy.py" "$world" "$out/map")" || exit 1
+fi
+
+echo "edge: starting sim host (/$namespace, map frame $map_frame) -> $out/sim_host.log"
+setsid "$ISAACSIM_PATH/python.sh" "$HERE/sim/sim_host.py" --world "$world" --map-frame "$map_frame" \
+  --odom-noise "$odom_noise" $headless > "$out/sim_host.log" 2>&1 &
+pids+=($!)
+
+if [[ "$nav" == "nav2" ]]; then
+  bag_dir=""; [[ "$bag" == "true" ]] && bag_dir="$out/bag"
+  slam="false"; [[ "$map" == "slam" ]] && slam="true"
+  echo "edge: starting Nav2 (slam=$slam, rviz=$rviz, bag=${bag_dir:-off}) -> $out/nav2.log"
+  setsid ros2 launch "$HERE/ros/puppy_nav/launch/nav.launch.py" namespace:="$namespace" map:="$map_yaml" \
+    slam:="$slam" rviz:="$rviz" bag:="$bag_dir" > "$out/nav2.log" 2>&1 &
+  pids+=($!)
+elif [[ "$bag" == "true" ]]; then
+  setsid ros2 bag record -a --use-sim-time -o "$out/bag" > "$out/bag.log" 2>&1 &
+  pids+=($!)
+fi
+
+python3 "$HERE/edge_agent.py" --world "$world" --out "$out" --nav "$nav" --map "$map" \
+  --namespace "$namespace" "${agent_args[@]}"
+code=$?
+echo "edge: agent exited with $code"
+exit $code

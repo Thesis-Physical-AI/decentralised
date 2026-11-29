@@ -63,6 +63,9 @@ def build_world(stage, world):
         _box(stage, "/World/Walls/south", (0, -sy / 2, h / 2), (sx, t, h), color)
         _box(stage, "/World/Walls/east", (sx / 2, 0, h / 2), (t, sy, h), color)
         _box(stage, "/World/Walls/west", (-sx / 2, 0, h / 2), (t, sy, h), color)
+        for i, wall in enumerate(room.get("interior_walls", [])):  # room dividers with doorway gaps
+            (cx, cy), (wx, wy) = wall["center"], wall["size"]
+            _box(stage, f"/World/Walls/interior_{i}", (cx, cy, h / 2), (wx, wy, h), color)
     for name, spec in world["entities"].items():
         shape = spec.get("shape")
         if not shape or not spec.get("present_in_sim", True):
@@ -130,12 +133,14 @@ class PuppySim:
         x, y, _, yaw, _, _ = self._base_state()
         return Pose2D(x, y, yaw)
 
-    def advance(self, seconds):
+    def advance(self, seconds, render=True):
+        """Step physics; render=False skips the per-step app update (the caller renders when it needs to)."""
         for _ in range(max(1, round(seconds / PHYSICS_DT))):
             roll, pitch = self._base_state()[4:6] if self.gait.level_gain else (0.0, 0.0)
             self._set_feet(self.gait.update(PHYSICS_DT, self.vx, self.wz, roll, pitch))
             SimulationManager.step()
-            self.app.update()
+            if render:
+                self.app.update()
             self.t += PHYSICS_DT
 
     # -- sensors and safety ----------------------------------------------------------------------
