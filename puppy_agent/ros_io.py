@@ -243,5 +243,5 @@ class Nav2Actions:
         msg.time_allowance = self._duration(self.back_up_allowance_s)
         return _Goal(self._clients["back_up"], msg, lambda f: {"distance_traveled": round(f.distance_traveled, 3)})
 
-    def spin_once(self):
-        rclpy.spin_once(self.node, timeout_sec=0.0)
+    def spin_once(self, timeout_s=0.01):
+        rclpy.spin_once(self.node, timeout_sec=timeout_s)

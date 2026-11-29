@@ -98,9 +98,49 @@ def test_new_command_cancels_the_one_in_progress():
     nav = Nav2Navigator(actions, KinematicRobot())
     nav.go_to(Pose2D(1.0, 0.0, 0.0))
     nav.spin(1.0)
-    assert actions.sent[0].canceled
+    assert actions.sent[0].canceled  # the navigation goal is stopped before the behaviour runs
     assert not actions.sent[1].canceled
     assert run(nav) == SUCCEEDED
+
+
+def test_navigation_goal_preempts_the_previous_one_without_cancelling_it():
+    actions = FakeActions(finish_after=10)
+    nav = Nav2Navigator(actions, KinematicRobot())
+    nav.go_to(Pose2D(1.0, 0.0, 0.0))
+    nav.go_to(Pose2D(2.0, 0.0, 0.0))
+    assert not actions.sent[0].canceled  # a cancel could also abort the pending new goal in bt_navigator
+    assert run(nav) == SUCCEEDED and actions.sent[1].arg.x == 2.0
+
+
+def test_replacing_a_behaviour_waits_for_its_cancel_but_navigation_does_not():
+    class SlowCancel(FakeHandle):
+        def __init__(self, *a):
+            super().__init__(*a)
+            self.cancel_spins = None
+
+        def cancel(self):
+            self.cancel_spins = 3  # the server needs a few spins to process the cancel
+
+        def tick(self):
+            super().tick()
+            if self.cancel_spins is not None:
+                self.cancel_spins -= 1
+                self.canceled = self.cancel_spins <= 0
+
+    class Actions(FakeActions):
+        def _send(self, kind, arg):
+            handle = SlowCancel(kind, arg, self.finish_after, self.outcome)
+            self.sent.append(handle)
+            return handle
+
+    actions = Actions(finish_after=50)
+    nav = Nav2Navigator(actions, KinematicRobot())
+    nav.spin(1.0)
+    nav.go_to(Pose2D(1.0, 0.0, 0.0))
+    assert actions.sent[0].status() == CANCELED  # spin cancel landed before the new goal was sent
+    nav.go_to(Pose2D(2.0, 0.0, 0.0))
+    assert actions.sent[1].cancel_spins is None  # navigation goals preempt natively, no cancel
+    assert len(actions.sent) == 3
 
 
 def test_cancel_ends_the_goal_as_canceled():
