@@ -127,6 +127,14 @@ class StepExecutor:
     # -- actions -----------------------------------------------------------------------------
     def _movetowards(self, target):
         entity = self.map.get(target)
+        if entity.kind == "room":
+            if entity.approach is not None:
+                self._navigate_to(entity.approach)
+                return f"at {target} (room waypoint)"
+            # shortcut: the one-room simulator already contains the robot; multi-room travel needs a waypoint.
+            if sum(e.kind == "room" for e in self.map.entities.values()) == 1:
+                return f"at {target} (already in the only mapped room)"
+            raise _StepEnded(c.REJECTED, "INVALID_ARGS", f"'{target}' has no room waypoint in the semantic map")
         if self.config.approach == "visual":
             return self._approach_visually(entity)
         if self.config.approach == "live":
@@ -139,7 +147,10 @@ class StepExecutor:
         return f"at {target}"
 
     def _inspect(self, target):
-        return self._movetowards(target).replace("at", "inspected", 1)
+        reason = self._movetowards(target)
+        if self.map.get(target).kind == "room" and not self._look_for(self.map.get(target)).visible:
+            raise _StepEnded(c.BLOCKED, "OBJECT_NOT_FOUND", f"in {target} but inspection did not confirm it in view")
+        return reason.replace("at", "inspected", 1)
 
     def _search(self, object, area):  # noqa: A002 - matches the action's argument name
         target, region = self.map.get(object), self.map.get(area)

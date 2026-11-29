@@ -1,5 +1,5 @@
 {
-  "_comment": "PuppyPi-only steps in contract v0.1 form (centralized/docs/INTERFACE_CONTRACTS.md). S4 is expected to end BLOCKED/OBJECT_NOT_FOUND (the toy is not in the scene) and S5 REJECTED (no manipulator).",
+  "_comment": "PuppyPi-only steps in contract v0.1 form (puppy_agent/contracts.py). S4 is expected to end BLOCKED/OBJECT_NOT_FOUND (the toy is not in the scene) and S5 REJECTED (no manipulator).",
   "mission_id": "M-SIM-001",
   "steps": [
     {"step_id": "S1", "task_id": "T1", "action": "movetowards", "args": {"target": "table"},

@@ -12,9 +12,14 @@ cd "$HOME/Desktop/Projects/centralized"
 # In another terminal, open the UI:
 xdg-open http://127.0.0.1:8787
 
-# Submit a natural-language mission in the UI. The dashboard automatically runs
-# central planning, starts/reuses the VLM server, opens the decentralized Isaac
-# Sim executor, ingests feedback, and requests a replan after a halted mission.
+# Submit a natural-language mission in the UI. Choose Isaac Sim and leave
+# "Continue validated recoveries automatically" checked (it is checked by default).
+# Choose ground-truth perception for a baseline without the VLM, or VLM camera for
+# the live visual controller. The dashboard runs central planning, opens Isaac Sim
+# visibly, keeps that same simulator session alive, ingests feedback, and activates
+# eligible validated replans after a halted mission.
+# If clarification or a recovery review is required, answer/confirm in the UI;
+# the robot remains paused until the replacement plan is approved.
 # The UI and its HTTP server are the same process; there is no separate UI build.
 # Results: centralized/outputs/dashboard/<run-id>/
 # Use Stop run in the UI to stop a mission. Ctrl+C stops the dashboard server.
@@ -57,6 +62,9 @@ cd "$PHYSICAL_AI_ROOT/centralized"
 
 # Continue only if dispatch.json was produced successfully.
 # B. Decentralized: execute the central dispatch with the visible Isaac Sim app.
+# This manual CLI run is one-shot: it reports feedback but does not wait in the
+# same simulator for a replacement plan. Use the dashboard section above for
+# same-session recovery and continued execution.
 cd "$PHYSICAL_AI_ROOT/decentralised"
 "$PHYSICAL_AI_ROOT/isaacsim/_build/linux-x86_64/release/python.sh" run_prototype.py \
   --dispatch "$PHYSICAL_AI_OUT/dispatch.json" \
@@ -78,6 +86,8 @@ cd "$PHYSICAL_AI_ROOT/centralized"
   --output "$PHYSICAL_AI_OUT/feedback.json"
 
 # D. Centralized reasoning: request a replan ONLY if execution status is HALTED.
+# This produces a proposal for review; it does not activate that plan or resume
+# the already-finished simulator process.
 .venv/bin/python reasoning-layer/replan_mission.py \
   --input reasoning-layer/examples/replanning_one_room_request.json \
   --dispatch "$PHYSICAL_AI_OUT/dispatch.json" \

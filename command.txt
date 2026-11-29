@@ -1,2 +1,2 @@
-Startup commands have moved to commands.txt in this directory.
+Startup commands have moved to commands.md in this directory.
 It includes the UI/server, VLM server, and manual centralized/decentralized flow.

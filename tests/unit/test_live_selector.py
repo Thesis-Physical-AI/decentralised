@@ -1,6 +1,7 @@
 """Live selector: closed action menu, validation of model output, and the keep-moving-while-thinking loop
 on the live camera feed."""
 import math
+from copy import deepcopy
 
 import pytest
 
@@ -191,3 +192,53 @@ def test_target_lost_on_still_frame_cannot_confirm_arrival(near_source):
         step("inspect", {"target": "table"}), "puppypi_1")
     assert (result.status, result.reason_code) == (c.BLOCKED, "OBJECT_NOT_FOUND")
     assert any(e["event"] == "rejected" and "still image" in e["reason"] for e in events)
+
+
+@pytest.mark.parametrize("approach", ["map", "visual", "live"])
+def test_existing_room_does_not_trigger_visual_object_approach(approach):
+    robot = KinematicRobot()
+    executor = live_executor(robot, Scripted(["arrived"], visible=False))
+    executor.config.approach = approach
+    result = executor.execute(step("movetowards", {"target": "living_room"}), "puppypi_1")
+    assert result.status == c.SUCCEEDED
+    assert executor.trace.queries == [] and robot.now() == 0.0
+    assert robot.vx == robot.wz == 0.0
+
+
+def test_room_waypoint_is_reached_without_asking_vlm_to_find_a_room():
+    robot = KinematicRobot()
+    executor = live_executor(robot, Scripted(["arrived"], visible=False))
+    executor.map.get("living_room").approach = Pose2D(0.5, 0.0, 0.0)
+    result = executor.execute(step("movetowards", {"target": "living_room"}), "puppypi_1")
+    assert result.status == c.SUCCEEDED
+    assert robot.pose.x == pytest.approx(0.5, abs=0.08)
+    assert executor.trace.queries == []
+
+
+def test_room_without_waypoint_is_rejected_in_multi_room_map():
+    world = deepcopy(WORLD)
+    world["entities"]["kitchen"] = {"kind": "room"}
+    robot = KinematicRobot()
+    executor = live_executor(robot, Scripted(["arrived"]))
+    executor.map = SemanticMap.from_world(world)
+    result = executor.execute(step("movetowards", {"target": "kitchen"}), "puppypi_1")
+    assert (result.status, result.reason_code) == (c.REJECTED, "INVALID_ARGS")
+    assert robot.now() == 0.0
+
+
+def test_find_crate_then_reach_apple_and_stop():
+    world = deepcopy(WORLD)
+    world["entities"]["crate"] = {"kind": "container", "description": "a blue box",
+                                   "position": [-1.2, -1.1, 0.125], "in": "living_room"}
+    robot = KinematicRobot()
+    executor = live_executor(robot, ground_truth(robot, world))
+    executor.map = SemanticMap.from_world(world)
+    room = executor.execute(step("movetowards", {"target": "living_room"}), "puppypi_1")
+    found = executor.execute(step("search", {"object": "crate", "area": "living_room"}), "puppypi_1")
+    assert room.status == found.status == c.SUCCEEDED
+    assert found.observations[0]["subject"] == "crate"
+    assert math.hypot(robot.pose.x, robot.pose.y) < 0.01  # locating is not approaching
+    arrived = executor.execute(step("movetowards", {"target": "apple"}), "puppypi_1")
+    assert arrived.status == c.SUCCEEDED, arrived.reason
+    assert math.hypot(robot.pose.x - 1.5, robot.pose.y) <= 0.6
+    assert robot.vx == robot.wz == 0.0

@@ -31,7 +31,7 @@ HF_HUB_DISABLE_XET="${HF_HUB_DISABLE_XET:-1}" .venv/bin/hf download "$MODEL_ID" 
 echo "==> Checking torch can see the GPU"
 .venv/bin/python -c "import torch; print('torch', torch.__version__, '| CUDA available:', torch.cuda.is_available())"
 
-echo "==> Checking for Isaac Sim (needed for hello_puppy.py)"
+echo "==> Checking for Isaac Sim (needed for run_prototype.py)"
 if [ -x "$ISAACSIM_PATH/python.sh" ]; then
     echo "    found $ISAACSIM_PATH/python.sh"
 else
@@ -43,5 +43,5 @@ cat <<EOF
 
 Done.
   SmolVLM:      source .venv/bin/activate   (model is in $MODEL_DIR)
-  Simulation:   $ISAACSIM_PATH/python.sh hello_puppy.py --keep-open
+  Simulation:   $ISAACSIM_PATH/python.sh run_prototype.py --dispatch missions/dispatch_one_room.json --perceiver ground_truth --approach map
 EOF

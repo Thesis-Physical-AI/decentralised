@@ -1,4 +1,4 @@
-"""Step assignment and step result, following centralized/docs/INTERFACE_CONTRACTS.md (draft v0.1).
+"""Step assignment and step result, contract v0.1 (matches centralized/structured_mission_interface/feedback.py).
 
 Plain dataclasses, no ROS: the same objects become the ExecuteStep action goal/result later.
 """

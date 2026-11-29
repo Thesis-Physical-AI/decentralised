@@ -11,7 +11,7 @@ and the robot is driven by body velocity commands, as Nav2's controller does on 
 
 `SimpleNavigator` is a stand-in for the prototype: it drives straight to the goal (rotate, then
 drive) with no map, costmap or obstacle avoidance. A `Nav2Navigator` wrapping an rclpy action
-client can replace it without changing the executor (see docs/PROTOTYPE.md).
+client can replace it without changing the executor.
 """
 import math
 from dataclasses import dataclass

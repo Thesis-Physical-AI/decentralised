@@ -1,8 +1,7 @@
 # Onboard VLM: which model can run on the PuppyPi's Raspberry Pi 5
 
 Status: **🧪 experimental**, branch `feat/onboard-vlm-pi5` (2026-11-09). Goal set by the team: the robot's VLM runs
-on the robot itself (Raspberry Pi 5 on the PuppyPi), and the simulation behaves as if it did. Architecture context:
-centralized `docs/SYSTEM_ARCHITECTURE.md` §6, §9, §10 and `docs/DECISIONS.md` D2.
+on the robot itself (Raspberry Pi 5 on the PuppyPi), and the simulation behaves as if it did.
 
 ## Recommendation
 
@@ -15,7 +14,7 @@ centralized `docs/SYSTEM_ARCHITECTURE.md` §6, §9, §10 and `docs/DECISIONS.md`
   VLM-steered approach by itself.
 - It takes **1.70 s per question** on the emulated Pi (estimated **~3.0 s** on a real Pi 5) and peaks at
   **3.6 GB RAM**: it fits a Pi 5 with 8 GB or 16 GB.
-- **If the lab's PuppyPi has the 4 GB Pi 5** (unknown, D4), use **SmolVLM2-500M-Video-Instruct** instead
+- **If the lab's PuppyPi has the 4 GB Pi 5** (unknown), use **SmolVLM2-500M-Video-Instruct** instead
   (2.6 GB, 1.89 s, similar accuracy, more false "yes" answers). Neither 2.2B model nor image splitting is usable
   onboard.
 - For the stop decision there is a fallback that needs no model: `--near-source map` stops by distance to the
@@ -55,7 +54,7 @@ shrunk 8× (far objects vanish), which did not separate near from far (AUC 0.53�
 | Threads, cores | 4 threads, pinned to CPUs 16–19 of the i9-13900F (efficiency cores, max 4.2 GHz) | The Pi 5 has 4 Cortex-A76 cores at 2.4 GHz. E-cores were chosen because they are closer to an A76 than the 5.6 GHz performance cores |
 | Image splitting | off | Measured: on costs ~12× more time per question (below) |
 | Latency scale | ×1.75 | **Assumed**: clock ratio 4.2 / 2.4 GHz with equal work per clock. The Pi's lower memory bandwidth is not modelled, so real latency is likely higher |
-| RAM budget | none enforced; reported against 4 and 8 GB | **Unknown**: the PuppyPi's Pi 5 RAM variant is open (D4) |
+| RAM budget | none enforced; reported against 4 and 8 GB | **Unknown**: the PuppyPi's Pi 5 RAM variant is open |
 
 The VLM server applies the profile (`--profile pi5_emulated`): it pins itself to the profile's cores, sets the
 threads and precision, and returns each answer's `onboard_latency_s` = measured × 1.75. The step executor then
@@ -154,7 +153,7 @@ model (0.71 → 0.53).
    ONNX Runtime quantized builds (next steps).
 4. **Small models are badly calibrated, not blind.** At the default 0.5 cut-off SmolVLM-256M finds only 17 % of
    visible objects, yet its AUC is 0.92; with a calibrated cut-off it finds 72 % on held-out images. Every model
-   needs its own thresholds, which `run_prototype.py` reads from `bench/results/thresholds.json` automatically.
+   needs its own thresholds, which `run_prototype.py` keeps in its `THRESHOLDS` table (keyed by the model and splitting reported by `/health`); `--vlm-thresholds FILE` overrides it.
 5. **False "yes" next to look-alikes is the main weakness of the 500M models** (21 % for SmolVLM-500M, 32 % for
    SmolVLM2-500M when a decoy is in view). A wrong "found" corrupts the center's world model, so a found report
    should be confirmed with a second question (e.g. from a closer pose) before it is sent.
@@ -197,11 +196,11 @@ targets.
 
 The VLM questions and the executor are robot-independent. A robot type adds:
 
-1. an **onboard profile** in `config/onboard_profiles.json` (its board: device, precision, cores, latency scale,
+1. an **onboard profile** in `PROFILES` in `vlm_server/smolvlm_server.py` (its board: device, precision, cores, latency scale,
    RAM), and
 2. a **goal adapter** (`puppy_agent/visual_goal.py`) that turns "the target is at this bearing" into a goal for
    its navigation stack: `GroundGoalAdapter` → Nav2 `NavigateToPose` pose for the PuppyPi (and a TurtleBot); a
-   drone adapter would return a PX4 position setpoint holding altitude (not written yet; drone hardware is open, D5).
+   drone adapter would return a PX4 position setpoint holding altitude (not written yet; drone hardware is open).
 
 ## Limitations
 
@@ -216,7 +215,7 @@ The VLM questions and the executor are robot-independent. A robot type adds:
 
 ## Next steps
 
-1. **Measure on a real Pi 5** (needs the board, and its RAM size for D4): run
+1. **Measure on a real Pi 5** (needs the board, and its RAM size): run
    `bench/vlm_bench.py latency --profile <a new pi5 profile without cpu_affinity>` on the Pi, then replace
    `latency_scale` in `pi5_emulated` with *Pi latency ÷ emulated latency*.
 2. **Try llama.cpp and ONNX Runtime builds** of SmolVLM-256M/500M (int8 / q4 weights) on the Pi; both are the

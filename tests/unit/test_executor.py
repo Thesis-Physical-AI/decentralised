@@ -43,6 +43,13 @@ def test_movetowards_blocked_when_target_not_seen():
     assert (result.status, result.reason_code) == (c.BLOCKED, "OBJECT_NOT_FOUND")
 
 
+def test_room_inspection_still_requires_an_observation():
+    executor, _, perceiver = make([False])
+    result = executor.execute(step("inspect", {"target": "living_room"}), "puppypi_1")
+    assert (result.status, result.reason_code) == (c.BLOCKED, "OBJECT_NOT_FOUND")
+    assert perceiver.calls == ["living_room"]
+
+
 def test_search_reports_location_observation():
     executor, _, perceiver = make([False, False, True])
     result = executor.execute(step("search", {"object": "apple", "area": "living_room"}), "puppypi_1")
