@@ -1,0 +1,98 @@
+{
+ "mission_id": "M-KITCHEN-AUTONOMOUS",
+ "allocations": [],
+ "unassigned": [],
+ "steps": [
+  {
+   "id": "S1",
+   "task_id": "T1",
+   "robot": "puppypi_1",
+   "action": "search",
+   "args": {
+    "object": "banana",
+    "area": "kitchen"
+   },
+   "depends_on": [],
+   "instruction": "[search] banana in kitchen"
+  },
+  {
+   "id": "S2",
+   "task_id": "T2",
+   "robot": "puppypi_1",
+   "action": "movetowards",
+   "args": {
+    "target": "banana"
+   },
+   "depends_on": [],
+   "instruction": "[movetowards] banana"
+  },
+  {
+   "id": "S3",
+   "task_id": "T3",
+   "robot": "puppypi_1",
+   "action": "movetowards",
+   "args": {
+    "target": "mustard_bottle"
+   },
+   "depends_on": [],
+   "instruction": "[movetowards] mustard_bottle"
+  },
+  {
+   "id": "S4",
+   "task_id": "T4",
+   "robot": "puppypi_1",
+   "action": "search",
+   "args": {
+    "object": "teapot",
+    "area": "kitchen"
+   },
+   "depends_on": [],
+   "instruction": "[search] teapot in kitchen"
+  }
+ ],
+ "world": {
+  "entities": {
+   "kitchen": {
+    "kind": "room"
+   },
+   "low_table": {
+    "kind": "surface",
+    "in": "kitchen"
+   },
+   "banana": {
+    "kind": "object",
+    "in": "low_table"
+   },
+   "bowl": {
+    "kind": "object",
+    "in": "low_table"
+   },
+   "mug": {
+    "kind": "object",
+    "in": "kitchen"
+   },
+   "mustard_bottle": {
+    "kind": "object",
+    "in": "kitchen"
+   },
+   "tomato_soup_can": {
+    "kind": "object",
+    "in": "kitchen"
+   },
+   "pitcher": {
+    "kind": "object",
+    "in": "kitchen"
+   },
+   "teapot": {
+    "kind": "object",
+    "in": "kitchen"
+   }
+  },
+  "open": [],
+  "robots": {
+   "puppypi_1": {
+    "at": "kitchen"
+   }
+  }
+ }
+}
