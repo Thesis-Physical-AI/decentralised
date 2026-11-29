@@ -1,0 +1,201 @@
+{
+ "robot": {
+  "id": "puppypi_1",
+  "start": [
+   0.0,
+   -1.2,
+   90.0
+  ]
+ },
+ "room": {
+  "size": [
+   4.0,
+   4.0
+  ],
+  "wall_height": 0.25,
+  "wall_color": [
+   0.82,
+   0.8,
+   0.74
+  ]
+ },
+ "entities": {
+  "kitchen": {
+   "kind": "room",
+   "description": "a room",
+   "approach": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "low_table": {
+   "kind": "surface",
+   "in": "kitchen",
+   "shape": {
+    "type": "box",
+    "size": [
+     0.5,
+     0.7,
+     0.12
+    ],
+    "color": [
+     0.55,
+     0.38,
+     0.22
+    ]
+   },
+   "description": "a low table",
+   "position": [
+    -1.0,
+    0.85,
+    0.06
+   ],
+   "approach": [
+    -0.276,
+    0.235,
+    139.635
+   ]
+  },
+  "banana": {
+   "kind": "object",
+   "in": "low_table",
+   "shape": {
+    "type": "asset",
+    "usd": "Props/YCB/Axis_Aligned/011_banana.usd",
+    "yaw": 20
+   },
+   "description": "banana",
+   "position": [
+    -1.0,
+    1.0,
+    0.12
+   ],
+   "approach": [
+    -0.276,
+    0.235,
+    139.635
+   ]
+  },
+  "bowl": {
+   "kind": "object",
+   "in": "low_table",
+   "shape": {
+    "type": "asset",
+    "usd": "Props/YCB/Axis_Aligned/024_bowl.usd",
+    "yaw": 0
+   },
+   "description": "bowl",
+   "position": [
+    -1.0,
+    0.65,
+    0.12
+   ],
+   "approach": [
+    -0.276,
+    0.235,
+    139.635
+   ]
+  },
+  "mug": {
+   "kind": "object",
+   "in": "kitchen",
+   "shape": {
+    "type": "asset",
+    "usd": "Props/YCB/Axis_Aligned/025_mug.usd",
+    "yaw": 90
+   },
+   "description": "mug",
+   "position": [
+    1.1,
+    1.0,
+    0.0
+   ],
+   "approach": [
+    0.656,
+    0.596,
+    42.274
+   ]
+  },
+  "mustard_bottle": {
+   "kind": "object",
+   "in": "kitchen",
+   "shape": {
+    "type": "asset",
+    "usd": "Props/YCB/Axis_Aligned/006_mustard_bottle.usd",
+    "yaw": 0
+   },
+   "description": "mustard bottle",
+   "position": [
+    1.2,
+    -0.7,
+    0.0
+   ],
+   "approach": [
+    0.682,
+    -0.398,
+    -30.256
+   ]
+  },
+  "tomato_soup_can": {
+   "kind": "object",
+   "in": "kitchen",
+   "shape": {
+    "type": "asset",
+    "usd": "Props/YCB/Axis_Aligned/005_tomato_soup_can.usd",
+    "yaw": 0
+   },
+   "description": "tomato soup can",
+   "position": [
+    -1.2,
+    -0.8,
+    0.0
+   ],
+   "approach": [
+    -0.701,
+    -0.467,
+    -146.31
+   ]
+  },
+  "pitcher": {
+   "kind": "object",
+   "in": "kitchen",
+   "shape": {
+    "type": "asset",
+    "usd": "Props/YCB/Axis_Aligned/019_pitcher_base.usd",
+    "yaw": 0
+   },
+   "description": "pitcher",
+   "position": [
+    0.2,
+    1.45,
+    0.0
+   ],
+   "approach": [
+    0.118,
+    0.856,
+    82.147
+   ]
+  },
+  "teapot": {
+   "kind": "object",
+   "in": "kitchen",
+   "shape": {
+    "type": "sphere",
+    "radius": 0.05,
+    "color": [
+     0.95,
+     0.95,
+     0.95
+    ]
+   },
+   "description": "teapot",
+   "position": [
+    1.352,
+    -0.362,
+    0.05
+   ],
+   "present_in_sim": false
+  }
+ }
+}

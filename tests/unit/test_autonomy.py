@@ -21,3 +21,14 @@ def test_autonomous_world_has_no_coordinates():
 def test_semantic_map_from_the_autonomous_world_cannot_navigate_by_coordinates():
     table = SemanticMap.from_world(without_positions(WORLD)).get("table")
     assert table.position is None and table.approach is None and table.parent == "lounge"
+
+
+def test_name_only_queries_drop_appearance_hints():
+    from puppy_agent.semantic_map import name_phrase, names_only
+    assert name_phrase("tomato_soup_can") == "a tomato soup can"
+    assert name_phrase("apple") == "an apple"
+    assert name_phrase("mug_2") == "a mug"
+    named = names_only(WORLD)
+    assert named["entities"]["table"]["description"] == "a table"
+    assert WORLD["entities"]["table"]["description"] == "a brown box"
+    assert SemanticMap.from_world(named).get("table").description == "a table"

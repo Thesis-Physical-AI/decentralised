@@ -12,6 +12,11 @@ import os
 
 import numpy as np
 
+try:  # imported as sim.occupancy, or run as a script from sim/
+    from sim.assets import footprint_box
+except ImportError:
+    from assets import footprint_box
+
 FREE, OCCUPIED = 254, 0
 WALL_THICKNESS = 0.05
 
@@ -27,9 +32,9 @@ def obstacles(world):
     for wall in room.get("interior_walls", []):
         boxes.append((*wall["center"], *wall["size"]))
     for spec in world["entities"].values():
-        shape = spec.get("shape")
-        if shape and shape["type"] == "box" and spec.get("present_in_sim", True) and "position" in spec:
-            boxes.append((spec["position"][0], spec["position"][1], shape["size"][0], shape["size"][1]))
+        box = footprint_box(spec)
+        if box:
+            boxes.append(box)
     return boxes
 
 

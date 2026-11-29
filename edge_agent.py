@@ -30,6 +30,9 @@ parser.add_argument("--nav", choices=["nav2", "simple"], default="nav2",
 parser.add_argument("--map", choices=["world", "slam"], default="world",
                     help="world: Nav2 plans on the world-file map (map = world frame); slam: fresh SLAM map")
 parser.add_argument("--perceiver", choices=["vlm", "ground_truth"], default="vlm")
+parser.add_argument("--query", choices=["name", "description"], default=None,
+                    help="what the VLM is asked about: the entity's name ('a banana', default with --map slam) or "
+                         "the scene's description ('a yellow box', default with --map world: the oracle baseline)")
 parser.add_argument("--vlm-url", default="http://127.0.0.1:8765")
 parser.add_argument("--vlm-threshold", type=float, default=None)
 parser.add_argument("--vlm-thresholds", default=None)
@@ -42,6 +45,9 @@ parser.add_argument("--open-tokens", type=int, default=32)
 parser.add_argument("--near-source", choices=["vlm", "map"], default="vlm")
 parser.add_argument("--session-dir", help="Local revision mailbox; keep this session alive between revisions")
 parser.add_argument("--session-idle-timeout", type=float, default=3600)
+parser.add_argument("--second-view-m", type=float, default=None,
+                    help="sideways move for second-viewpoint confirmation of VLM sightings "
+                         "(default 0.35 with --nav nav2 and the VLM, else off)")
 parser.add_argument("--ready-timeout", type=float, default=180.0, help="seconds to wait for the robot and Nav2")
 args = parser.parse_args()
 if args.session_dir and not args.dispatch:
@@ -65,7 +71,7 @@ from puppy_agent.navigation import SimpleNavigator  # noqa: E402
 from puppy_agent.perception import GroundTruthPerceiver  # noqa: E402
 from puppy_agent.ros_io import Nav2Actions, RosRobot, make_node  # noqa: E402
 from puppy_agent.runner import EventLog, MissionRunner, run_session, vlm_perceiver  # noqa: E402
-from puppy_agent.semantic_map import SemanticMap, without_positions  # noqa: E402
+from puppy_agent.semantic_map import SemanticMap, names_only, without_positions  # noqa: E402
 
 CAMERA_HFOV = 2 * math.atan(20.955 / (2 * 12.0))  # sim/puppy_sim.py CAMERA_HFOV (12 mm lens, 20.955 mm aperture)
 
@@ -148,16 +154,26 @@ def main():
     events.revision = args.plan_revision
     config = ExecutorConfig(approach=args.approach, near_source=args.near_source, camera_hfov_rad=CAMERA_HFOV,
                             max_queries={"map": 12, "visual": 60, "live": 1000}[args.approach],
-                            feed_hz=args.feed_hz, feed_mode=args.feed_mode, open_tokens=args.open_tokens)
+                            feed_hz=args.feed_hz, feed_mode=args.feed_mode, open_tokens=args.open_tokens,
+                            second_view_m=(args.second_view_m if args.second_view_m is not None
+                                           else 0.35 if args.nav == "nav2" and args.perceiver == "vlm" else 0.0))
+    def on_event(event):
+        events(event)
+        if event["event"] == "landmark":
+            robot.publish_landmarks(executor.landmarks.all())
+
     known = without_positions(world) if args.map == "slam" else world  # what the agent may know of the world
+    query = args.query or ("name" if args.map == "slam" else "description")
+    if query == "name":
+        known = names_only(known)
     executor = StepExecutor(robot, navigator, perceiver, SemanticMap.from_world(known),
                             camera=robot.capture, safety_check=robot.safety, config=config,
-                            on_query=save_image, on_event=events,
+                            on_query=save_image, on_event=on_event,
                             occupancy=robot.occupancy if args.map == "slam" else None)
     runner = MissionRunner(robot, executor, robot_id, out,
                            meta={"perceiver": args.perceiver, "approach": args.approach, "nav": args.nav,
                                  "map": args.map, "world": os.path.basename(args.world),
-                                 "oracle_perception": args.perceiver == "ground_truth",
+                                 "oracle_perception": args.perceiver == "ground_truth", "query": query,
                                  "oracle_map": args.map == "world"})
     try:
         if args.session_dir:

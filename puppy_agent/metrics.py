@@ -189,8 +189,101 @@ def score_step(world, events, revision, step_id, t0, t1, end, track, scans, safe
     }
 
 
+# -- landmarks ----------------------------------------------------------------------------------------
+def map_to_world(world, map_mode):
+    """Transform from the robot's map frame to the world frame (scorer only): identity for the oracle world
+    map; for SLAM the map starts at the robot's spawn pose (the odometry origin)."""
+    if map_mode != "slam":
+        return lambda x, y: (x, y)
+    x0, y0, yaw_deg = world.get("robot", {}).get("start", (0.0, 0.0, 0.0))
+    c, s = math.cos(math.radians(yaw_deg)), math.sin(math.radians(yaw_deg))
+    return lambda x, y: (x0 + c * x - s * y, y0 + s * x + c * y)
+
+
+def score_landmarks(world, events, map_mode):
+    """Error of each landmark the robot recorded (last estimate per entity) against the simulator's position."""
+    to_world = map_to_world(world, map_mode)
+    latest = {}
+    for e in events:
+        if e["event"] == "landmark":
+            latest[e["entity"]] = e
+    out = []
+    for name, e in latest.items():
+        truth = target_position(world, name)
+        entry = {"entity": name, "kind": e.get("kind"), "plan_revision": e.get("plan_revision", 0), "error_m": None}
+        if e.get("position") and truth:
+            wx, wy = to_world(*e["position"])
+            entry["error_m"] = round(math.hypot(wx - truth[0], wy - truth[1]), 3)
+        out.append(entry)
+    return out
+
+
+# -- SLAM quality -------------------------------------------------------------------------------------
+def pose_errors(world, estimates, track, map_mode):
+    """Errors of the robot's own pose estimate [(t, x, y)] in its map frame against ground truth."""
+    to_world = map_to_world(world, map_mode)
+    errors = []
+    for t, x, y in estimates:
+        truth = pose_at(track, t)
+        if truth is not None and abs(truth[0] - t) < 0.2:
+            wx, wy = to_world(x, y)
+            errors.append(math.hypot(wx - truth[1], wy - truth[2]))
+    if not errors:
+        return {}
+    return {"pose_error_mean_m": round(statistics.fmean(errors), 3), "pose_error_max_m": round(max(errors), 3),
+            "pose_error_final_m": round(errors[-1], 3)}
+
+
+def map_quality(world, grid, map_mode, truth=None):
+    """Compare the robot's final occupancy grid with the true occupancy raster of the world.
+
+    explored_free_fraction: share of truly free cells the robot's map marks free (coverage);
+    map_agreement: share of the robot's known cells whose free/occupied state matches the truth
+    (with a one-cell tolerance either way: walls are thin and edges fall between cells)."""
+    import numpy as np
+    from sim.occupancy import FREE, rasterize
+    true_grid, (ox, oy) = truth or rasterize(world, resolution=grid.resolution)
+    rows, cols = true_grid.shape
+    true_free = true_grid == FREE
+    size = (world.get("room") or {}).get("size")
+    if size:  # the raster has a free margin outside the walls: only the inside counts
+        ys = oy + (rows - 1 - np.arange(rows) + 0.5) * grid.resolution
+        xs = ox + (np.arange(cols) + 0.5) * grid.resolution
+        inside = (np.abs(ys)[:, None] < size[1] / 2) & (np.abs(xs)[None, :] < size[0] / 2)
+        true_free &= inside
+    occupied = ~true_free
+    near_occupied = occupied.copy()
+    near_occupied[1:, :] |= occupied[:-1, :]
+    near_occupied[:-1, :] |= occupied[1:, :]
+    near_occupied[:, 1:] |= occupied[:, :-1]
+    near_occupied[:, :-1] |= occupied[:, 1:]
+    near_free = true_grid == FREE
+    base_free = near_free.copy()
+    near_free[1:, :] |= base_free[:-1, :]
+    near_free[:-1, :] |= base_free[1:, :]
+    near_free[:, 1:] |= base_free[:, :-1]
+    near_free[:, :-1] |= base_free[:, 1:]
+    to_world = map_to_world(world, map_mode)
+    seen_free = np.zeros_like(true_free)
+    agree = known = 0
+    for r, c in zip(*np.nonzero(grid.cells != -1)):
+        wx, wy = to_world(*grid.to_world(r, c))
+        tc, tr = int((wx - ox) / grid.resolution), rows - 1 - int((wy - oy) / grid.resolution)
+        if not (0 <= tr < rows and 0 <= tc < cols):
+            continue
+        free = grid.cells[r, c] <= 25
+        known += 1
+        agree += (free and near_free[tr, tc]) or (not free and near_occupied[tr, tc])  # one-cell tolerance
+        if free:
+            seen_free[tr, tc] = True
+    total_free = int(true_free.sum())
+    return {"explored_free_fraction": round(float((seen_free & true_free).sum()) / total_free, 3) if total_free else None,
+            "map_agreement": round(agree / known, 3) if known else None,
+            "mapped_free_m2": round(grid.known_free_m2(), 2)}
+
+
 # -- mission ------------------------------------------------------------------------------------------
-def score(world, events, track, scans=None, safety=None, recoveries=None, meta=None):
+def score(world, events, track, scans=None, safety=None, recoveries=None, meta=None, estimates=None, final_map=None):
     steps = [score_step(world, events, rev, sid, t0, t1, end, track, scans, safety, recoveries)
              for rev, sid, t0, t1, end in step_windows(events)]
     statuses, outcomes = {}, {}
@@ -204,6 +297,8 @@ def score(world, events, track, scans=None, safety=None, recoveries=None, meta=N
     nav = [s["navigation"] for s in steps]
     latencies = [e["latency_s"] for e in events if e["event"] == "answer" and e.get("latency_s") is not None]
     ranges = [n["min_scan_range_m"] for n in nav if n["min_scan_range_m"] is not None]
+    landmarks = score_landmarks(world, events, (meta or {}).get("map"))
+    errors = [m["error_m"] for m in landmarks if m["error_m"] is not None]
     judged = [s for s in steps if s["outcome"] in ("true_success", "false_success", "true_failure", "false_failure")]
     mission = {
         "steps": len(steps), "revisions": len({s["revision"] for s in steps}),
@@ -219,7 +314,13 @@ def score(world, events, track, scans=None, safety=None, recoveries=None, meta=N
         "perception_queries": len(latencies),
         **{f"latency_{k}": v for k, v in summarize_latency(latencies).items()},
         "visible_vs_truth": vis,
+        "landmarks": len(landmarks), "revisits": sum(e["event"] == "revisit" for e in events),
+        "landmark_error_mean_m": round(statistics.fmean(errors), 3) if errors else None,
     }
-    return {"meta": dict(meta or {}), "mission": mission, "steps": steps,
+    if estimates:
+        mission.update(pose_errors(world, estimates, track, (meta or {}).get("map")))
+    if final_map is not None:
+        mission.update(map_quality(world, final_map, (meta or {}).get("map")))
+    return {"meta": dict(meta or {}), "mission": mission, "steps": steps, "landmarks": landmarks,
             "notes": ["visibility truth ignores occlusion (field of view and range only)",
                       "scores read simulator truth; the agent never does"]}

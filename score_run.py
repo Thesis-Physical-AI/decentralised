@@ -33,9 +33,11 @@ def read_bag(path, namespace):
     reader.open(rosbag2_py.StorageOptions(uri=str(path)), rosbag2_py.ConverterOptions("", ""))
     types = {t.name: t.type for t in reader.get_all_topics_and_types()}
     topics = {f"/{namespace}/{name}": name for name in
-              ("ground_truth/pose", "scan", "safety", "behavior_tree_log")}
+              ("ground_truth/pose", "scan", "safety", "behavior_tree_log", "tf", "map")}
     reader.set_filter(rosbag2_py.StorageFilter(topics=[t for t in topics if t in types]))
-    track, scans, safety, recoveries = [], [], [], []
+    track, scans, safety, recoveries, estimates = [], [], [], [], []
+    map_odom = odom_base = None
+    final_map = None
     msg_types = {t: get_message(types[t]) for t in topics if t in types}
     while reader.has_next():
         topic, data, recorded_ns = reader.read_next()
@@ -43,6 +45,24 @@ def read_bag(path, namespace):
         kind = topics[topic]
         # recorded with --use-sim-time: the record stamp is sim time (used for unstamped messages)
         t = (msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9) if hasattr(msg, "header") else recorded_ns * 1e-9
+        if kind == "tf":  # the robot's own pose estimate: map -> odom (SLAM or static) then odom -> base_link
+            for tr in msg.transforms:
+                q = tr.transform.rotation
+                pose = (tr.transform.translation.x, tr.transform.translation.y, yaw_of(q))
+                if tr.header.frame_id.endswith("map") and tr.child_frame_id.endswith("odom"):
+                    map_odom = pose
+                elif tr.header.frame_id.endswith("odom") and tr.child_frame_id.endswith("base_link"):
+                    odom_base = pose
+                    stamp = tr.header.stamp.sec + tr.header.stamp.nanosec * 1e-9
+                    if map_odom is not None and (not estimates or stamp - estimates[-1][0] >= 0.5):
+                        mx, my, myaw = map_odom
+                        bx, by, _ = odom_base
+                        estimates.append((stamp, mx + math.cos(myaw) * bx - math.sin(myaw) * by,
+                                          my + math.sin(myaw) * bx + math.cos(myaw) * by))
+            continue
+        if kind == "map":
+            final_map = msg
+            continue
         if kind == "behavior_tree_log":
             for e in msg.event_log:
                 if e.node_name in RECOVERY_NODES and e.current_status == "RUNNING" and e.previous_status == "IDLE":
@@ -56,7 +76,9 @@ def read_bag(path, namespace):
             scans.append((t, min(valid) if valid else msg.range_max))
         elif kind == "safety":
             safety.append((t, msg.data))
-    return sorted(track), sorted(scans), sorted(safety), sorted(recoveries)
+    from puppy_agent.explorer import Grid
+    grid = Grid.from_msg(final_map) if final_map is not None else None
+    return sorted(track), sorted(scans), sorted(safety), sorted(recoveries), estimates, grid
 
 
 def main(argv=None):
@@ -72,20 +94,24 @@ def main(argv=None):
     if (run / "results.json").exists():
         results = json.loads((run / "results.json").read_text(encoding="utf-8"))
         meta.update({k: results.get(k) for k in ("mission_id", "perceiver", "approach", "nav", "map", "world",
-                                                "oracle_perception", "oracle_map")})
-    track = scans = safety = recoveries = []
+                                                "oracle_perception", "oracle_map", "query")})
+    track = scans = safety = recoveries = estimates = []
+    final_map = None
     if (run / "bag").is_dir():
         try:
-            track, scans, safety, recoveries = read_bag(run / "bag", args.namespace)
+            track, scans, safety, recoveries, estimates, final_map = read_bag(run / "bag", args.namespace)
         except ImportError as error:
             print(f"score: no ROS 2 for the bag ({error}); event metrics only", file=sys.stderr)
     meta["truth"] = bool(track)
-    metrics = score(world, events, track, scans, safety, recoveries, meta=meta)
+    metrics = score(world, events, track, scans, safety, recoveries, meta=meta, estimates=estimates,
+                    final_map=final_map if meta.get("map") == "slam" else None)
     (run / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     m = metrics["mission"]
     print(f"metrics: {m['steps']} steps {m['statuses']} outcomes {m['outcomes']} correct={m['correct_outcome_rate']} "
           f"path={m['path_length_m']} m sim={m['sim_s']} s recoveries={m['nav2_recoveries']} "
-          f"close_calls={m['close_calls']} vlm={m['visible_vs_truth']}  -> {run / 'metrics.json'}")
+          f"close_calls={m['close_calls']} vlm={m['visible_vs_truth']} landmarks={m['landmarks']} "
+          f"landmark_err={m['landmark_error_mean_m']} pose_err={m.get('pose_error_mean_m')} "
+          f"explored={m.get('explored_free_fraction')} map_agree={m.get('map_agreement')}  -> {run / 'metrics.json'}")
     return 0
 
 

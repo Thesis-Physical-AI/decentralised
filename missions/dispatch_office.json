@@ -1,0 +1,98 @@
+{
+ "mission_id": "M-OFFICE",
+ "allocations": [],
+ "unassigned": [],
+ "steps": [
+  {
+   "id": "S1",
+   "task_id": "T1",
+   "robot": "puppypi_1",
+   "action": "search",
+   "args": {
+    "object": "power_drill",
+    "area": "office"
+   },
+   "depends_on": [],
+   "instruction": "[search] power_drill in office"
+  },
+  {
+   "id": "S2",
+   "task_id": "T2",
+   "robot": "puppypi_1",
+   "action": "movetowards",
+   "args": {
+    "target": "cracker_box"
+   },
+   "depends_on": [],
+   "instruction": "[movetowards] cracker_box"
+  },
+  {
+   "id": "S3",
+   "task_id": "T3",
+   "robot": "puppypi_1",
+   "action": "movetowards",
+   "args": {
+    "target": "foam_brick"
+   },
+   "depends_on": [],
+   "instruction": "[movetowards] foam_brick"
+  },
+  {
+   "id": "S4",
+   "task_id": "T4",
+   "robot": "puppypi_1",
+   "action": "search",
+   "args": {
+    "object": "stapler",
+    "area": "office"
+   },
+   "depends_on": [],
+   "instruction": "[search] stapler in office"
+  }
+ ],
+ "world": {
+  "entities": {
+   "office": {
+    "kind": "room"
+   },
+   "low_desk": {
+    "kind": "surface",
+    "in": "office"
+   },
+   "power_drill": {
+    "kind": "object",
+    "in": "low_desk"
+   },
+   "scissors": {
+    "kind": "object",
+    "in": "low_desk"
+   },
+   "cracker_box": {
+    "kind": "object",
+    "in": "office"
+   },
+   "marker": {
+    "kind": "object",
+    "in": "office"
+   },
+   "foam_brick": {
+    "kind": "object",
+    "in": "office"
+   },
+   "coffee_can": {
+    "kind": "object",
+    "in": "office"
+   },
+   "stapler": {
+    "kind": "object",
+    "in": "office"
+   }
+  },
+  "open": [],
+  "robots": {
+   "puppypi_1": {
+    "at": "office"
+   }
+  }
+ }
+}

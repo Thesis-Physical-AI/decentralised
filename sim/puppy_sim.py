@@ -18,7 +18,9 @@ import omni.replicator.core as rep
 from isaacsim.core.experimental.objects import DistantLight, GroundPlane
 from isaacsim.core.experimental.prims import Articulation, XformPrim
 from isaacsim.core.simulation_manager import SimulationManager
-from pxr import Gf, UsdGeom, UsdLux, UsdPhysics
+from pxr import Gf, Usd, UsdGeom, UsdLux, UsdPhysics
+
+from sim.assets import asset_url
 
 from puppy_agent.gait import LEGS, TrotGait, leg_ik, stand_feet
 from puppy_agent.navigation import Pose2D
@@ -75,6 +77,36 @@ def build_world(stage, world):
             _box(stage, path, spec["position"], shape["size"], shape["color"])
         elif shape["type"] == "sphere":
             _sphere(stage, path, spec["position"], shape["radius"], shape["color"])
+        elif shape["type"] == "asset":
+            _asset(stage, path, spec["position"], shape)
+
+
+def _asset(stage, path, position, shape):
+    """A library model resting at position (bbox centred on x, y; bottom at z), static, with colliders."""
+    holder = UsdGeom.Xform.Define(stage, path)
+    model = stage.DefinePrim(path + "/model", "Xform")
+    model.GetReferences().AddReference(asset_url(shape["usd"]))
+    scale, yaw = float(shape.get("scale", 1.0)), float(shape.get("yaw", 0.0))
+    inner = UsdGeom.Xformable(model)
+    inner.ClearXformOpOrder()
+    inner.AddRotateZOp().Set(yaw)
+    inner.AddScaleOp().Set(Gf.Vec3d(scale, scale, scale))
+    for prim in Usd.PrimRange(model):  # static colliders: the lidar, camera rays and the robot all see it
+        if prim.IsA(UsdGeom.Mesh):
+            UsdPhysics.CollisionAPI.Apply(prim)
+            UsdPhysics.MeshCollisionAPI.Apply(prim).CreateApproximationAttr("convexHull")
+        if prim.HasAPI(UsdPhysics.RigidBodyAPI):
+            prim.RemoveAPI(UsdPhysics.RigidBodyAPI)
+    bounds = UsdGeom.BBoxCache(Usd.TimeCode.Default(), [UsdGeom.Tokens.default_, UsdGeom.Tokens.render])
+    box = bounds.ComputeWorldBound(model).ComputeAlignedRange()
+    if box.IsEmpty():
+        raise RuntimeError(f"asset {shape['usd']} has no geometry (not found at {asset_url(shape['usd'])}?)")
+    lo, hi = box.GetMin(), box.GetMax()
+    print(f"asset {path.rsplit('/', 1)[-1]}: {shape['usd']} size {hi[0] - lo[0]:.3f} x {hi[1] - lo[1]:.3f} x "
+          f"{hi[2] - lo[2]:.3f} m (scale {scale})", flush=True)
+    x, y, z = position
+    UsdGeom.Xformable(holder).AddTranslateOp().Set(
+        Gf.Vec3d(x - (lo[0] + hi[0]) / 2, y - (lo[1] + hi[1]) / 2, z - lo[2]))
 
 
 class PuppySim:

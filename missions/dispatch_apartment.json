@@ -1,0 +1,112 @@
+{
+ "mission_id": "M-APARTMENT",
+ "allocations": [],
+ "unassigned": [],
+ "steps": [
+  {
+   "id": "S1",
+   "task_id": "T1",
+   "robot": "puppypi_1",
+   "action": "movetowards",
+   "args": {
+    "target": "mug"
+   },
+   "depends_on": [],
+   "instruction": "[movetowards] mug"
+  },
+  {
+   "id": "S2",
+   "task_id": "T2",
+   "robot": "puppypi_1",
+   "action": "search",
+   "args": {
+    "object": "banana",
+    "area": "kitchen"
+   },
+   "depends_on": [],
+   "instruction": "[search] banana in kitchen"
+  },
+  {
+   "id": "S3",
+   "task_id": "T3",
+   "robot": "puppypi_1",
+   "action": "movetowards",
+   "args": {
+    "target": "bowl"
+   },
+   "depends_on": [],
+   "instruction": "[movetowards] bowl"
+  },
+  {
+   "id": "S4",
+   "task_id": "T4",
+   "robot": "puppypi_1",
+   "action": "search",
+   "args": {
+    "object": "teapot",
+    "area": "kitchen"
+   },
+   "depends_on": [],
+   "instruction": "[search] teapot in kitchen"
+  }
+ ],
+ "world": {
+  "entities": {
+   "kitchen": {
+    "kind": "room"
+   },
+   "living_room": {
+    "kind": "room"
+   },
+   "low_table": {
+    "kind": "surface",
+    "in": "kitchen"
+   },
+   "coffee_table": {
+    "kind": "surface",
+    "in": "living_room"
+   },
+   "banana": {
+    "kind": "object",
+    "in": "low_table"
+   },
+   "bowl": {
+    "kind": "object",
+    "in": "low_table"
+   },
+   "bleach_bottle": {
+    "kind": "object",
+    "in": "kitchen"
+   },
+   "mug": {
+    "kind": "object",
+    "in": "coffee_table"
+   },
+   "sugar_box": {
+    "kind": "object",
+    "in": "living_room"
+   },
+   "clamp": {
+    "kind": "object",
+    "in": "living_room"
+   },
+   "teapot": {
+    "kind": "object",
+    "in": "kitchen"
+   },
+   "kitchen_door": {
+    "kind": "door",
+    "connects": [
+     "kitchen",
+     "living_room"
+    ]
+   }
+  },
+  "open": [],
+  "robots": {
+   "puppypi_1": {
+    "at": "living_room"
+   }
+  }
+ }
+}

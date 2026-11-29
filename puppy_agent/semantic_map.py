@@ -58,3 +58,18 @@ def without_positions(world):
     blind["entities"] = {name: {key: value for key, value in spec.items() if key not in ("position", "approach")}
                          for name, spec in world["entities"].items()}
     return blind
+
+
+def name_phrase(name):
+    """'tomato_soup_can' -> 'a tomato soup can', 'apple' -> 'an apple': what a person would call it."""
+    words = name.replace("_", " ").replace("-", " ").strip()
+    words = " ".join(w for w in words.split() if not w.isdigit())  # drop instance numbers (mug_2)
+    return ("an " if words[:1].lower() in "aeiou" else "a ") + words
+
+
+def names_only(world):
+    """The world with every description replaced by the entity's name: the robot is asked about "a banana",
+    never about the scene's appearance hints ("a yellow box"), which need realistic object models."""
+    out = dict(world)
+    out["entities"] = {name: {**spec, "description": name_phrase(name)} for name, spec in world["entities"].items()}
+    return out

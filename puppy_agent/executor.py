@@ -26,6 +26,8 @@ from dataclasses import dataclass, field
 
 from . import contracts as c
 from .explorer import choose, find_frontiers
+from .landmarks import Landmarks
+from .rooms import RoomVotes
 from .navigation import ABORTED, CANCELED, SUCCEEDED, Pose2D
 from .live_feed import LiveFeed, Rotation, frame_questions
 from .perception import Detection, direction_bearing
@@ -58,6 +60,8 @@ class ExecutorConfig:
     # exploration (autonomous SLAM mode: an occupancy source is given to the executor)
     explore_min_frontier_m: float = 0.3  # ignore frontiers shorter than this
     explore_max_goals: int = 40  # frontier goals per step before giving up (DECISION_LIMIT)
+    use_landmarks: bool = True  # live steps drive back to where the robot itself confirmed an entity before
+    second_view_m: float = 0.0  # > 0: a sighting also needs agreement from a viewpoint this far to the side
     motion: MotionLimits = field(default_factory=MotionLimits)
 
 
@@ -91,6 +95,8 @@ class StepExecutor:
         self.feed = None
         self.feed_stats = None
         self.occupancy = occupancy
+        self.landmarks = Landmarks()  # the robot's own confirmed entity locations, kept for the whole session
+        self.rooms = RoomVotes([e.name for e in semantic_map.entities.values() if e.kind == "room"])
 
     # -- public ------------------------------------------------------------------------------
     def execute(self, assignment, robot_id):
@@ -203,6 +209,7 @@ class StepExecutor:
         while the robot keeps executing its last command."""
         history, rotation = [], Rotation()
         self._open_feed(entity, history)
+        self._revisit(entity)
         while True:
             analysis = self._next_analysis()
             # rotation while searching, including while the model was thinking
@@ -221,6 +228,8 @@ class StepExecutor:
             if action == "arrived":
                 arrived, why = self._accept_arrival(entity)
                 if arrived:
+                    mark = self._landmark(entity, "arrival")
+                    self._observe("entity_located", entity.name, self.landmarks.observation_value(mark), self._confirmed)
                     return f"at {entity.name} (live selector, {len(history)} decisions)"
                 self._event("rejected", analysis, why)
                 action = "forward"  # not there yet: keep approaching
@@ -240,7 +249,7 @@ class StepExecutor:
         stops the robot, and a frame taken after stopping must agree. The robot turns on only after a frame
         taken at the current heading has been analysed, so a slow model cannot turn past an unseen view."""
         self._open_feed(target, [])
-        if region.approach is not None:
+        if not self._revisit(target) and region.approach is not None:
             self._navigate_to(region.approach)
         step = 2 * math.pi / self.config.search_turns
         for turn in range(self.config.search_turns):
@@ -265,6 +274,30 @@ class StepExecutor:
         self._observe("entity_absent", target.name, {"in": region.name}, None)
         raise _StepEnded(c.BLOCKED, "OBJECT_NOT_FOUND", f"{target.name} not seen in {region.name} after a full turn")
 
+    # -- landmarks -----------------------------------------------------------------------------
+    def _landmark(self, entity, kind):
+        mark = self.landmarks.record(entity.name, self.robot.odom(), kind, self.step.step_id,
+                                     self.step.plan_revision, self.robot.now())
+        self.on_event({"step_id": self.step.step_id, "event": "landmark", "entity": entity.name, **mark.to_dict()})
+        return mark
+
+    def _revisit(self, entity):
+        """Drive back to where this entity was confirmed before (this session); True if the robot got there."""
+        pose = self.landmarks.revisit_pose(entity.name) if self.config.use_landmarks else None
+        if pose is None:
+            return False
+        self.on_event({"step_id": self.step.step_id, "event": "revisit", "entity": entity.name,
+                       "goal": [round(pose.x, 3), round(pose.y, 3), round(pose.yaw, 3)]})
+        try:
+            self._navigate_to(pose)
+        except _StepEnded as end:
+            if end.reason_code != "PATH_BLOCKED":
+                raise
+            self.on_event({"step_id": self.step.step_id, "event": "rejected", "action": "revisit",
+                           "reason": f"landmark revisit failed: {end.reason}"})  # fall back to looking
+            return False
+        return True
+
     # -- exploration (autonomous mode) ---------------------------------------------------------
     def _explore_until_seen(self, entity):
         """Drive to frontiers of the robot's own map while the feed watches, until a confirmed sighting of
@@ -275,7 +308,7 @@ class StepExecutor:
             grid = self.occupancy()
             pose = self.robot.odom()
             frontiers = find_frontiers(grid, self.config.explore_min_frontier_m) if grid is not None else []
-            frontier = choose(frontiers, pose, blacklist)
+            frontier = choose(frontiers, pose, blacklist, bias=self.rooms.bias(self._room_of(entity)))
             explored = f"{grid.known_free_m2():.1f} m2 free space mapped" if grid is not None else "no map yet"
             if frontier is None:
                 raise _StepEnded(c.BLOCKED, "OBJECT_NOT_FOUND",
@@ -307,6 +340,20 @@ class StepExecutor:
             if self._look_around(entity):
                 return
 
+    def _room_of(self, entity):
+        """The room a step is about: the entity itself, or the first room among its containers (semantic
+        knowledge only, no coordinates). For a search, the searched area is used when it is a room."""
+        area = self.step.args.get("area") if self.step.action == "search" else None
+        if area and self.map.get(area) is not None and self.map.get(area).kind == "room":
+            return area
+        seen = set()
+        while entity is not None and entity.name not in seen:
+            if entity.kind == "room":
+                return entity.name
+            seen.add(entity.name)
+            entity = self.map.get(entity.parent) if entity.parent else None
+        return None
+
     def _look_around(self, entity):
         """A full turn in search_turns increments at the current spot; True on a confirmed sighting."""
         step = 2 * math.pi / self.config.search_turns
@@ -323,7 +370,8 @@ class StepExecutor:
         return False
 
     def _found(self, target, region, turn):
-        self._observe("entity_located", target.name, {"in": region.name}, self._confirmed)
+        mark = self._landmark(target, "sighting")
+        self._observe("entity_located", target.name, self.landmarks.observation_value(mark, region.name), self._confirmed)
         return f"found {target.name} in {region.name} after {turn} turns (live feed)"
 
     def _confirm_seen(self, target):
@@ -331,7 +379,43 @@ class StepExecutor:
         self._confirmed = Detection(analysis.visible, analysis.visible_p, analysis.source)
         if not analysis.visible:
             self._event("rejected", analysis, f"{target.name} not confirmed on a still image")
-        return analysis.visible
+            return False
+        if self.config.second_view_m > 0:
+            return self._confirm_from_second_view(target)
+        return True
+
+    def _confirm_from_second_view(self, target):
+        """A small VLM can be confidently wrong from one viewpoint: move second_view_m sideways (left, else
+        right, else back) keeping the heading, and require a still image from there to agree too."""
+        pose, d = self.robot.odom(), self.config.second_view_m
+        side = (-math.sin(pose.yaw), math.cos(pose.yaw))
+        candidates = [("left", Pose2D(pose.x + d * side[0], pose.y + d * side[1], pose.yaw)),
+                      ("right", Pose2D(pose.x - d * side[0], pose.y - d * side[1], pose.yaw)),
+                      ("back", None)]
+        for label, goal in candidates:
+            if goal is None:
+                self.nav.back_up(d)
+            else:
+                self.nav.go_to(goal)
+            while self.nav.result() is None:
+                self._tick()
+                self.nav.spin_once()
+                self.robot.advance(self.config.control_dt)
+                self._pump()
+            if self.nav.result() != SUCCEEDED:
+                continue  # blocked that way: try the next viewpoint
+            second = self._still_analysis()
+            agreed = bool(second.visible)
+            self.on_event({"step_id": self.step.step_id, "event": "second_view", "entity": target.name,
+                           "side": label, "visible": agreed})
+            if agreed:
+                self._confirmed = Detection(True, min(self._confirmed.confidence, second.visible_p), second.source)
+            else:
+                self._event("rejected", second, f"{target.name} not confirmed from a second viewpoint ({label})")
+            return agreed
+        self.on_event({"step_id": self.step.step_id, "event": "rejected", "action": "second_view",
+                       "reason": "no second viewpoint reachable; sighting not confirmed"})
+        return False
 
     def _accept_arrival(self, entity):
         """Deterministic checks before an "arrived" claim ends the step."""
@@ -343,6 +427,7 @@ class StepExecutor:
         if not self.config.confirm_arrival:
             return True, ""
         analysis = self._still_analysis()
+        self._confirmed = Detection(analysis.visible, analysis.visible_p, analysis.source)
         return (analysis.visible and (map_near or analysis.near) and validate(analysis.action) == "arrived",
                 f"not confirmed on a still image (action={analysis.action}, visible={analysis.visible}, near={analysis.near})")
 
@@ -381,6 +466,12 @@ class StepExecutor:
                          p={k: round(v["p_yes"], 4) for k, v in analysis.answers.items() if "p_yes" in v},
                          scores={k: round(v, 4) for k, v in (analysis.action_scores or {}).items()})
             self._latest_analysis = analysis
+            if analysis.scene:
+                pose = self.robot.odom()
+                named = self.rooms.add(analysis.scene, pose.x, pose.y)
+                if named:
+                    self.on_event({"step_id": self.step.step_id, "event": "room_vote", "rooms": named,
+                                   "at": [round(pose.x, 2), round(pose.y, 2)]})
 
     def _take_analysis(self, newer_than=-math.inf):
         analysis, self._latest_analysis = self._latest_analysis, None

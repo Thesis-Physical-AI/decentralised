@@ -10,6 +10,7 @@ real PuppyPi) offers, all relative to the robot's namespace (e.g. /puppypi_1):
     safety              std_msgs/String           in  ("" while safe, else the problem)
     ground_truth/pose   geometry_msgs/PoseStamped in  (simulator only: world-frame truth for scoring)
     map                 nav_msgs/OccupancyGrid    in  (the robot's own map: slam_toolbox, or the oracle world map)
+    landmarks           visualization_msgs/MarkerArray out (entities the robot confirmed, for RViz)
     /clock              sim time; every node runs with use_sim_time
 
 Nav2Actions turns Nav2's NavigateToPose / Spin / BackUp action clients into the goal handles that
@@ -66,6 +67,8 @@ class RosRobot:
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self._map = None
         node.create_subscription(OccupancyGrid, "map", self._on_map, latched)
+        from visualization_msgs.msg import MarkerArray
+        self._landmarks = node.create_publisher(MarkerArray, "landmarks", latched)
         self._tf = tf2_ros.Buffer()
         self._tf_listener = tf2_ros.TransformListener(self._tf, node)
 
@@ -144,6 +147,34 @@ class RosRobot:
 
     def safety(self):
         return self._safety
+
+    def publish_landmarks(self, marks):
+        """RViz markers: a sphere and label at each landmark (or an arrow from where a sighting was made)."""
+        from visualization_msgs.msg import Marker, MarkerArray
+        array, stamp = MarkerArray(), self.node.get_clock().now().to_msg()
+        for i, mark in enumerate(marks):
+            x, y, yaw = mark.seen_from
+            for j, kind in enumerate(("shape", "text")):
+                m = Marker()
+                m.header.frame_id, m.header.stamp = self.map_frame, stamp
+                m.ns, m.id, m.action = "landmarks", 2 * i + j, Marker.ADD
+                px, py = mark.position if mark.position else (x, y)
+                m.pose.position.x, m.pose.position.y = float(px), float(py)
+                if kind == "text":
+                    m.type, m.text = Marker.TEXT_VIEW_FACING, f"{mark.name} ({mark.kind})"
+                    m.pose.position.z, m.scale.z = 0.35, 0.12
+                    m.color.r = m.color.g = m.color.b = m.color.a = 1.0
+                elif mark.position:
+                    m.type, m.pose.position.z = Marker.SPHERE, 0.1
+                    m.scale.x = m.scale.y = m.scale.z = 0.15
+                    m.color.r, m.color.g, m.color.b, m.color.a = 0.15, 0.8, 0.35, 0.9
+                else:
+                    m.type = Marker.ARROW  # sighting: where it was seen from, pointing where it was seen
+                    m.pose.orientation.z, m.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
+                    m.scale.x, m.scale.y, m.scale.z = 0.5, 0.05, 0.05
+                    m.color.r, m.color.g, m.color.b, m.color.a = 0.95, 0.65, 0.1, 0.9
+                array.markers.append(m)
+        self._landmarks.publish(array)
 
     def occupancy(self):
         """The newest occupancy grid of the robot's map (explorer.Grid), or None before the first one."""

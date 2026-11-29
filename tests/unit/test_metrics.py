@@ -103,3 +103,39 @@ def test_revisions_are_scored_separately():
     assert [(s["revision"], s["step_id"]) for s in result["steps"]] == [(0, "S1"), (1, "S1")]
     assert result["mission"]["revisions"] == 2
     assert result["mission"]["statuses"] == {"BLOCKED": 1, "SUCCEEDED": 1}
+
+
+def test_landmark_error_in_the_world_frame_for_both_map_modes():
+    world = {**WORLD, "robot": {"start": [1.0, 0.0, 90.0]}}
+    event = {"sim_t": 1.0, "plan_revision": 0, "step_id": "S1", "event": "landmark", "entity": "table",
+             "kind": "arrival", "position": [0.0, -1.0]}
+    # oracle world map: map == world, so (0, -1) is 2.24 m from the table at (2, 0)
+    oracle = metrics.score(world, [event], [], meta={"map": "world"})
+    assert oracle["landmarks"][0]["error_m"] == pytest.approx(math.hypot(2.0, 1.0), abs=1e-3)
+    # SLAM map: origin at the spawn pose (1, 0) facing +y, so map (0, -1) is world (2, 0): exact
+    slam = metrics.score(world, [event], [], meta={"map": "slam"})
+    assert slam["landmarks"][0]["error_m"] == pytest.approx(0.0, abs=1e-3)
+    assert slam["mission"]["landmarks"] == 1 and slam["mission"]["landmark_error_mean_m"] == 0.0
+
+
+def test_slam_pose_error_uses_the_spawn_pose_as_map_origin():
+    world = {"robot": {"start": [1.0, 1.0, 0.0]}, "entities": {}}
+    track = [(0.0, 1.0, 1.0, 0.0), (1.0, 2.0, 1.0, 0.0)]
+    estimates = [(0.0, 0.0, 0.0), (1.0, 1.1, 0.0)]  # 0.1 m ahead of the truth at t=1
+    errors = metrics.pose_errors(world, estimates, track, "slam")
+    assert errors["pose_error_final_m"] == pytest.approx(0.1) and errors["pose_error_max_m"] == pytest.approx(0.1)
+
+
+def test_map_quality_against_the_true_raster():
+    import numpy as np
+    from puppy_agent.explorer import Grid
+    world = {"robot": {"start": [0.0, 0.0, 0.0]}, "room": {"size": [2.0, 2.0]}, "entities": {}}
+    res = 0.1
+    cells = np.full((30, 30), -1, dtype=np.int16)  # robot map: origin (-1.5, -1.5), 3 x 3 m
+    cells[5:25, 5:15] = 0  # the left half of the room mapped as free
+    grid = Grid(cells, res, -1.5, -1.5)
+    q = metrics.map_quality(world, grid, "world")
+    assert 0.4 < q["explored_free_fraction"] < 0.6
+    assert q["map_agreement"] > 0.9
+    cells[5:25, 15:25] = 0
+    assert metrics.map_quality(world, Grid(cells, res, -1.5, -1.5), "world")["explored_free_fraction"] > 0.9

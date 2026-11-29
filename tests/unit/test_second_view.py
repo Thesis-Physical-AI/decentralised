@@ -1,0 +1,41 @@
+"""Decision 27: a VLM sighting counts only when a second viewpoint agrees."""
+from puppy_agent import contracts as c
+from puppy_agent.live_feed import FrameAnalysis
+
+from .fakes import KinematicRobot
+from .test_executor import step
+from .test_exploration import explorer, mapped_up_to
+
+
+class SeenWhere:
+    """Visible while the robot's y is within `band` of 0 (e.g. only along one line of sight)."""
+
+    def __init__(self, robot, band):
+        self.robot, self.band = robot, band
+
+    def analyze(self, image, questions, entity):
+        visible = abs(self.robot.odom().y) <= self.band
+        return FrameAnalysis("vlm", 0.0, {}, visible=visible, visible_p=0.9 if visible else 0.0,
+                             action="arrived" if visible else "search")
+
+
+def run_search(perceiver_band, known=99.0):
+    robot, events = KinematicRobot(), []
+    executor = explorer(robot, SeenWhere(robot, perceiver_band), mapped_up_to(known), events)
+    executor.config.second_view_m = 0.35
+    result = executor.execute(step("search", {"object": "apple", "area": "living_room"}), "puppypi_1")
+    return result, events
+
+
+def test_sighting_confirmed_from_a_second_viewpoint():
+    result, events = run_search(perceiver_band=1.0)
+    assert result.status == c.SUCCEEDED, result.reason
+    views = [e for e in events if e["event"] == "second_view"]
+    assert views and views[0]["visible"] and views[0]["side"] == "left"
+
+
+def test_a_sighting_the_second_view_contradicts_does_not_count():
+    result, events = run_search(perceiver_band=0.1)  # only visible from the original line of sight
+    assert result.status == c.BLOCKED and result.reason_code == "OBJECT_NOT_FOUND"
+    assert any(e["event"] == "second_view" and not e["visible"] for e in events)
+    assert any(e["event"] == "rejected" and "second viewpoint" in e["reason"] for e in events)
