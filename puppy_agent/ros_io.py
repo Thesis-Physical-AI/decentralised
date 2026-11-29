@@ -198,10 +198,23 @@ class Nav2Actions:
         self.spin_allowance_s, self.back_up_allowance_s = spin_allowance_s, back_up_allowance_s
         self.server_timeout_s = server_timeout_s
 
-    def wait_ready(self):
+    def wait_ready(self, lifecycle_manager="lifecycle_manager_navigation"):
+        """Block until Nav2 is active: its action servers exist once configured but accept goals only when active."""
+        from std_srvs.srv import Trigger
+        deadline = time.monotonic() + self.server_timeout_s
         for name, client in self._clients.items():
-            if not client.wait_for_server(timeout_sec=self.server_timeout_s):
+            if not client.wait_for_server(timeout_sec=max(0.1, deadline - time.monotonic())):
                 raise RuntimeError(f"Nav2 action server '{client._action_name}' ({name}) not available")
+        is_active = self.node.create_client(Trigger, f"{lifecycle_manager}/is_active")
+        while time.monotonic() < deadline:
+            if is_active.wait_for_service(timeout_sec=1.0):
+                future = is_active.call_async(Trigger.Request())
+                rclpy.spin_until_future_complete(self.node, future, timeout_sec=5.0)
+                if future.done() and future.result().success:
+                    self.node.destroy_client(is_active)
+                    return
+            rclpy.spin_once(self.node, timeout_sec=0.5)
+        raise RuntimeError(f"Nav2 did not become active within {self.server_timeout_s:.0f} s")
 
     @staticmethod
     def _duration(seconds):

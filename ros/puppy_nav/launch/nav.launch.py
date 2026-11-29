@@ -28,6 +28,10 @@ def params_for(namespace, map_yaml):
     with open(os.path.join(CONFIG, "nav2_params.yaml"), encoding="utf-8") as f:
         text = f.read().replace("<ns>", namespace)
     text = text.replace('yaml_filename: ""', f'yaml_filename: "{map_yaml}"')
+    # Parameter-file keys must match the node's full name (/<ns>/<node>), so nest everything under the namespace.
+    body = "\n".join(("  " + line) if line.strip() and not line.lstrip().startswith("#") else line
+                     for line in text.splitlines())
+    text = f"{namespace}:\n{body}\n"
     handle, path = tempfile.mkstemp(prefix=f"nav2_{namespace}_", suffix=".yaml")
     with os.fdopen(handle, "w", encoding="utf-8") as f:
         f.write(text)
