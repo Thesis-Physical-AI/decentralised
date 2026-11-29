@@ -49,7 +49,13 @@ if args.session_dir and not args.dispatch:
 if args.feed_hz < 1.0:
     parser.error("--feed-hz must be at least 1")
 if args.map == "slam":
-    parser.error("--map slam is not implemented yet (phase 3); use --map world")
+    # Autonomous mode: the agent knows entity names and kinds only (no coordinates), so world-file
+    # approach poses and map distances cannot be used. Ground-truth perception stays possible as a
+    # labelled oracle ablation (meta.oracle_perception) for testing navigation separately from the VLM.
+    if args.approach == "map":
+        parser.error("--map slam has no world-file approach poses: use --approach live (or visual)")
+    if args.near_source == "map":
+        parser.error("--map slam has no world-file positions: use --near-source vlm")
 
 import rclpy  # noqa: E402
 
@@ -59,7 +65,7 @@ from puppy_agent.navigation import SimpleNavigator  # noqa: E402
 from puppy_agent.perception import GroundTruthPerceiver  # noqa: E402
 from puppy_agent.ros_io import Nav2Actions, RosRobot, make_node  # noqa: E402
 from puppy_agent.runner import EventLog, MissionRunner, run_session, vlm_perceiver  # noqa: E402
-from puppy_agent.semantic_map import SemanticMap  # noqa: E402
+from puppy_agent.semantic_map import SemanticMap, without_positions  # noqa: E402
 
 CAMERA_HFOV = 2 * math.atan(20.955 / (2 * 12.0))  # sim/puppy_sim.py CAMERA_HFOV (12 mm lens, 20.955 mm aperture)
 
@@ -143,12 +149,16 @@ def main():
     config = ExecutorConfig(approach=args.approach, near_source=args.near_source, camera_hfov_rad=CAMERA_HFOV,
                             max_queries={"map": 12, "visual": 60, "live": 1000}[args.approach],
                             feed_hz=args.feed_hz, feed_mode=args.feed_mode, open_tokens=args.open_tokens)
-    executor = StepExecutor(robot, navigator, perceiver, SemanticMap.from_world(world),
+    known = without_positions(world) if args.map == "slam" else world  # what the agent may know of the world
+    executor = StepExecutor(robot, navigator, perceiver, SemanticMap.from_world(known),
                             camera=robot.capture, safety_check=robot.safety, config=config,
-                            on_query=save_image, on_event=events)
+                            on_query=save_image, on_event=events,
+                            occupancy=robot.occupancy if args.map == "slam" else None)
     runner = MissionRunner(robot, executor, robot_id, out,
                            meta={"perceiver": args.perceiver, "approach": args.approach, "nav": args.nav,
-                                 "map": args.map, "world": os.path.basename(args.world)})
+                                 "map": args.map, "world": os.path.basename(args.world),
+                                 "oracle_perception": args.perceiver == "ground_truth",
+                                 "oracle_map": args.map == "world"})
     try:
         if args.session_dir:
             sim = SimControl(node)

@@ -51,8 +51,12 @@ def setup(context):
     actions = []
     lifecycle = list(NAV_NODES)
     if slam:
+        # slam_toolbox is a lifecycle node in Jazzy: the lifecycle manager configures and activates it first,
+        # so map -> odom and /map exist before the costmaps come up.
         actions.append(Node(package="slam_toolbox", executable="async_slam_toolbox_node", name="slam_toolbox",
-                            namespace=ns, output="screen", parameters=[params, common], remappings=TF_REMAP))
+                            namespace=ns, output="screen",
+                            parameters=[params, common, {"use_lifecycle_manager": True}], remappings=TF_REMAP))
+        lifecycle.insert(0, "slam_toolbox")
     else:
         actions.append(Node(package="nav2_map_server", executable="map_server", name="map_server",
                             namespace=ns, output="screen", parameters=[params, common], remappings=TF_REMAP))

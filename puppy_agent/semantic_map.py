@@ -45,3 +45,16 @@ class SemanticMap:
 
     def get(self, name):
         return self.entities.get(name)
+
+
+def without_positions(world):
+    """The world as an autonomous robot may know it: names, kinds, descriptions and containment only.
+
+    Drops every entity position and approach pose and the robot's start pose, so nothing in the agent can
+    navigate by simulator coordinates (autonomous SLAM mode). The simulator and the scorer keep the full world.
+    """
+    blind = {key: value for key, value in world.items() if key not in ("entities", "robot")}
+    blind["robot"] = {key: value for key, value in world.get("robot", {}).items() if key != "start"}
+    blind["entities"] = {name: {key: value for key, value in spec.items() if key not in ("position", "approach")}
+                         for name, spec in world["entities"].items()}
+    return blind

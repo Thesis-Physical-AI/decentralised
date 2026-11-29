@@ -71,7 +71,8 @@ def main(argv=None):
     meta = {"world_file": str(args.world)}
     if (run / "results.json").exists():
         results = json.loads((run / "results.json").read_text(encoding="utf-8"))
-        meta.update({k: results.get(k) for k in ("mission_id", "perceiver", "approach", "nav", "map", "world")})
+        meta.update({k: results.get(k) for k in ("mission_id", "perceiver", "approach", "nav", "map", "world",
+                                                "oracle_perception", "oracle_map")})
     track = scans = safety = recoveries = []
     if (run / "bag").is_dir():
         try:

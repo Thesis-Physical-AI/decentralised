@@ -9,6 +9,7 @@ real PuppyPi) offers, all relative to the robot's namespace (e.g. /puppypi_1):
     camera/image_raw    sensor_msgs/Image (rgb8)  in
     safety              std_msgs/String           in  ("" while safe, else the problem)
     ground_truth/pose   geometry_msgs/PoseStamped in  (simulator only: world-frame truth for scoring)
+    map                 nav_msgs/OccupancyGrid    in  (the robot's own map: slam_toolbox, or the oracle world map)
     /clock              sim time; every node runs with use_sim_time
 
 Nav2Actions turns Nav2's NavigateToPose / Spin / BackUp action clients into the goal handles that
@@ -20,7 +21,7 @@ import time
 import numpy as np
 import rclpy
 from geometry_msgs.msg import PoseStamped, Twist
-from nav_msgs.msg import Odometry
+from nav_msgs.msg import OccupancyGrid, Odometry
 from rclpy.parameter import Parameter
 from rclpy.time import Time
 from sensor_msgs.msg import Image
@@ -61,6 +62,10 @@ class RosRobot:
         node.create_subscription(Image, "camera/image_raw", self._on_image, 2)
         node.create_subscription(String, "safety", self._on_safety, 10)
         node.create_subscription(PoseStamped, "ground_truth/pose", self._on_truth, 10)
+        from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+        latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self._map = None
+        node.create_subscription(OccupancyGrid, "map", self._on_map, latched)
         self._tf = tf2_ros.Buffer()
         self._tf_listener = tf2_ros.TransformListener(self._tf, node)
 
@@ -76,6 +81,9 @@ class RosRobot:
 
     def _on_truth(self, msg):
         self._truth = msg
+
+    def _on_map(self, msg):
+        self._map = msg
 
     # -- Robot interface ------------------------------------------------------------------------------
     def now(self):
@@ -136,6 +144,11 @@ class RosRobot:
 
     def safety(self):
         return self._safety
+
+    def occupancy(self):
+        """The newest occupancy grid of the robot's map (explorer.Grid), or None before the first one."""
+        from .explorer import Grid
+        return Grid.from_msg(self._map) if self._map is not None else None
 
     def true_camera_pose(self):
         """World-frame camera pose from the simulator (scoring and ground-truth perception only)."""

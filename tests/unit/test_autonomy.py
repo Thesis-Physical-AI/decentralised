@@ -1,0 +1,23 @@
+import copy
+
+from puppy_agent.semantic_map import SemanticMap, without_positions
+
+WORLD = {"robot": {"id": "puppypi_1", "start": [1.0, 2.0, 0.0]},
+         "room": {"size": [4, 4]},
+         "entities": {"lounge": {"kind": "room", "approach": [0, 0, 0]},
+                      "table": {"kind": "surface", "in": "lounge", "description": "a brown box",
+                                "position": [1.0, 0.5, 0.2], "approach": [0.4, 0.5, 0.0]}}}
+
+
+def test_autonomous_world_has_no_coordinates():
+    original = copy.deepcopy(WORLD)
+    blind = without_positions(WORLD)
+    assert blind["robot"] == {"id": "puppypi_1"}
+    assert blind["entities"]["table"] == {"kind": "surface", "in": "lounge", "description": "a brown box"}
+    assert "approach" not in blind["entities"]["lounge"]
+    assert WORLD == original  # the simulator's and scorer's copy is untouched
+
+
+def test_semantic_map_from_the_autonomous_world_cannot_navigate_by_coordinates():
+    table = SemanticMap.from_world(without_positions(WORLD)).get("table")
+    assert table.position is None and table.approach is None and table.parent == "lounge"

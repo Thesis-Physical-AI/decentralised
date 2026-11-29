@@ -25,7 +25,8 @@ import math
 from dataclasses import dataclass, field
 
 from . import contracts as c
-from .navigation import ABORTED, CANCELED, SUCCEEDED
+from .explorer import choose, find_frontiers
+from .navigation import ABORTED, CANCELED, SUCCEEDED, Pose2D
 from .live_feed import LiveFeed, Rotation, frame_questions
 from .perception import Detection, direction_bearing
 from .selector import MotionLimits, motion_for, validate
@@ -54,6 +55,9 @@ class ExecutorConfig:
     open_tokens: int = 32  # length cap of each open (worded) answer
     max_decision_age_s: float = 6.0  # discard a decision whose image is older than this when it arrives
     confirm_arrival: bool = True  # "arrived" while moving: stop, and accept only if a still image agrees
+    # exploration (autonomous SLAM mode: an occupancy source is given to the executor)
+    explore_min_frontier_m: float = 0.3  # ignore frontiers shorter than this
+    explore_max_goals: int = 40  # frontier goals per step before giving up (DECISION_LIMIT)
     motion: MotionLimits = field(default_factory=MotionLimits)
 
 
@@ -71,11 +75,13 @@ class _StepEnded(Exception):
 
 class StepExecutor:
     def __init__(self, robot, navigator, perceiver, semantic_map, camera, safety_check, config=None,
-                 on_query=None, goal_adapter=None, on_event=None):
+                 on_query=None, goal_adapter=None, on_event=None, occupancy=None):
         """camera() -> RGB image (H, W, 3 uint8). safety_check() -> "" if safe, else a reason string.
         on_query(step_id, entity, image, answer) is called after each perception query (e.g. to save images).
         on_event(dict) is called for each navigation goal and answer (e.g. for a live log).
-        goal_adapter turns a bearing into a goal for this robot type (default: ground robot)."""
+        goal_adapter turns a bearing into a goal for this robot type (default: ground robot).
+        occupancy() -> explorer.Grid of the robot's own map, or None: when given, a live step that has not
+        seen its target after a full turn explores frontiers instead of giving up (autonomous mode)."""
         self.robot, self.nav, self.perceiver, self.map = robot, navigator, perceiver, semantic_map
         self.camera, self.safety_check = camera, safety_check
         self.config = config or ExecutorConfig()
@@ -84,6 +90,7 @@ class StepExecutor:
         self.goals = goal_adapter or GroundGoalAdapter()
         self.feed = None
         self.feed_stats = None
+        self.occupancy = occupancy
 
     # -- public ------------------------------------------------------------------------------
     def execute(self, assignment, robot_id):
@@ -219,7 +226,12 @@ class StepExecutor:
                 action = "forward"  # not there yet: keep approaching
                 rotation.reset()
             if action == "search" and searched >= 2 * math.pi:
-                raise _StepEnded(c.BLOCKED, "OBJECT_NOT_FOUND", f"{entity.name} not in view after a full turn")
+                if self.occupancy is None:
+                    raise _StepEnded(c.BLOCKED, "OBJECT_NOT_FOUND", f"{entity.name} not in view after a full turn")
+                self._explore_until_seen(entity)  # raises OBJECT_NOT_FOUND once nothing is left to explore
+                rotation.reset()
+                history.append("explore")
+                continue
             history.append(action)
             self._start(motion_for(action, self.robot.odom(), history, self.config.motion), action)
 
@@ -242,8 +254,73 @@ class StepExecutor:
                     return self._found(target, region, turn)
             if self.nav.result() == ABORTED:
                 raise _StepEnded(c.BLOCKED, "PATH_BLOCKED", "spin made no progress")
+        if self.occupancy is not None:
+            try:
+                self._explore_until_seen(target)
+            except _StepEnded as end:
+                if end.reason_code == "OBJECT_NOT_FOUND":
+                    self._observe("entity_absent", target.name, {"in": region.name}, None)
+                raise
+            return self._found(target, region, self.config.search_turns).replace("turns", "turns and exploring")
         self._observe("entity_absent", target.name, {"in": region.name}, None)
         raise _StepEnded(c.BLOCKED, "OBJECT_NOT_FOUND", f"{target.name} not seen in {region.name} after a full turn")
+
+    # -- exploration (autonomous mode) ---------------------------------------------------------
+    def _explore_until_seen(self, entity):
+        """Drive to frontiers of the robot's own map while the feed watches, until a confirmed sighting of
+        `entity` (returns) or nothing is left to explore / the goal budget is spent (raises). Goals that
+        Nav2 aborts are blacklisted. The feed must be open on `entity`."""
+        blacklist, goals = [], 0
+        while True:
+            grid = self.occupancy()
+            pose = self.robot.odom()
+            frontiers = find_frontiers(grid, self.config.explore_min_frontier_m) if grid is not None else []
+            frontier = choose(frontiers, pose, blacklist)
+            explored = f"{grid.known_free_m2():.1f} m2 free space mapped" if grid is not None else "no map yet"
+            if frontier is None:
+                raise _StepEnded(c.BLOCKED, "OBJECT_NOT_FOUND",
+                                 f"{entity.name} not seen; nothing left to explore ({explored}, {goals} frontier goals)")
+            if goals >= self.config.explore_max_goals:
+                raise _StepEnded(c.BLOCKED, "OBJECT_NOT_FOUND",
+                                 f"{entity.name} not seen after {goals} frontier goals ({explored}, "
+                                 f"{len(frontiers)} frontiers left)")
+            goals += 1
+            goal = Pose2D(frontier.goal[0], frontier.goal[1], None)
+            self.on_event({"step_id": self.step.step_id, "event": "explore", "goal": [round(goal.x, 3), round(goal.y, 3)],
+                           "frontiers": len(frontiers), "frontier_m": round(frontier.size_m, 2),
+                           "mapped_free_m2": round(grid.known_free_m2(), 2)})
+            self.nav.go_to(goal)
+            while True:
+                self._tick()
+                self.nav.spin_once()
+                self.robot.advance(self.config.control_dt)
+                self._pump()
+                seen = self._take_analysis()
+                if seen is not None and seen.visible and self._confirm_seen(entity):
+                    return
+                result = self.nav.result()
+                if result is not None:
+                    if result != SUCCEEDED:
+                        blacklist.append(frontier.goal)
+                    break
+            # look around at the frontier: the camera sees only ahead, the lidar maps all around
+            if self._look_around(entity):
+                return
+
+    def _look_around(self, entity):
+        """A full turn in search_turns increments at the current spot; True on a confirmed sighting."""
+        step = 2 * math.pi / self.config.search_turns
+        for _ in range(self.config.search_turns):
+            self.nav.spin(step)
+            while self.nav.result() is None:
+                self._tick()
+                self.nav.spin_once()
+                self.robot.advance(self.config.control_dt)
+                self._pump()
+                seen = self._take_analysis()
+                if seen is not None and seen.visible and self._confirm_seen(entity):
+                    return True
+        return False
 
     def _found(self, target, region, turn):
         self._observe("entity_located", target.name, {"in": region.name}, self._confirmed)

@@ -62,8 +62,10 @@ if [[ "$nav" == "nav2" ]]; then
   bag_dir=""; [[ "$bag" == "true" ]] && bag_dir="$out/bag"
   slam="false"; [[ "$map" == "slam" ]] && slam="true"
   echo "edge: starting Nav2 (slam=$slam, rviz=$rviz, bag=${bag_dir:-off}) -> $out/nav2.log"
-  setsid ros2 launch "$HERE/ros/puppy_nav/launch/nav.launch.py" namespace:="$namespace" map:="$map_yaml" \
-    slam:="$slam" rviz:="$rviz" bag:="$bag_dir" > "$out/nav2.log" 2>&1 &
+  launch_args=(namespace:="$namespace" slam:="$slam" rviz:="$rviz")
+  [[ -n "$map_yaml" ]] && launch_args+=(map:="$map_yaml")  # ros2 launch rejects empty values
+  [[ -n "$bag_dir" ]] && launch_args+=(bag:="$bag_dir")
+  setsid ros2 launch "$HERE/ros/puppy_nav/launch/nav.launch.py" "${launch_args[@]}" > "$out/nav2.log" 2>&1 &
   pids+=($!)
 elif [[ "$bag" == "true" ]]; then
   setsid ros2 bag record -a --use-sim-time -o "$out/bag" > "$out/bag.log" 2>&1 &
