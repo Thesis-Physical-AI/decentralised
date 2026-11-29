@@ -98,3 +98,36 @@ cd "$PHYSICAL_AI_ROOT/centralized"
 # Add --dry-run to the replanning command to inspect the prompt without an API call.
 # Replanning returns a proposal for review; it never activates a replacement plan.
 # Output files must be new. Start again with a new PHYSICAL_AI_RUN for another run.
+
+# ============================================================================
+# 4. ROS 2 + NAV2 ROBOT SIDE (branch feat/ros2-nav2)
+# ============================================================================
+# Needs ROS 2 Jazzy with Nav2 and slam_toolbox:
+#   sudo apt install ros-jazzy-navigation2 ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox
+# run_edge.sh starts the Isaac sim host, Nav2 (+ RViz, rosbag) and the edge agent,
+# stops them when the mission ends, then scores the run into <out>/metrics.json.
+# In the dashboard: Navigator "Nav2 · ROS 2", Map "World map · oracle" or "SLAM · autonomous".
+cd "$PHYSICAL_AI_ROOT/decentralised"
+
+# Oracle baseline: world-file map, approach poses, ground-truth perception.
+./run_edge.sh --dispatch missions/dispatch_one_room.json --world sim/worlds/one_room.json \
+  --perceiver ground_truth --nav nav2 --map world
+
+# Autonomous: fresh SLAM map, no world coordinates, frontier exploration, live VLM,
+# name-only queries ("a banana"), second-viewpoint confirmation, landmarks.
+./run_edge.sh --dispatch missions/dispatch_kitchen.json --world sim/worlds/kitchen.json \
+  --perceiver vlm --approach live --nav nav2 --map slam
+
+# Straight-line baseline navigator over ROS 2: --nav simple (world map only).
+# Options: --headless (also no RViz), --no-rviz, --no-bag, --odom-noise SIGMA, --out DIR.
+# Scenes: one_room, kitchen, office, apartment (realistic YCB objects download once).
+
+# Re-score a finished run (needs a sourced ROS 2 for the bag):
+python3 score_run.py --run <out> --world sim/worlds/one_room.json
+
+# Compare runs or run a batch (tables + plots; no Gemini, fixed dispatches):
+cd "$PHYSICAL_AI_ROOT/centralized"
+python3 analysis/compare_runs.py --batch --repeats 5 --nav nav2 simple \
+  --scenario ../decentralised/missions/dispatch_one_room.json ../decentralised/sim/worlds/one_room.json \
+  --out outputs/comparison/one_room
+python3 analysis/compare_runs.py outputs/dashboard outputs/comparison --out outputs/comparison/all

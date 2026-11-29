@@ -72,6 +72,23 @@ without waypoints are rejected. Room inspection still requires a visual observat
 For the first central-to-edge integration boundary, see the
 [dispatch adapter contract notes](docs/DISPATCH_ADAPTER.md).
 
+## ROS 2 + Nav2 robot side
+
+`run_edge.sh` runs the robot as ROS 2 nodes: the Isaac Sim host (`sim/sim_host.py`: gait, odometry,
+lidar, camera, `/clock`), Nav2 with a static world map or slam_toolbox (`ros/puppy_nav/`), and the edge
+agent (`edge_agent.py`), which executes the dispatch through Nav2 actions. Two map modes:
+
+- `--map world`: oracle baseline. Nav2 plans on a map rasterised from the world file and steps use its
+  approach poses.
+- `--map slam`: autonomous. The robot maps from scratch and its start is the map origin. It never sees world
+  coordinates (`semantic_map.without_positions`), explores frontiers while the VLM watches, asks about entities
+  by name only, confirms sightings from a second viewpoint and keeps landmarks for the session.
+
+After each run, `score_run.py` writes `metrics.json`: outcome correctness, path, approach and landmark error,
+Nav2 recoveries, clearance, VLM precision/recall, and SLAM coverage and pose error. It uses simulator truth
+from the rosbag, which the agent never reads. `centralized/analysis/compare_runs.py` aggregates runs.
+Commands: `commands.md` section 4.
+
 ## Contents
 
 | Path | What it is |
