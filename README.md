@@ -3,13 +3,6 @@
 A simulated Hiwonder PuppyPi quadruped in Isaac Sim 6.x, plus a Python environment with the
 [SmolVLM](https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct) vision-language model.
 
-> **System documentation (source of truth for both repos)** lives in the centralized repo:
-> [Architecture](https://github.com/Thesis-Physical-AI/centralized/blob/main/docs/SYSTEM_ARCHITECTURE.md) ·
-> [Interface contracts](https://github.com/Thesis-Physical-AI/centralized/blob/main/docs/INTERFACE_CONTRACTS.md) ·
-> [Open decisions](https://github.com/Thesis-Physical-AI/centralized/blob/main/docs/DECISIONS.md) ·
-> [Roadmap](https://github.com/Thesis-Physical-AI/centralized/blob/main/docs/ROADMAP.md).
-> Agent rules for this repo: [`AGENTS.md`](AGENTS.md).
-
 ## Architecture (target design)
 
 ![Architecture](docs/architecture.png)
@@ -24,17 +17,75 @@ dot -Tpng -Gdpi=150 docs/architecture.dot -o docs/architecture.png
 dot -Tsvg docs/architecture.dot -o docs/architecture.svg
 ```
 
-So far only the puppy driver (`hello_puppy.py`, without ROS yet) and the SmolVLM download exist; the other nodes are planned.
+So far: the PuppyPi gait driver (`puppy_agent/gait.py`, without ROS yet) and an experimental step-executor prototype in which the
+VLM answers closed visual questions and can choose navigation goals, running under an emulated Raspberry Pi 5 profile
+([`docs/ONBOARD_VLM.md`](docs/ONBOARD_VLM.md)). ROS 2 and Nav2 are planned.
+
+## Persistent recovery
+
+Persistent recovery is available with `run_prototype.py --dispatch <plan.json>
+--session-dir <new-directory>`. The same simulator waits at an idle checkpoint
+for validated revision activation; normal runs without this flag remain one-shot.
+The centralized dashboard drives this protocol. See
+[recovery lifecycle and limits](../centralized/RECOVERY.md).
+
+## Run a visible feedback-and-replanning demo
+
+For the full **plan → execute → report → replan → continue** workflow, start the
+central dashboard rather than running `run_prototype.py` directly:
+
+```bash
+cd ../centralized
+.venv/bin/python mission_dashboard.py
+```
+
+Open <http://127.0.0.1:8787>, enter a mission, choose **Isaac Sim**, and leave
+**Continue validated recoveries automatically** checked. Choose **Ground truth**
+for a baseline run that does not need the VLM server, or **VLM camera** to test
+live visual control. Select **Run mission**. Isaac Sim should open visibly; do
+not add `--headless`.
+
+The dashboard plans and validates the mission, launches Isaac Sim once, then
+ingests the execution report. If a step blocks, the robot pauses in the same
+scene while the central layer proposes and validates a revision. Eligible
+revisions continue in that simulator session. If the planner needs clarification
+or a proposal fails a safety/goal-preservation check, answer or review it in the
+dashboard; the robot stays paused until then. Recovery is bounded, and it may
+stop for review instead of activating an unsafe or unsuitable plan.
+
+This needs the centralized repository's configured environment and Gemini API
+key, a built Isaac Sim at the path expected by the dashboard, and (for VLM mode)
+the edge model and dependencies. The dashboard shows progress and stores artifacts
+under `../centralized/outputs/dashboard/`. Do not run another simulator mission
+at the same time.
+
+The direct `run_prototype.py --dispatch ...` command is still useful for a
+standalone execution test, but without `--session-dir` it runs only one dispatch
+and does not invoke central feedback or replanning. The dashboard supplies the
+session directory and coordinates the full loop.
+
+Room movement uses a mapped room waypoint, without visual object-arrival checks.
+In the single-room simulator, a room without a waypoint is already the robot's
+current region; that movement completes without driving. Multi-room destinations
+without waypoints are rejected. Room inspection still requires a visual observation.
+
+For the first central-to-edge integration boundary, see the
+[dispatch adapter contract notes](docs/DISPATCH_ADAPTER.md).
 
 ## Contents
 
 | Path | What it is |
 | --- | --- |
-| `hello_puppy.py` | Loads the PuppyPi into Isaac Sim and runs a sequence of movements (stand, walk, turn, sit, wave, ...). |
+| `run_prototype.py` | **Experimental:** runs mission steps through the step executor in Isaac Sim, with SmolVLM or ground-truth perception. Calibrated VLM thresholds per model are in `THRESHOLDS`. |
+| `puppy_agent/` | Step executor, Nav2-shaped navigation interface, perception interface, gait and IK. Plain Python, unit-tested. |
+| `sim/` | Isaac Sim driver for the prototype (velocity-driven gait, front camera) and world files. |
+| `vlm_server/` | SmolVLM perception server over local HTTP, under an onboard-computer profile: single closed questions (visible? left/center/right? near?), and `/ask` for a whole question set about one frame of the live camera feed (open answers in words plus scored ones). Live view at `/view`. Onboard-computer profiles (workstation GPU, emulated Raspberry Pi 5) are in `PROFILES` in `smolvlm_server.py`. |
+| `missions/` | Example mission steps in contract v0.1 form. |
+| `tests/unit/` | GPU-free tests: `python -m pytest -q tests/unit`. |
 | `puppy_isaac/` | The PuppyPi robot as USD, converted from URDF. Physics lives behind a `Physics` variant (`physx`, `mujoco`, `physics`, `none`). |
 | `install.sh` | One-shot setup: Python venv, requirements, SmolVLM weights. |
-| `requirements.txt` | Python dependencies for the venv (torch, transformers, accelerate, huggingface_hub, ...). |
-| `docs/` | Architecture diagram (`architecture.dot` source, rendered `.png` / `.svg`). |
+| `requirements.txt` | Pinned Python dependencies for the VLM venv (torch, transformers, accelerate, huggingface_hub, ...). |
+| `docs/` | Architecture diagram (`architecture.dot` source, rendered `.png` / `.svg`), prototype and onboard-VLM notes. |
 | `models/` | Downloaded model weights (created by `install.sh`, git-ignored). |
 
 ## Setup
@@ -55,7 +106,7 @@ Options, passed as environment variables:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PYTHON` | `python3` | Interpreter used to create the venv. |
-| `MODEL_ID` | `HuggingFaceTB/SmolVLM-Instruct` | Hugging Face model to download, e.g. `HuggingFaceTB/SmolVLM-500M-Instruct` for a smaller one. |
+| `MODEL_ID` | `HuggingFaceTB/SmolVLM-Instruct` | Hugging Face model to download. For onboard (Raspberry Pi 5) use, `HuggingFaceTB/SmolVLM-500M-Instruct` is recommended ([`docs/ONBOARD_VLM.md`](docs/ONBOARD_VLM.md)). |
 | `ISAACSIM_PATH` | `~/Projects/isaacsim/_build/linux-x86_64/release` | Isaac Sim release build directory. |
 | `HF_HUB_DISABLE_XET` | `1` | Downloads over plain HTTP. Set to `0` to use Hugging Face's Xet transfer instead. |
 
@@ -70,29 +121,20 @@ The SmolVLM download is only needed for VLM experiments, not for the simulation.
 
 ## Running the simulation
 
-Use Isaac Sim's own Python, not the venv:
+Use Isaac Sim's own Python, not the venv. The entry point is `run_prototype.py`; for example, the
+hand-authored one-room dispatch with ground-truth perception (no VLM server needed):
 
 ```bash
-~/Projects/isaacsim/_build/linux-x86_64/release/python.sh hello_puppy.py --keep-open
+~/Projects/isaacsim/_build/linux-x86_64/release/python.sh run_prototype.py \
+  --dispatch missions/dispatch_one_room.json --plan-revision 0 --step-timeout-s 120 \
+  --perceiver ground_truth --approach map
 ```
 
-| Flag | Effect |
-| --- | --- |
-| `--moves MOVE ...` | Movements to run, in order (default: stand, walk_forward, turn_left, walk_backward, turn_right, sit, stand, wave, lie_down). |
-| `--keep-open` | Keep the window open after the movements finish. |
-| `--headless` | Run without a window. |
-| `--check` | First run sanity checks: one articulation root, falls under gravity and lands on the ground, joints track targets. |
-| `--usd PATH` | Use a different robot USD (default: `puppy_isaac/puppy_isaac.usda`). |
+Use `--perceiver vlm --approach live` with the SmolVLM server running (below) for VLM-driven control, and
+`--headless` to run without a window. `commands.md` has the full plan → execute → replan sequence.
 
-Available movements: `stand`, `sit`, `lie_down`, `bow`, `push_up`, `nod`, `wave`, `march`, `walk_forward`,
-`walk_backward`, `turn_left`, `turn_right`.
-
-```bash
-python.sh hello_puppy.py --moves stand walk_forward turn_left sit --keep-open
-```
-
-Each movement is a function in `hello_puppy.py` that describes foot positions; the `Puppy` class turns those into
-hip/knee joint targets with two-link inverse kinematics, and walking/turning use a diagonal trot gait.
+The standalone movement demo `hello_puppy.py` (stand, walk, turn, sit, wave, ...) is no longer on this branch;
+it is on `main` (`git show main:hello_puppy.py`).
 
 ## Using SmolVLM
 
@@ -101,8 +143,8 @@ source .venv/bin/activate
 ```
 
 ```python
-from transformers import AutoProcessor, AutoModelForVision2Seq
+from transformers import AutoProcessor, AutoModelForImageTextToText
 
 processor = AutoProcessor.from_pretrained("models/SmolVLM-Instruct")
-model = AutoModelForVision2Seq.from_pretrained("models/SmolVLM-Instruct", torch_dtype="auto", device_map="auto")
+model = AutoModelForImageTextToText.from_pretrained("models/SmolVLM-Instruct", dtype="auto", device_map="auto")
 ```

@@ -8,3 +8,9 @@ __pycache__/
 
 # Editor backups of the USD files
 *.bak
+
+# Prototype run outputs
+runs/
+
+# Benchmark images: regenerate with sim/capture_dataset.py (seeded); results/ are kept
+bench/data/

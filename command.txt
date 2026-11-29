@@ -1,2 +1,2 @@
-
-~/projects/isaacsim/_build/linux-x86_64/release/python.sh hello_puppy.py --keep-open
+Startup commands have moved to commands.md in this directory.
+It includes the UI/server, VLM server, and manual centralized/decentralized flow.
