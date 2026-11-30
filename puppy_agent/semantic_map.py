@@ -67,9 +67,19 @@ def name_phrase(name):
     return ("an " if words[:1].lower() in "aeiou" else "a ") + words
 
 
+def is_primitive(spec):
+    """A simulated stand-in (sphere, box, ...) rather than a realistic model: its name says nothing about
+    how it looks, so a VLM cannot recognise it by name."""
+    shape = spec.get("shape")
+    return isinstance(shape, dict) and shape.get("type") not in (None, "asset")
+
+
 def names_only(world):
-    """The world with every description replaced by the entity's name: the robot is asked about "a banana",
-    never about the scene's appearance hints ("a yellow box"), which need realistic object models."""
+    """The world with descriptions replaced by entity names: the robot is asked about "a banana", not the
+    scene's appearance hint. Primitive stand-ins (the demo's "apple" is a red sphere) keep their appearance
+    description, since no model could recognise a red sphere as "an apple"."""
     out = dict(world)
-    out["entities"] = {name: {**spec, "description": name_phrase(name)} for name, spec in world["entities"].items()}
+    out["entities"] = {name: spec if is_primitive(spec) and spec.get("description")
+                       else {**spec, "description": name_phrase(name)}
+                       for name, spec in world["entities"].items()}
     return out

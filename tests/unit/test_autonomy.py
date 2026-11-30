@@ -32,3 +32,15 @@ def test_name_only_queries_drop_appearance_hints():
     assert named["entities"]["table"]["description"] == "a table"
     assert WORLD["entities"]["table"]["description"] == "a brown box"
     assert SemanticMap.from_world(named).get("table").description == "a table"
+
+
+def test_primitive_stand_ins_keep_their_appearance_description():
+    from puppy_agent.semantic_map import names_only
+    world = {"entities": {
+        "apple": {"kind": "object", "description": "a red ball", "shape": {"type": "sphere", "radius": 0.05}},
+        "banana": {"kind": "object", "description": "banana", "shape": {"type": "asset", "usd": "x.usd"}},
+        "kitchen": {"kind": "room", "description": "the kitchen"}}}
+    named = names_only(world)["entities"]
+    assert named["apple"]["description"] == "a red ball"  # no VLM recognises a red sphere as "an apple"
+    assert named["banana"]["description"] == "a banana"
+    assert named["kitchen"]["description"] == "a kitchen"
