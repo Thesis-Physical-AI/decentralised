@@ -20,6 +20,7 @@ stats()["late"]. mode="lockstep": the simulation waits for each answer, so robot
 """
 import math
 import statistics
+from collections import Counter
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
 
@@ -81,6 +82,9 @@ class FrameAnalysis:
     age_s: float = 0.0  # robot time from frame to release
     late_s: float = 0.0  # how much later than its onboard latency the answer arrived (async mode)
     image: object = field(default=None, repr=False)  # the analysed frame
+    trigger: str = "fixed"
+    trigger_t: float = 0.0
+    response_s: float = 0.0
 
     @property
     def confidence(self):
@@ -113,14 +117,30 @@ def interpret(answers, source, latency_s, visible_threshold=0.5, near_threshold=
 
 class LiveFeed:
     def __init__(self, camera, now, analyze, questions, publish=None, feed_hz=2.0, mode="async",
-                 charge_latency=True):
+                 charge_latency=True, inference_mode="fixed", pose=None, heartbeat_s=1.5,
+                 min_interval_s=.2, image_threshold=8/255, move_threshold_m=.15,
+                 turn_threshold_rad=math.radians(12)):
         """camera() -> RGB frame; now() -> robot time; analyze(image, questions) -> FrameAnalysis (blocking);
         questions() -> the question list for the next analysis; publish(image, frame_id, t) streams a frame
         to the live view (optional, best effort: frames are dropped while the previous one is still sending)."""
-        if feed_hz < 1.0:
+        if not math.isfinite(feed_hz) or feed_hz < 1.0:
             raise ValueError(f"feed_hz must be at least 1 Hz, got {feed_hz}")
         if mode not in ("async", "lockstep"):
             raise ValueError(f"mode must be 'async' or 'lockstep', got {mode!r}")
+        if inference_mode not in ("fixed","event"):
+            raise ValueError("inference_mode must be fixed or event")
+        if not (0 < min_interval_s <= heartbeat_s and 0 < image_threshold <= 1
+                and 0 < move_threshold_m and 0 < turn_threshold_rad <= math.pi):
+            raise ValueError("Invalid event thresholds or heartbeat")
+        self.inference_mode, self.pose = inference_mode, pose
+        self.heartbeat_s, self.min_interval_s = heartbeat_s, min_interval_s
+        self.image_threshold, self.move_threshold_m, self.turn_threshold_rad = image_threshold, move_threshold_m, turn_threshold_rad
+        self._reference_image = self._reference_pose = None
+        self._last_submit_t = -math.inf
+        self._forced = None
+        self._event_pending = None
+        self._pending_trigger = None
+        self.triggers, self.response_times, self.ages = Counter(), [], []
         self.camera, self.now, self.analyze, self.questions, self.publish = camera, now, analyze, questions, publish
         self.period, self.mode, self.charge_latency = 1.0 / feed_hz, mode, charge_latency
         self._worker = ThreadPoolExecutor(1, "vlm-ask") if mode == "async" else None
@@ -140,7 +160,8 @@ class LiveFeed:
         if self._next_frame_t is None or t >= self._next_frame_t - 1e-9:
             self._capture(t)
         released = self._release(t)
-        if self._pending is None and self._latest and self._latest[0] > self._last_submitted:
+        if (self._pending is None and self._latest and self._latest[0] > self._last_submitted
+                and (self.inference_mode == "fixed" or self._event_pending is not None)):
             self._submit()
             if released is None:
                 released = self._release(t, just_submitted=True)  # lockstep, no latency charge: available at once
@@ -150,6 +171,10 @@ class LiveFeed:
         image = self.camera()
         self.frames += 1
         self._latest = (self.frames, t, image)
+        if self.inference_mode == "event":
+            reason = self._event_reason(t,image)
+            if reason is not None and (self._event_pending is None or self._forced is not None):
+                self._event_pending = (reason, self._forced[1] if self._forced else t)
         self._next_frame_t = t + self.period if self._next_frame_t is None else self._next_frame_t + self.period
         if self._next_frame_t <= t:
             self._next_frame_t = t + self.period  # fell behind (long tick): don't burst
@@ -158,6 +183,20 @@ class LiveFeed:
 
     def _submit(self):
         frame_id, frame_t, image = self._latest
+        if self.inference_mode == "event":
+            if frame_t-self._last_submit_t < self.min_interval_s-1e-9:
+                return
+            if self._forced and frame_t < self._forced[1]-1e-9:
+                return
+            self._pending_trigger = self._event_pending
+            self._event_pending = None
+            self._forced = None
+            self._reference_image = self._fingerprint(image)
+            self._reference_pose = self._pose_tuple()
+        else:
+            self._pending_trigger = ("fixed",frame_t)
+        self._last_submit_t = frame_t
+        self.triggers[self._pending_trigger[0]] += 1
         questions = self.questions()
         if self._worker:
             future = self._worker.submit(self.analyze, image, questions)
@@ -166,6 +205,53 @@ class LiveFeed:
             future.set_result(self.analyze(image, questions))
         self._pending = [frame_id, frame_t, image, future, None]
         self._last_submitted = frame_id
+
+    def request(self, reason="confirmation", newer_than=None):
+        """Require a fresh observation. Busy inference is not preempted; requests coalesce."""
+        if self.inference_mode != "event":
+            return
+        t = self.now() if newer_than is None else newer_than
+        self._forced = (reason,t)
+        self._event_pending = (reason,t)
+        self._next_frame_t = self.now()
+
+    def _pose_tuple(self):
+        if self.pose is None:
+            return None
+        pose = self.pose()
+        return (pose.x,pose.y,pose.yaw)
+
+    @staticmethod
+    def _fingerprint(image):
+        import numpy as np
+        data = np.asarray(image,dtype=np.float32)
+        if data.ndim >= 2:
+            data = data[::max(1,data.shape[0]//24),::max(1,data.shape[1]//24)]
+        if data.ndim == 3:
+            data = data[:,:,:3].mean(axis=2)
+        return data.copy()/255
+
+    def _event_reason(self,t,image):
+        if self._forced is not None:
+            return self._forced[0]
+        if self._reference_image is None:
+            return "task_start"
+        pose = self._pose_tuple()
+        if pose is not None and self._reference_pose is not None:
+            x,y,yaw = self._reference_pose
+            if math.hypot(pose[0]-x,pose[1]-y) >= self.move_threshold_m:
+                return "translation"
+            if abs(math.remainder(pose[2]-yaw,2*math.pi)) >= self.turn_threshold_rad:
+                return "rotation"
+        sample = self._fingerprint(image)
+        if sample.shape != self._reference_image.shape:
+            return "scene_change"
+        import numpy as np
+        if float(np.abs(sample-self._reference_image).mean()) >= self.image_threshold:
+            return "scene_change"
+        if t-self._last_submit_t >= self.heartbeat_s-1e-9:
+            return "heartbeat"
+        return None
 
     def _release(self, t, just_submitted=False):
         if self._pending is None:
@@ -182,17 +268,27 @@ class LiveFeed:
         self._pending = None
         analysis.frame_id, analysis.frame_t, analysis.image = frame_id, frame_t, image
         analysis.age_s = t - frame_t
+        analysis.trigger, analysis.trigger_t = self._pending_trigger
+        analysis.response_s = max(0,t-analysis.trigger_t)
         # late only if the answer was still missing at a tick at or after its due time
         analysis.late_s = max(0.0, unfinished_t - ready_t) if unfinished_t is not None and unfinished_t >= ready_t else 0.0
         self.analyses += 1
         self.late += unfinished_t is not None and unfinished_t >= ready_t
         self.latencies.append(analysis.latency_s)
+        self.response_times.append(analysis.response_s)
+        self.ages.append(analysis.age_s)
         return analysis
 
     def stats(self):
         """Rates in robot time over the feed's lifetime."""
         span = max(self.now() - self.started_at, 1e-9)
+        def p95(values):
+            return round(sorted(values)[max(0,math.ceil(len(values)*.95)-1)],3) if values else None
         return {"frames": self.frames, "analyses": self.analyses, "robot_seconds": round(span, 2),
+                "inference_mode":self.inference_mode,"triggers":dict(self.triggers),
+                "submitted":sum(self.triggers.values()),
+                "median_frame_age_s":round(statistics.median(self.ages),3) if self.ages else None,
+                "p95_frame_age_s":p95(self.ages),"p95_event_response_s":p95(self.response_times),
                 "frame_hz": round(self.frames / span, 2), "analysis_hz": round(self.analyses / span, 2),
                 "median_latency_s": round(statistics.median(self.latencies), 3) if self.latencies else None,
                 "late": self.late}

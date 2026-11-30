@@ -40,7 +40,8 @@ parser.add_argument("--vlm-thresholds", default=None)
 parser.add_argument("--out", default=None, help="output directory (default: runs/<timestamp>-edge-<nav>)")
 parser.add_argument("--save-images", action="store_true")
 parser.add_argument("--approach", choices=["map", "visual", "live"], default="map")
-parser.add_argument("--feed-hz", type=float, default=2.0)
+parser.add_argument("--inference-mode", choices=["fixed","event"], default="fixed")
+parser.add_argument("--feed-hz", type=float, default=None)
 parser.add_argument("--feed-mode", choices=["async", "lockstep"], default="async")
 parser.add_argument("--open-tokens", type=int, default=32)
 parser.add_argument("--near-source", choices=["vlm", "map"], default="vlm")
@@ -55,6 +56,8 @@ if args.step_timeout_s is None:
     args.step_timeout_s = 300.0 if args.map == "slam" else 120.0
 if args.session_dir and not args.dispatch:
     parser.error("--session-dir requires --dispatch")
+if args.feed_hz is None:
+    args.feed_hz = 5.0 if args.inference_mode == "event" else 2.0
 if args.feed_hz < 1.0:
     parser.error("--feed-hz must be at least 1")
 if args.map == "slam":
@@ -157,7 +160,7 @@ def main():
     events.revision = args.plan_revision
     config = ExecutorConfig(approach=args.approach, near_source=args.near_source, camera_hfov_rad=CAMERA_HFOV,
                             max_queries={"map": 12, "visual": 60, "live": 1000}[args.approach],
-                            feed_hz=args.feed_hz, feed_mode=args.feed_mode, open_tokens=args.open_tokens,
+                            feed_hz=args.feed_hz, inference_mode=args.inference_mode, feed_mode=args.feed_mode, open_tokens=args.open_tokens,
                             second_view_m=(args.second_view_m if args.second_view_m is not None
                                            else 0.35 if args.nav == "nav2" and args.perceiver == "vlm" else 0.0))
     def on_event(event):
@@ -175,7 +178,7 @@ def main():
                             occupancy=robot.occupancy if args.map == "slam" else None)
     runner = MissionRunner(robot, executor, robot_id, out,
                            meta={"perceiver": args.perceiver, "approach": args.approach, "nav": args.nav,
-                                 "map": args.map, "world": os.path.basename(args.world),
+                                 "map": args.map, "inference_mode":args.inference_mode,"world": os.path.basename(args.world),
                                  "oracle_perception": args.perceiver == "ground_truth", "query": query,
                                  "oracle_map": args.map == "world"})
     try:

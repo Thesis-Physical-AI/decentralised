@@ -46,7 +46,8 @@ parser.add_argument("--save-images", action="store_true")
 parser.add_argument("--approach", choices=["map", "visual", "live"], default="map",
                     help="movetowards: drive to the map's approach pose, let the VLM pick each goal from closed "
                          "questions (visual), or let it reason and choose each command while moving (live)")
-parser.add_argument("--feed-hz", type=float, default=2.0,
+parser.add_argument("--inference-mode", choices=["fixed","event"], default="fixed")
+parser.add_argument("--feed-hz", type=float, default=None,
                     help="live: camera frames per second of robot time streamed to the VLM (at least 1)")
 parser.add_argument("--feed-mode", choices=["async", "lockstep"], default="async",
                     help="live: async = the sim keeps running while the VLM thinks (live in wall-clock time too); "
@@ -62,6 +63,8 @@ if args.session_dir and not args.dispatch:
     parser.error("--session-dir requires --dispatch")
 if args.session_idle_timeout <= 0:
     parser.error("--session-idle-timeout must be positive")
+if args.feed_hz is None:
+    args.feed_hz = 5.0 if args.inference_mode == "event" else 2.0
 if args.feed_hz < 1.0:
     parser.error("--feed-hz must be at least 1")
 
@@ -111,13 +114,13 @@ def main():
     events.revision = args.plan_revision
     config = ExecutorConfig(approach=args.approach, near_source=args.near_source, camera_hfov_rad=CAMERA_HFOV,
                             max_queries={"map": 12, "visual": 60, "live": 1000}[args.approach],
-                            feed_hz=args.feed_hz, feed_mode=args.feed_mode, open_tokens=args.open_tokens)
+                            feed_hz=args.feed_hz, inference_mode=args.inference_mode, feed_mode=args.feed_mode, open_tokens=args.open_tokens)
     executor = StepExecutor(sim, SimpleNavigator(sim), perceiver, SemanticMap.from_world(world),
                             camera=sim.capture, safety_check=sim.safety, config=config,
                             on_query=save_image, on_event=events)
     runner = MissionRunner(sim, executor, robot_id, out,
                            meta={"perceiver": args.perceiver, "approach": args.approach,
-                                 "world": os.path.basename(args.world)})
+                                 "world": os.path.basename(args.world), "inference_mode":args.inference_mode})
 
     if args.session_dir:
         import omni.timeline

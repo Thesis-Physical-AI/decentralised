@@ -131,3 +131,56 @@ python3 analysis/compare_runs.py --batch --repeats 5 --nav nav2 simple \
   --scenario ../decentralised/missions/dispatch_one_room.json ../decentralised/sim/worlds/one_room.json \
   --out outputs/comparison/one_room
 python3 analysis/compare_runs.py outputs/dashboard outputs/comparison --out outputs/comparison/all
+
+# ============================================================================
+# 5. Generic quadcopter + PuppyPi in the same scene (simulation baseline, no PX4)
+# ============================================================================
+cd "$PHYSICAL_AI_ROOT/decentralised"
+
+# Visible flight test: takeoff, hover, waypoints, return, landing; PuppyPi walks too.
+# A new output folder preserves the telemetry, results and hover screenshot.
+"$PHYSICAL_AI_ROOT/isaacsim/_build/linux-x86_64/release/python.sh" run_drone_demo.py \
+  --out "runs/quadcopter-$(date +%Y%m%d-%H%M%S)" --hold-open
+
+# Alternative: ROS-controlled shared simulator. Close the demo above first.
+source /opt/ros/jazzy/setup.bash
+"$PHYSICAL_AI_ROOT/isaacsim/_build/linux-x86_64/release/python.sh" sim/sim_host.py \
+  --world sim/worlds/puppy_drone.json --map-frame world
+
+# In a second terminal, source ROS and send flight commands:
+source /opt/ros/jazzy/setup.bash
+ros2 service call /drone_1/takeoff std_srvs/srv/Trigger '{}'
+# Wait for /drone_1/odom to show the drone hovering near z=1 before the waypoint.
+ros2 topic pub --once /drone_1/cmd_pose geometry_msgs/msg/PoseStamped \
+  '{header: {frame_id: world}, pose: {position: {x: 0.5, y: 0.9, z: 1.0}, orientation: {w: 1.0}}}'
+# Land over a clear floor area after reaching the waypoint:
+ros2 service call /drone_1/land std_srvs/srv/Trigger '{}'
+ros2 topic echo /drone_1/flight_state
+# Camera: /drone_1/camera/image_raw. PuppyPi retains /puppypi_1/cmd_vel and its sensors.
+# Generic controller/airframe only. No central drone dispatch, PX4 or aerial obstacle planning yet.
+
+# ============================================================================
+# 6. Obstacle Lab: multi-room navigation, SLAM, VLM and pipeline validation
+# ============================================================================
+# Dashboard: select Obstacle Lab, Nav2, then World map (oracle) or SLAM (autonomous).
+# Natural-language smoke mission: Find the banana in the kitchen.
+# Route: Go to the banana in the kitchen, then go to the mug in the office and stop.
+# Separate recovery mission: Find the teapot in the office. (Deliberately absent.)
+
+cd "$PHYSICAL_AI_ROOT/decentralised"
+# Known-map, oracle-perception navigation baseline:
+./run_edge.sh --dispatch missions/dispatch_obstacle_lab_route.json \
+  --world sim/worlds/obstacle_lab.json --nav nav2 --map world --perceiver ground_truth
+
+# Fresh SLAM with oracle perception: isolate mapping/navigation; not a VLM result.
+./run_edge.sh --dispatch missions/dispatch_obstacle_lab_smoke.json \
+  --world sim/worlds/obstacle_lab.json --nav nav2 --map slam \
+  --perceiver ground_truth --approach live
+
+# Autonomous visual smoke / cross-room route (start the VLM server first):
+./run_edge.sh --dispatch missions/dispatch_obstacle_lab_smoke.json \
+  --world sim/worlds/obstacle_lab.json --nav nav2 --map slam --perceiver vlm --approach live
+# Replace _smoke with _route for the longer test; _missing tests honest not-found feedback.
+# Fixed dispatches skip Gemini; use the dashboard to test natural-language planning too.
+# Runs retain results.json, events.jsonl, metrics.json and bag/. Review physical outcomes,
+# pose error and map agreement/coverage, not just the reported SUCCEEDED status.

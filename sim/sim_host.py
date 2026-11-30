@@ -108,6 +108,15 @@ class SimHost:
         namespace = args.namespace or world["robot"]["id"]
         rclpy.init()
         self.node = rclpy.create_node("sim_host", namespace=namespace)
+        self.drone_ros = None
+        self.executor = None
+        if self.sim.drone is not None:
+            from sim.drone_ros import DroneRos
+            from rclpy.executors import SingleThreadedExecutor
+            self.drone_ros = DroneRos(self.sim.drone, self.sim.now, stamp, world.get("room"))
+            self.executor = SingleThreadedExecutor()
+            self.executor.add_node(self.node)
+            self.executor.add_node(self.drone_ros.node)
         n = self.node
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.clock = n.create_publisher(Clock, "/clock", 10)
@@ -248,7 +257,10 @@ class SimHost:
         print(f"sim host ready: namespace /{self.node.get_namespace().strip('/')}, map frame {args.map_frame}",
               flush=True)
         while simulation_app.is_running() and rclpy.ok():
-            rclpy.spin_once(self.node, timeout_sec=0.0)
+            if self.executor is not None:
+                self.executor.spin_once(timeout_sec=0.0)
+            else:
+                rclpy.spin_once(self.node, timeout_sec=0.0)
             if self.paused:
                 simulation_app.update()
                 time.sleep(0.01)
@@ -261,6 +273,8 @@ class SimHost:
             self.clock.publish(Clock(clock=stamp(t)))
             if t >= due["odom"]:
                 self.publish_odometry()
+                if self.drone_ros is not None:
+                    self.drone_ros.publish()
                 due["odom"] += periods["odom"]
             if t >= due["scan"]:
                 self.publish_scan()
@@ -268,6 +282,8 @@ class SimHost:
                 due["scan"] += periods["scan"]
             if t >= due["camera"]:
                 self.publish_image()
+                if self.drone_ros is not None:
+                    self.drone_ros.publish_image()
                 due["camera"] += periods["camera"]
             if t >= due["render"]:
                 simulation_app.update()
@@ -278,6 +294,10 @@ class SimHost:
                     time.sleep(ahead)
 
     def close(self):
+        if self.executor is not None:
+            self.executor.shutdown()
+        if self.drone_ros is not None:
+            self.drone_ros.close()
         self.node.destroy_node()
         rclpy.try_shutdown()
         self.sim.close()

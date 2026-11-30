@@ -1,0 +1,23 @@
+{
+  "_comment": "Shared-scene flight baseline. The quadcopter is generic: mass/geometry are provisional, not measurements of an FMUK66-equipped aircraft. No PX4 connection yet.",
+  "robot": {"id": "puppypi_1", "start": [0.0, 0.0, 0.0]},
+  "drone": {
+    "id": "drone_1",
+    "start": [-0.8, 0.9, 0.13, 0.0],
+    "airframe": {"mass_kg": 1.5, "arm_m": 0.23, "rotor_radius_m": 0.1,
+                 "max_speed_m_s": 0.5, "max_altitude_m": 2.0, "ground_z_m": 0.13}
+  },
+  "room": {"size": [4.0, 4.0], "wall_height": 0.25, "wall_color": [0.75, 0.75, 0.72]},
+  "entities": {
+    "living_room": {"kind": "room", "description": "a room"},
+    "table": {"kind": "surface", "description": "a brown box", "in": "living_room",
+              "position": [1.4, 0.8, 0.04], "approach": [0.75, 0.8, 0],
+              "shape": {"type": "box", "size": [0.4, 0.6, 0.08], "color": [0.55, 0.35, 0.2]}},
+    "apple": {"kind": "object", "description": "a red ball", "in": "table",
+              "position": [1.4, 0.8, 0.13],
+              "shape": {"type": "sphere", "radius": 0.05, "color": [0.9, 0.05, 0.05]}},
+    "crate": {"kind": "container", "description": "a blue box", "in": "living_room",
+              "position": [-1.2, -1.1, 0.125], "approach": [-0.55, -1.1, 180],
+              "shape": {"type": "box", "size": [0.3, 0.3, 0.25], "color": [0.1, 0.2, 0.8]}}
+  }
+}

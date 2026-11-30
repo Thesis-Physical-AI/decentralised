@@ -91,6 +91,27 @@ Commands: `commands.md` section 4.
 
 ## Contents
 
+### Optional generic quadcopter
+
+`sim/worlds/puppy_drone.json` adds `drone_1` alongside PuppyPi in the same stage
+and physics clock. `run_drone_demo.py` tests takeoff, hover, waypoint flight,
+return and landing while PuppyPi walks. It saves telemetry, results and a hover
+screenshot. See `commands.md` section 5 for the visible demo and ROS controls.
+
+The drone is a generic four-propeller body with a front camera, collision shapes,
+gravity, aggregate thrust and attitude torque. Its configurable mass and dimensions
+are placeholders: RDDRONE-FMUK66 identifies the real flight-controller board,
+not the unidentified airframe. The simulation controller is not PX4 and does not
+model individual motor dynamics, downwash, battery or FMUK66 firmware.
+
+With this world, `sim_host.py` also publishes `/drone_1/odom`, `flight_state`,
+`safety` and `camera/image_raw`; `takeoff`/`land` services and world-frame `cmd_pose`
+control flight. Setpoints are limited by altitude and arena bounds; there is no
+aerial obstacle planner yet. Nav2 continues to control only PuppyPi.
+The central dashboard, drone mission executor and multi-robot recovery activation
+are not connected to these flight controls yet. Existing worlds without a `drone`
+entry retain PuppyPi-only behaviour.
+
 | Path | What it is |
 | --- | --- |
 | `run_prototype.py` | **Experimental:** runs mission steps through the step executor in Isaac Sim, with SmolVLM or ground-truth perception. Calibrated VLM thresholds per model are in `THRESHOLDS`. |

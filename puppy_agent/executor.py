@@ -54,6 +54,7 @@ class ExecutorConfig:
     # approach="live"
     feed_hz: float = 2.0  # camera frames per second of robot time streamed to the VLM (>= 1)
     feed_mode: str = "async"  # "async": the sim keeps running while the VLM thinks; "lockstep": it waits
+    inference_mode: str = "fixed"  # fixed-rate or hybrid event-triggered VLM requests
     open_tokens: int = 32  # length cap of each open (worded) answer
     max_decision_age_s: float = 6.0  # discard a decision whose image is older than this when it arrives
     confirm_arrival: bool = True  # "arrived" while moving: stop, and accept only if a still image agrees
@@ -442,7 +443,7 @@ class StepExecutor:
             lambda image, questions: self.perceiver.analyze(image, questions, entity.name),
             lambda: frame_questions(entity.description, instruction, history, cfg.open_tokens),
             publish=getattr(self.perceiver, "publish_frame", None), feed_hz=cfg.feed_hz, mode=cfg.feed_mode,
-            charge_latency=cfg.charge_perception_time)
+            charge_latency=cfg.charge_perception_time,inference_mode=cfg.inference_mode,pose=self.robot.odom)
 
     def _close_feed(self):
         if self.feed is not None:
@@ -463,6 +464,7 @@ class StepExecutor:
                          near=analysis.near, blocked=analysis.blocked, scene=analysis.scene,
                          objects=analysis.objects, target=analysis.target, age_s=round(analysis.age_s, 3),
                          late_s=round(analysis.late_s, 3),
+                         trigger=analysis.trigger,event_response_s=round(analysis.response_s,3),
                          p={k: round(v["p_yes"], 4) for k, v in analysis.answers.items() if "p_yes" in v},
                          scores={k: round(v, 4) for k, v in (analysis.action_scores or {}).items()})
             self._latest_analysis = analysis
@@ -479,6 +481,8 @@ class StepExecutor:
 
     def _next_analysis(self, newer_than=-math.inf):
         """The next analysis of a frame taken at or after `newer_than`; the robot keeps moving meanwhile."""
+        if math.isfinite(newer_than) and self.feed is not None:
+            self.feed.request("fresh_observation",newer_than)
         while True:
             analysis = self._take_analysis(newer_than)
             if analysis is not None:

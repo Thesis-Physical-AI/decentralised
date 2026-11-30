@@ -117,6 +117,10 @@ class PuppySim:
         stage_utils.set_stage_units(meters_per_unit=1.0)
         stage = stage_utils.get_current_stage()
         build_world(stage, world)
+        self.drone = None
+        if "drone" in world:
+            from sim.drone_sim import DroneSim
+            self.drone = DroneSim(stage, world["drone"], resolution)
 
         stage_utils.add_reference_to_stage(usd_path=usd_path, path=ROBOT_PATH)
         # The URDF converter puts all physics behind a "Physics" variant; select PhysX.
@@ -200,6 +204,8 @@ class PuppySim:
         return tuple(spec["position"][:2])
 
     def close(self):
+        if self.drone is not None:
+            self.drone.close()
         app_utils.stop()
 
     # -- internals -------------------------------------------------------------------------------

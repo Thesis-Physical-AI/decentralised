@@ -16,7 +16,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ISAACSIM_PATH="${ISAACSIM_PATH:-$HERE/../isaacsim/_build/linux-x86_64/release}"
 
 world="$HERE/sim/worlds/one_room.json"; out=""; nav="nav2"; map="world"
-headless=""; rviz="true"; bag="true"; odom_noise="0"; agent_args=()
+headless=""; rviz="true"; bag="true"; bench="false"; odom_noise="0"; agent_args=()
 while (($#)); do
   case "$1" in
     --world) world="$2"; shift 2 ;;
@@ -26,6 +26,7 @@ while (($#)); do
     --headless) headless="--headless"; rviz="false"; shift ;;
     --no-rviz) rviz="false"; shift ;;
     --no-bag) bag="false"; shift ;;
+    --bench) bench="true"; shift ;;
     --odom-noise) odom_noise="$2"; shift 2 ;;
     *) agent_args+=("$1"); shift ;;
   esac
@@ -76,6 +77,12 @@ if [[ "$nav" == "nav2" ]]; then
 elif [[ "$bag" == "true" ]]; then
   setsid ros2 bag record -a --use-sim-time -o "$out/bag" > "$out/bag.log" 2>&1 &
   pids+=($!)
+fi
+
+if [[ "$bench" == "true" ]]; then
+  echo "bench: scene readying; no mission dispatched. Stop from the dashboard when finished."
+  while kill -0 "${pids[0]}" 2>/dev/null; do sleep 1; done
+  exit 0
 fi
 
 python3 "$HERE/edge_agent.py" --world "$world" --out "$out" --nav "$nav" --map "$map" \

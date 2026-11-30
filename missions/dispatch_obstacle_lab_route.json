@@ -1,0 +1,159 @@
+{
+  "mission_id": "M-OBSTACLE-LAB-ROUTE",
+  "world": {
+    "entities": {
+      "kitchen": {
+        "kind": "room"
+      },
+      "hall": {
+        "kind": "room"
+      },
+      "office": {
+        "kind": "room"
+      },
+      "kitchen_counter": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "kitchen_column": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "north_cabinet": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "hall_shelf": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "hall_crate": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "hall_low_block": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "hall_column": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "office_desk": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "office_divider": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "office_cabinet": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "office_low_box": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "banana": {
+        "kind": "object",
+        "in": "table"
+      },
+      "mug": {
+        "kind": "object",
+        "in": "office_desk"
+      },
+      "mustard_bottle": {
+        "kind": "object",
+        "in": "hall"
+      },
+      "teapot": {
+        "kind": "object",
+        "in": "office"
+      }
+    },
+    "passages": [
+      [
+        "kitchen",
+        "hall"
+      ],
+      [
+        "hall",
+        "office"
+      ]
+    ],
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "kitchen"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "T1",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "Fixed validation scenario."
+    },
+    {
+      "task_id": "T2",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "Fixed validation scenario."
+    },
+    {
+      "task_id": "T3",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "Fixed validation scenario."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "T1",
+      "robot": "puppypi_1",
+      "action": "movetowards",
+      "args": {
+        "target": "banana"
+      },
+      "instruction": "[movetowards] banana",
+      "depends_on": []
+    },
+    {
+      "id": "S2",
+      "task_id": "T2",
+      "robot": "puppypi_1",
+      "action": "movetowards",
+      "args": {
+        "target": "mug"
+      },
+      "instruction": "[movetowards] mug",
+      "depends_on": [
+        "S1"
+      ]
+    },
+    {
+      "id": "S3",
+      "task_id": "T3",
+      "robot": "puppypi_1",
+      "action": "movetowards",
+      "args": {
+        "target": "mustard_bottle"
+      },
+      "instruction": "[movetowards] mustard_bottle",
+      "depends_on": [
+        "S2"
+      ]
+    }
+  ],
+  "unassigned": []
+}
