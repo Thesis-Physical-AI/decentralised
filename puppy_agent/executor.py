@@ -387,15 +387,18 @@ class StepExecutor:
         return True
 
     def _confirm_from_second_view(self, target):
-        """A small VLM can be confidently wrong from one viewpoint: move second_view_m away (straight back,
-        else sideways left or right keeping the heading) and require a still image from there to agree too.
+        """A small VLM can be confidently wrong from one viewpoint: move second_view_m (straight ahead towards
+        the sighting, else straight back, else sideways keeping the heading) and require a still image from
+        there to agree too.
 
-        Backing up comes first: it is one straight move. A goal 0.35 m to the side is behind the robot's
-        turning circle, and the trot gait's wobble can keep the controller re-turning towards it without
-        ever arriving, so every move also has a time limit (second_view_timeout_s)."""
+        Straight moves come first: a goal 0.35 m to the side is behind the robot's turning circle, and the
+        trot gait's wobble can keep the controller re-turning towards it without ever arriving, so every
+        move also has a time limit (second_view_timeout_s). Ahead is tried before back so the check moves
+        towards what was seen; Nav2 rejects or aborts it when the way is blocked."""
         pose, d = self.robot.odom(), self.config.second_view_m
         side = (-math.sin(pose.yaw), math.cos(pose.yaw))
-        candidates = [("back", None),
+        candidates = [("forward", Pose2D(pose.x + d * math.cos(pose.yaw), pose.y + d * math.sin(pose.yaw), pose.yaw)),
+                      ("back", None),
                       ("left", Pose2D(pose.x + d * side[0], pose.y + d * side[1], pose.yaw)),
                       ("right", Pose2D(pose.x - d * side[0], pose.y - d * side[1], pose.yaw))]
         for label, goal in candidates:

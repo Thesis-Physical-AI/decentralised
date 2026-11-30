@@ -34,7 +34,7 @@ def test_sighting_confirmed_from_a_second_viewpoint():
     result, events = run_search(perceiver_band=1.0)
     assert result.status == c.SUCCEEDED, result.reason
     views = [e for e in events if e["event"] == "second_view"]
-    assert views and views[0]["visible"] and views[0]["side"] == "back"
+    assert views and views[0]["visible"] and views[0]["side"] == "forward"
 
 
 def test_a_sighting_the_second_view_contradicts_does_not_count():
