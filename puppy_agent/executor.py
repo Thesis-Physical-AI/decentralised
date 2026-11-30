@@ -62,7 +62,8 @@ class ExecutorConfig:
     explore_min_frontier_m: float = 0.3  # ignore frontiers shorter than this
     explore_max_goals: int = 40  # frontier goals per step before giving up (DECISION_LIMIT)
     use_landmarks: bool = True  # live steps drive back to where the robot itself confirmed an entity before
-    second_view_m: float = 0.0  # > 0: a sighting also needs agreement from a viewpoint this far to the side
+    second_view_m: float = 0.0  # > 0: a sighting also needs agreement from a viewpoint this far away
+    second_view_timeout_s: float = 20.0  # give up on a second-view move after this long and try the next one
     motion: MotionLimits = field(default_factory=MotionLimits)
 
 
@@ -386,23 +387,33 @@ class StepExecutor:
         return True
 
     def _confirm_from_second_view(self, target):
-        """A small VLM can be confidently wrong from one viewpoint: move second_view_m sideways (left, else
-        right, else back) keeping the heading, and require a still image from there to agree too."""
+        """A small VLM can be confidently wrong from one viewpoint: move second_view_m away (straight back,
+        else sideways left or right keeping the heading) and require a still image from there to agree too.
+
+        Backing up comes first: it is one straight move. A goal 0.35 m to the side is behind the robot's
+        turning circle, and the trot gait's wobble can keep the controller re-turning towards it without
+        ever arriving, so every move also has a time limit (second_view_timeout_s)."""
         pose, d = self.robot.odom(), self.config.second_view_m
         side = (-math.sin(pose.yaw), math.cos(pose.yaw))
-        candidates = [("left", Pose2D(pose.x + d * side[0], pose.y + d * side[1], pose.yaw)),
-                      ("right", Pose2D(pose.x - d * side[0], pose.y - d * side[1], pose.yaw)),
-                      ("back", None)]
+        candidates = [("back", None),
+                      ("left", Pose2D(pose.x + d * side[0], pose.y + d * side[1], pose.yaw)),
+                      ("right", Pose2D(pose.x - d * side[0], pose.y - d * side[1], pose.yaw))]
         for label, goal in candidates:
             if goal is None:
                 self.nav.back_up(d)
             else:
                 self.nav.go_to(goal)
-            while self.nav.result() is None:
+            give_up = self.robot.now() + self.config.second_view_timeout_s
+            while self.nav.result() is None and self.robot.now() < give_up:
                 self._tick()
                 self.nav.spin_once()
                 self.robot.advance(self.config.control_dt)
                 self._pump()
+            if self.nav.result() is None:
+                self.nav.cancel()
+                self.on_event({"step_id": self.step.step_id, "event": "rejected", "action": "second_view",
+                               "reason": f"{label} viewpoint not reached in {self.config.second_view_timeout_s:.0f} s"})
+                continue
             if self.nav.result() != SUCCEEDED:
                 continue  # blocked that way: try the next viewpoint
             second = self._still_analysis()
