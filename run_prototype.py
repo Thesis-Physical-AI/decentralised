@@ -58,7 +58,11 @@ parser.add_argument("--near-source", choices=["vlm", "map"], default="vlm",
 parser.add_argument("--session-dir", help="Local revision mailbox; keep this simulator session alive")
 parser.add_argument("--session-idle-timeout", type=float, default=3600)
 parser.add_argument("--headless", action="store_true")
+parser.add_argument("--keep-open", action="store_true",
+                    help="after the mission, keep the Isaac Sim window open until it is closed")
 args = parser.parse_args()
+if args.keep_open and args.headless:
+    parser.error("--keep-open needs the window; drop --headless")
 if args.session_dir and not args.dispatch:
     parser.error("--session-dir requires --dispatch")
 if args.session_idle_timeout <= 0:
@@ -143,6 +147,10 @@ def main():
     events.close()
     execution_report = summary.get("execution") if summary else None
 
+    if args.keep_open:
+        print("mission finished; Isaac Sim stays open until you close its window", flush=True)
+        while simulation_app.is_running():
+            simulation_app.update()
     sim.close()
     return 2 if summary is None or (execution_report and execution_report["status"] != "SUCCEEDED") else 0
 
