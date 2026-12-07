@@ -6,6 +6,7 @@ runs whether Isaac Sim is in this process or behind ROS 2 topics.
 """
 import json
 import os
+import threading
 import time
 from pathlib import Path
 
@@ -75,7 +76,10 @@ def format_event(event):
         text = f"near?   map distance {event['distance_m']} m -> {event['near']}"
     else:
         text = f"{event['event']:8s} goal {event.get('goal')}" + (f" (VLM said {event['from']})" if "from" in event else "")
-    return f"    t={event['sim_t']:7.2f} {event['step_id']} {text}"
+    if event["event"] == "look":
+        text = f"look    {event['goal']} -> {'in view' if event['visible'] else 'not in view'} (ground truth)"
+    who = f" {event['robot_id']}" if "robot_id" in event else ""
+    return f"    t={event['sim_t']:7.2f} {event['step_id']}{who} {text}"
 
 
 class EventLog:
@@ -84,51 +88,82 @@ class EventLog:
     def __init__(self, out, now):
         self.now, self.revision = now, 0
         self._file = open(os.path.join(out, "events.jsonl"), "w", encoding="utf-8")
+        self._lock = threading.Lock()  # robots executing in parallel log from their own threads
 
     def __call__(self, event):
         event = {"sim_t": round(self.now(), 2), "plan_revision": self.revision, **event}
-        self._file.write(json.dumps(event) + "\n")
-        self._file.flush()
         line = format_event(event)
-        if line is not None:
-            print(line, flush=True)
+        with self._lock:
+            self._file.write(json.dumps(event) + "\n")
+            self._file.flush()
+            if line is not None:
+                print(line, flush=True)
 
     def close(self):
         self._file.close()
 
 
 class MissionRunner:
-    """Runs one revision of a mission (managed dispatch or legacy step list) and writes results.json."""
+    """Runs one revision of a mission (managed dispatch or legacy step list) and writes results.json.
 
-    def __init__(self, robot, executor, robot_id, out, *, meta):
+    peers maps further robot IDs to (robot, executor, on_event) for robots that share this mission (e.g.
+    the simulated drone). With peers, managed dispatches run each robot in its own thread, in parallel.
+    A peer executor may offer finish() (e.g. return and land), called after each revision's run.
+    """
+
+    def __init__(self, robot, executor, robot_id, out, *, meta, peers=None):
         self.robot, self.executor, self.robot_id, self.out, self.meta = robot, executor, robot_id, out, meta
+        self.peers = dict(peers or {})
         self.records = []
+        self._records_lock = threading.Lock()
 
     def execute_and_record(self, step):
-        wall, sim_t0 = time.perf_counter(), self.robot.now()
-        on_event = getattr(self.executor, "on_event", None) or (lambda event: None)
-        on_event({"step_id": step.step_id, "event": "step_start", "instruction": step.instruction})
-        result = self.executor.execute(step, self.robot_id)
-        pose = self.robot.odom()
+        return self.record_with(self.robot, self.executor, self.robot_id, step)
+
+    def record_with(self, robot, executor, robot_id, step, on_event=None):
+        wall, sim_t0 = time.perf_counter(), robot.now()
+        on_event = on_event or getattr(executor, "on_event", None) or (lambda event: None)
+        tag = {} if robot_id == self.robot_id else {"robot_id": robot_id}
+        on_event({"step_id": step.step_id, **tag, "event": "step_start", "instruction": step.instruction})
+        result = executor.execute(step, robot_id)
+        pose = robot.odom()
         record = {"step_id": step.step_id, "instruction": step.instruction, **result.to_dict(),
-                  "sim_seconds": round(self.robot.now() - sim_t0, 2),
+                  "sim_seconds": round(robot.now() - sim_t0, 2),
                   "wall_seconds": round(time.perf_counter() - wall, 2),
                   "end_pose": [round(pose.x, 3), round(pose.y, 3), round(pose.yaw, 3)],
-                  "perception_queries": self.executor.trace.queries, "live_feed": self.executor.feed_stats}
-        self.records.append(record)
-        on_event({"step_id": step.step_id, "event": "step_end", "instruction": step.instruction,
+                  "perception_queries": executor.trace.queries, "live_feed": executor.feed_stats}
+        with self._records_lock:
+            self.records.append(record)
+        on_event({"step_id": step.step_id, **tag, "event": "step_end", "instruction": step.instruction,
                   "status": result.status, "reason_code": result.reason_code, "reason": result.reason,
                   "sim_seconds": record["sim_seconds"], "wall_seconds": record["wall_seconds"],
                   "end_pose": record["end_pose"]})
         line = f"{result.status}" + (f"/{result.reason_code}" if result.reason_code else "")
-        print(f"[{step.step_id}] {step.instruction:32s} {line:28s} {result.reason}  "
-              f"(sim {record['sim_seconds']} s, {len(self.executor.trace.queries)} queries)", flush=True)
+        who = "" if robot_id == self.robot_id else f" {robot_id}"
+        print(f"[{step.step_id}]{who} {step.instruction:32s} {line:28s} {result.reason}  "
+              f"(sim {record['sim_seconds']} s, {len(executor.trace.queries)} queries)", flush=True)
         return result
 
     def run_once(self, manager, mission):
         self.records.clear()
         execution_report = None
-        if manager:
+        if manager and self.peers:
+            executors = {self.robot_id: self.execute_and_record}
+            for robot_id, (robot, executor, on_event) in self.peers.items():
+                executors[robot_id] = (lambda step, r=robot, e=executor, rid=robot_id, cb=on_event:
+                                       self.record_with(r, e, rid, step, cb))
+            try:
+                execution_report = manager.run_parallel(executors)
+            finally:
+                for robot_id, (_, executor, _) in self.peers.items():
+                    if hasattr(executor, "finish"):
+                        print(f"{robot_id}: {executor.finish()}", flush=True)
+            order = {s["step_id"]: i for i, s in enumerate(execution_report["steps"])}
+            self.records.sort(key=lambda r: order.get(r["step_id"], len(order)))
+            recorded = {r["step_id"] for r in self.records}
+            self.records.extend(r for r in execution_report["steps"] if r["step_id"] not in recorded)
+            self.records.sort(key=lambda r: order.get(r["step_id"], len(order)))
+        elif manager:
             execution_report = manager.run({self.robot_id: self.execute_and_record})
             recorded = {r["step_id"] for r in self.records}
             self.records.extend(r for r in execution_report["steps"] if r["step_id"] not in recorded)

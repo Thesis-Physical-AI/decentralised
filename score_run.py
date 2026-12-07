@@ -90,6 +90,8 @@ def main(argv=None):
     run = Path(args.run)
     world = json.loads(Path(args.world).read_text(encoding="utf-8"))
     events = [json.loads(line) for line in (run / "events.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    # Peer robots (e.g. the drone) tag their events; their steps are not scored against this robot's track.
+    events = [e for e in events if e.get("robot_id", args.namespace) == args.namespace]
     meta = {"world_file": str(args.world)}
     if (run / "results.json").exists():
         results = json.loads((run / "results.json").read_text(encoding="utf-8"))

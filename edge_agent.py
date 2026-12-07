@@ -176,11 +176,38 @@ def main():
                             camera=robot.capture, safety_check=robot.safety, config=config,
                             on_query=save_image, on_event=on_event,
                             occupancy=robot.occupancy if args.map == "slam" else None)
-    runner = MissionRunner(robot, executor, robot_id, out,
-                           meta={"perceiver": args.perceiver, "approach": args.approach, "nav": args.nav,
-                                 "map": args.map, "inference_mode":args.inference_mode,"world": os.path.basename(args.world),
-                                 "oracle_perception": args.perceiver == "ground_truth", "query": query,
-                                 "oracle_map": args.map == "world"})
+    peers, drone_link = {}, None
+    meta = {"perceiver": args.perceiver, "approach": args.approach, "nav": args.nav,
+            "map": args.map, "inference_mode": args.inference_mode, "world": os.path.basename(args.world),
+            "oracle_perception": args.perceiver == "ground_truth", "query": query,
+            "oracle_map": args.map == "world"}
+    if world.get("drone") and manager:
+        # The simulated quadcopter executes its own dispatch steps, in parallel with PuppyPi. It flies on the
+        # world-file map and judges visibility from simulator truth in every mode (an oracle, labelled so).
+        from puppy_agent.drone_executor import DroneExecutor, DroneLink
+        drone_id = world["drone"].get("id", "drone_1")
+        drone_link = DroneLink(drone_id)
+        print(f"waiting for {drone_id} ...", flush=True)
+        drone_link.wait_ready(args.ready_timeout)
+        def drone_event(event):  # stamped with the drone's clock: PuppyPi's node may not be spinning
+            events({**event, "sim_t": round(drone_link.now(), 2)})
+
+        drone_vlm = None
+        if args.perceiver == "vlm":  # the drone's control comes from the VLM, with PuppyPi's phrasing
+            drone_vlm = vlm_perceiver(args.vlm_url, args.vlm_threshold, args.vlm_thresholds)
+
+        def describe(name):
+            entity = executor.map.get(name)
+            return entity.description if entity is not None and entity.description else name.replace("_", " ")
+
+        drone = DroneExecutor(drone_link, world, on_event=drone_event, out=out, perceiver=drone_vlm, describe=describe)
+        peers[drone_id] = (drone, drone, drone_event)
+        meta["peers"] = {drone_id: {
+            "control": "vlm" if drone_vlm else "map viewpoint + simulator-truth check",
+            "map": "area waypoints only (rooms, furniture)" if drone_vlm else "world",
+            "perception": "vlm" if drone_vlm else "ground_truth", "flight": "generic, no PX4"}}
+        print(f"{drone_id} ready: parallel execution with {robot_id}", flush=True)
+    runner = MissionRunner(robot, executor, robot_id, out, meta=meta, peers=peers)
     try:
         if args.session_dir:
             sim = SimControl(node)
@@ -201,6 +228,8 @@ def main():
     finally:
         events.close()
         robot.set_cmd_vel(0.0, 0.0)
+        if drone_link is not None:
+            drone_link.close()
         node.destroy_node()
         rclpy.try_shutdown()
     execution_report = summary.get("execution") if summary else None
