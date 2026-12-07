@@ -15,6 +15,9 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--headless", action="store_true")
 parser.add_argument("--out", type=Path, default=ROOT / "runs/drone-demo")
 parser.add_argument("--hold-open", action="store_true", help="Keep the visible scene open after landing")
+parser.add_argument("--record", action="store_true",
+                    help="Write the overview camera to <out>/demo.avi (30 fps of sim time, real-time playback)")
+parser.add_argument("--record-size", default="1280x720", help="Video resolution WIDTHxHEIGHT")
 args = parser.parse_args()
 if args.out.exists():
     parser.error("Choose a new output directory to preserve previous test evidence")
@@ -37,6 +40,22 @@ def main():
         set_camera_view(eye=[4.0, 4.0, 3.5], target=[0.0, 0.0, 0.5])
     except ImportError:
         pass
+    video = None
+    if args.record:
+        import cv2
+        import omni.replicator.core as rep
+        width, height = (int(n) for n in args.record_size.lower().split("x"))
+        overview = rep.AnnotatorRegistry.get_annotator("rgb")
+        overview.attach([rep.create.render_product("/OmniverseKit_Persp", (width, height))])
+        # Isaac's OpenCV is built without FFmpeg: Motion-JPEG AVI is the format it can write.
+        video = cv2.VideoWriter(str(args.out / "demo.avi"), cv2.VideoWriter_fourcc(*"MJPG"), 30, (width, height))
+        if not video.isOpened():
+            raise RuntimeError("could not open the video writer")
+
+    def record_frame():
+        frame = np.asarray(overview.get_data())
+        if frame.ndim == 3 and frame.shape[0] == height and frame.shape[1] == width:
+            video.write(cv2.cvtColor(frame[:, :, :3], cv2.COLOR_RGB2BGR))
     start = sim.now()
     render_due = log_due = start
     phases = []
@@ -52,6 +71,8 @@ def main():
         if sim.now() >= render_due:
             app.update()
             render_due = sim.now() + 1/30
+            if video is not None:
+                record_frame()
         if sim.now() >= log_due:
             p, q, v, w = drone.state()
             pose = sim.odom()
@@ -109,6 +130,9 @@ def main():
     finally:
         sim.set_cmd_vel(0.0, 0.0)
         log.close()
+        if video is not None:
+            video.release()
+            print(f"video: {args.out / 'demo.avi'}", flush=True)
         pose = sim.odom()
         summary = {"status": status, "reason": reason, "controller": "generic_simulation",
                    "hardware_fidelity": "unidentified quadrotor; provisional parameters, no PX4",
@@ -127,8 +151,15 @@ def main():
     return 0 if status == "SUCCEEDED" else 2
 
 
+code = 1
 try:
     code = main()
+except BaseException:
+    # app.close() ends the process before Python would print the traceback.
+    import traceback
+    traceback.print_exc()
+    sys.stdout.flush()
+    sys.stderr.flush()
 finally:
-    app.close()
+    app.close(exit_code=code)  # fast shutdown exits here, so the code must be passed in
 sys.exit(code)

@@ -9,7 +9,7 @@
 #                 --perceiver ground_truth --nav nav2 --map world [--headless] [--no-rviz] [--no-bag]
 #
 # Launcher options: --world FILE, --out DIR, --nav nav2|simple, --map world|slam, --headless,
-# --no-rviz, --no-bag, --odom-noise SIGMA. Every other option goes to edge_agent.py unchanged.
+# --no-rviz, --no-bag, --odom-noise SIGMA, --record (overview video <out>/demo.avi; or EDGE_RECORD=1). Every other option goes to edge_agent.py unchanged.
 # Exit code: the edge agent's (0 SUCCEEDED, 2 HALTED/PENDING).
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -17,6 +17,7 @@ ISAACSIM_PATH="${ISAACSIM_PATH:-$HERE/../isaacsim/_build/linux-x86_64/release}"
 
 world="$HERE/sim/worlds/one_room.json"; out=""; nav="nav2"; map="world"
 headless=""; rviz="true"; bag="true"; bench="false"; odom_noise="0"; agent_args=()
+record="${EDGE_RECORD:-}"  # --record, or EDGE_RECORD=1 in the environment (e.g. for dashboard runs)
 while (($#)); do
   case "$1" in
     --world) world="$2"; shift 2 ;;
@@ -28,6 +29,7 @@ while (($#)); do
     --no-bag) bag="false"; shift ;;
     --bench) bench="true"; shift ;;
     --odom-noise) odom_noise="$2"; shift 2 ;;
+    --record) record="1"; shift ;;
     *) agent_args+=("$1"); shift ;;
   esac
 done
@@ -62,7 +64,7 @@ fi
 
 echo "edge: starting sim host (/$namespace, map frame $map_frame) -> $out/sim_host.log"
 setsid "$ISAACSIM_PATH/python.sh" "$HERE/sim/sim_host.py" --world "$world" --map-frame "$map_frame" \
-  --odom-noise "$odom_noise" $headless > "$out/sim_host.log" 2>&1 &
+  --odom-noise "$odom_noise" $headless ${record:+--record "$out/video_frames"} > "$out/sim_host.log" 2>&1 &
 pids+=($!)
 
 if [[ "$nav" == "nav2" ]]; then
@@ -92,6 +94,10 @@ echo "edge: agent exited with $code"
 
 # Stop the robot side first so the bag is closed, then score the run (scoring may read sim truth).
 cleanup; pids=()
+if [[ -n "$record" && -d "$out/video_frames" ]]; then
+  "$ISAACSIM_PATH/python.sh" "$HERE/sim/assemble_video.py" --frames "$out/video_frames" --out "$out/demo.avi" \
+    2>/dev/null | grep '^video:' && rm -rf "$out/video_frames" || echo "edge: video frames kept in $out/video_frames"
+fi
 if [[ -f "$out/events.jsonl" ]]; then
   python3 "$HERE/score_run.py" --run "$out" --world "$world" --namespace "$namespace" \
     || echo "edge: scoring failed (the run itself is unaffected)"

@@ -47,6 +47,10 @@ parser.add_argument("--render-hz", type=float, default=30.0,
 parser.add_argument("--rtf", type=float, default=1.0, help="cap on the real-time factor (0 = as fast as possible)")
 parser.add_argument("--seed", type=int, default=0)
 parser.add_argument("--headless", action="store_true")
+parser.add_argument("--record", default=None,
+                    help="write overview-camera JPEG frames into this folder (sim-time 15 fps, skips paused time); "
+                         "sim/assemble_video.py turns them into a video. Frames survive a hard shutdown.")
+parser.add_argument("--record-size", default="960x540", help="video resolution WIDTHxHEIGHT")
 args = parser.parse_args()
 
 from isaacsim import SimulationApp  # noqa: E402
@@ -99,6 +103,42 @@ def transform(parent, child, t, x, y, z, yaw):
     return msg
 
 
+class Recorder:
+    """Overview video of the whole scene (both robots), written on the host's render ticks."""
+
+    FPS = 15
+
+    def __init__(self, folder, size, room):
+        import cv2
+        import numpy as np
+        import omni.replicator.core as rep
+        from isaacsim.core.utils.viewports import set_camera_view
+        sx, sy = room.get("size", [4.0, 4.0])
+        span = max(sx, sy)
+        set_camera_view(eye=[span * 0.75, sy * 0.5 + span * 0.55, span * 0.75], target=[0.0, 0.0, 0.2])
+        self.cv2, self.np = cv2, np
+        self.width, self.height = (int(n) for n in size.lower().split("x"))
+        self.rgb = rep.AnnotatorRegistry.get_annotator("rgb")
+        self.rgb.attach([rep.create.render_product("/OmniverseKit_Persp", (self.width, self.height))])
+        # Isaac's shutdown can end this process before a video file is finalised, so every frame is its own JPEG.
+        os.makedirs(folder, exist_ok=True)
+        self.folder, self.frames, self.due = folder, 0, 0.0
+
+    def tick(self, t):
+        if t < self.due:
+            return
+        self.due = t + 1 / self.FPS
+        frame = self.np.asarray(self.rgb.get_data())
+        if frame.ndim == 3 and frame.shape[0] == self.height and frame.shape[1] == self.width:
+            path = os.path.join(self.folder, f"{self.frames:06d}.jpg")
+            self.cv2.imwrite(path, self.cv2.cvtColor(frame[:, :, :3], self.cv2.COLOR_RGB2BGR),
+                             [self.cv2.IMWRITE_JPEG_QUALITY, 85])
+            self.frames += 1
+
+    def close(self):
+        print(f"video frames: {self.folder} ({self.frames} frames, {self.frames / self.FPS:.0f} s)", flush=True)
+
+
 class SimHost:
     def __init__(self, world):
         self.sim = PuppySim(simulation_app, world, args.usd)
@@ -109,6 +149,7 @@ class SimHost:
         rclpy.init()
         self.node = rclpy.create_node("sim_host", namespace=namespace)
         self.drone_ros = None
+        self.recorder = None  # set by main() with --record
         self.executor = None
         if self.sim.drone is not None:
             from sim.drone_ros import DroneRos
@@ -288,12 +329,16 @@ class SimHost:
             if t >= due["render"]:
                 simulation_app.update()
                 due["render"] += periods["render"]
+                if self.recorder is not None:
+                    self.recorder.tick(t)
             if args.rtf > 0:  # never run faster than rtf x real time
                 ahead = (t - sim0) / args.rtf - (time.monotonic() - wall0)
                 if ahead > 0:
                     time.sleep(ahead)
 
     def close(self):
+        if self.recorder is not None:
+            self.recorder.close()
         if self.executor is not None:
             self.executor.shutdown()
         if self.drone_ros is not None:
@@ -307,6 +352,7 @@ def main():
     with open(args.world, encoding="utf-8") as f:
         world = json.load(f)
     host = SimHost(world)
+    host.recorder = Recorder(args.record, args.record_size, world.get("room", {})) if args.record else None
     signal.signal(signal.SIGTERM, lambda *_: rclpy.try_shutdown())
     try:
         host.run()
