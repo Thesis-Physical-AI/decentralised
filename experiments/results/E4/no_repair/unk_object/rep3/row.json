@@ -1,0 +1,15 @@
+{
+  "prompt_id": "unk_object",
+  "condition": "no_repair",
+  "rep": 3,
+  "seconds": 5.44,
+  "gemini_transient_retries": 0,
+  "category": "unknown object",
+  "status": "needs_attention",
+  "tokens": 2639,
+  "gemini_calls": 1,
+  "interface_warnings": 0,
+  "error": "",
+  "feasible_ok": true,
+  "all_ok": true
+}

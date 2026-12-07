@@ -1,0 +1,49 @@
+{
+  "mission_id": "E4-rob_verbose-no_repair-rep1",
+  "natural_language": "I was wondering, if it is not too much trouble, whether our little robot dog could perhaps take a look around the kitchen for the pitcher, because I think I left it somewhere in there.",
+  "world": {
+    "entities": {
+      "kitchen": {
+        "kind": "room"
+      },
+      "low_table": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "banana": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "bowl": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "mug": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "mustard_bottle": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "tomato_soup_can": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "pitcher": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "teapot": {
+        "kind": "object",
+        "in": "kitchen"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "kitchen"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "mission_id": "E4-exp_puppy_search-repair-rep3",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "PuppyPi searches for the apple in the living_room.",
+      "depends_on": [],
+      "constraints": {
+        "required_actions": [
+          "search"
+        ],
+        "allowed_robots": [
+          "puppypi_1"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  }
+}

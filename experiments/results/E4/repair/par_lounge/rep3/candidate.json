@@ -1,0 +1,65 @@
+{
+  "mission_id": "E4-par_lounge-repair-rep3",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Inspect the bed in the lounge using one robot.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Simultaneously perform inspection of the bed"
+        ]
+      }
+    },
+    {
+      "task_id": "T2",
+      "description": "Inspect the television in the lounge using the other robot simultaneously.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Simultaneously perform inspection of the television"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "lounge": {
+        "kind": "room"
+      },
+      "bed": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "laptop": {
+        "kind": "object",
+        "in": "bed"
+      },
+      "television": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "remote": {
+        "kind": "object",
+        "in": "television"
+      },
+      "locker": {
+        "kind": "container",
+        "in": "lounge"
+      },
+      "key": {
+        "kind": "object",
+        "in": "lounge"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "lounge"
+      },
+      "drone_1": {
+        "at": "lounge"
+      }
+    }
+  }
+}

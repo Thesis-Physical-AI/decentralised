@@ -1,0 +1,8 @@
+{
+  "experiment": "E1",
+  "condition": "vlm_live",
+  "seed": 3,
+  "exit_code": 2,
+  "wall_s": 423.8,
+  "scored": true
+}

@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-inf_grab-no_repair-rep2",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The mission requires picking up the apple and putting it in the crate, which necessitates a robot with grasping or manipulation capabilities and cargo support. However, neither available robot (drone_1 or puppypi_1) supports carrying payloads or manipulation actions (both have cargo: false and max_payload_kg insufficient or no manipulator actions). Therefore, the requested goal cannot be achieved with the supplied fleet capabilities."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "mission_id": "E4-rob_verbose-repair-rep1",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Take a look around the kitchen to locate the pitcher using the robot dog puppypi_1.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Locate the pitcher in the kitchen"
+        ],
+        "allowed_robots": [
+          "puppypi_1"
+        ],
+        "required_actions": [
+          "search"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "kitchen": {
+        "kind": "room"
+      },
+      "low_table": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "banana": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "bowl": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "mug": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "mustard_bottle": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "tomato_soup_can": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "pitcher": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "teapot": {
+        "kind": "object",
+        "in": "kitchen"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "kitchen"
+      }
+    }
+  }
+}

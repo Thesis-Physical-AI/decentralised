@@ -1,0 +1,112 @@
+{
+  "mission_id": "E4-seq_three_steps-repair-rep3",
+  "world": {
+    "entities": {
+      "office": {
+        "kind": "room"
+      },
+      "low_desk": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "power_drill": {
+        "kind": "object",
+        "in": "low_desk"
+      },
+      "scissors": {
+        "kind": "object",
+        "in": "low_desk"
+      },
+      "cracker_box": {
+        "kind": "object",
+        "in": "office"
+      },
+      "marker": {
+        "kind": "object",
+        "in": "office"
+      },
+      "foam_brick": {
+        "kind": "object",
+        "in": "office"
+      },
+      "coffee_can": {
+        "kind": "object",
+        "in": "office"
+      },
+      "stapler": {
+        "kind": "object",
+        "in": "office"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "office"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "R3_T1",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "PuppyPi moves to the low_desk as the first step."
+    },
+    {
+      "task_id": "R3_T2",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "PuppyPi searches for the scissors on the low_desk."
+    },
+    {
+      "task_id": "R3_T3",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "PuppyPi inspects the cracker_box in the office."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "R3_T1",
+      "robot": "puppypi_1",
+      "action": "movetowards",
+      "args": {
+        "target": "low_desk"
+      },
+      "depends_on": [],
+      "instruction": "[movetowards] low_desk"
+    },
+    {
+      "id": "S2",
+      "task_id": "R3_T2",
+      "robot": "puppypi_1",
+      "action": "search",
+      "args": {
+        "object": "scissors",
+        "area": "low_desk"
+      },
+      "depends_on": [
+        "S1"
+      ],
+      "instruction": "[search] scissors in low_desk"
+    },
+    {
+      "id": "S3",
+      "task_id": "R3_T3",
+      "robot": "puppypi_1",
+      "action": "inspect",
+      "args": {
+        "target": "cracker_box"
+      },
+      "depends_on": [
+        "S2"
+      ],
+      "instruction": "[inspect] cracker_box"
+    }
+  ],
+  "unassigned": []
+}

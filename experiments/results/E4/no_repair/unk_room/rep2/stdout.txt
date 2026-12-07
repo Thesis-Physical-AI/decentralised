@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-unk_room-no_repair-rep2",
+  "status": "needs_clarification",
+  "questions": [
+    "The remote is located in the television in the lounge according to the world model, but the mission asks to search for it in the garage. Is the remote in the garage or the lounge?"
+  ],
+  "reasons": [
+    "The world model places the remote in the lounge (inside the television), while the user mission specifies searching in the garage, creating an unresolved ambiguity about the target's location."
+  ]
+}

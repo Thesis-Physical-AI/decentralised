@@ -1,0 +1,72 @@
+{
+  "mission_id": "E4-exp_drone_inspect-repair-rep2",
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "T1",
+      "robots": [
+        "drone_1"
+      ],
+      "rationale": "drone_1 is requested to inspect the crate in the living_room."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "T1",
+      "robot": "drone_1",
+      "action": "movetowards",
+      "args": {
+        "target": "crate"
+      },
+      "depends_on": [],
+      "instruction": "[movetowards] crate"
+    },
+    {
+      "id": "S2",
+      "task_id": "T1",
+      "robot": "drone_1",
+      "action": "inspect",
+      "args": {
+        "target": "crate"
+      },
+      "depends_on": [
+        "S1"
+      ],
+      "instruction": "[inspect] crate"
+    }
+  ],
+  "unassigned": []
+}

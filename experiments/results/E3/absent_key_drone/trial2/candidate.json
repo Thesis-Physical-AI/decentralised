@@ -1,0 +1,71 @@
+{
+  "mission_id": "M-20261207-200842-ec2e73",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Drone drone_1 searches for the key in the lounge.",
+      "depends_on": [],
+      "constraints": {
+        "required_actions": [
+          "search"
+        ],
+        "allowed_robots": [
+          "drone_1"
+        ]
+      }
+    },
+    {
+      "task_id": "T2",
+      "description": "PuppyPi puppypi_1 inspects the bed in the lounge.",
+      "depends_on": [],
+      "constraints": {
+        "required_actions": [
+          "inspect"
+        ],
+        "allowed_robots": [
+          "puppypi_1"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "lounge": {
+        "kind": "room"
+      },
+      "bed": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "laptop": {
+        "kind": "object",
+        "in": "bed"
+      },
+      "television": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "remote": {
+        "kind": "object",
+        "in": "television"
+      },
+      "locker": {
+        "kind": "container",
+        "in": "lounge"
+      },
+      "key": {
+        "kind": "object",
+        "in": "lounge"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "lounge"
+      },
+      "drone_1": {
+        "at": "lounge"
+      }
+    }
+  }
+}

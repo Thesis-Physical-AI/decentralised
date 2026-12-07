@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-absent_robot_turtlebot-repair-rep1",
+  "status": "needs_clarification",
+  "questions": [
+    "The user requested to send the 'turtlebot', but no robot named 'turtlebot' is present in the fleet or world. Which available robot (drone_1 or puppypi_1) should be used instead?"
+  ],
+  "reasons": [
+    "The requested robot 'turtlebot' is absent from the fleet and world."
+  ]
+}

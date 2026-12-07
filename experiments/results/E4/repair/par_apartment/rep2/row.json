@@ -1,0 +1,15 @@
+{
+  "prompt_id": "par_apartment",
+  "condition": "repair",
+  "rep": 2,
+  "seconds": 10.7,
+  "gemini_transient_retries": 0,
+  "category": "parallel",
+  "status": "invalid_or_error",
+  "tokens": 7684,
+  "gemini_calls": 2,
+  "interface_warnings": 4,
+  "error": "",
+  "feasible_ok": true,
+  "all_ok": true
+}

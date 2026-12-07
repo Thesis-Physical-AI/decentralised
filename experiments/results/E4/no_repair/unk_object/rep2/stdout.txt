@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-unk_object-no_repair-rep2",
+  "status": "needs_clarification",
+  "questions": [
+    "Is the cat located inside the living_room, or should the search be expanded to other rooms?"
+  ],
+  "reasons": [
+    "The cat is not present in the world entities list for the living_room or anywhere else in the world, and previous attempts have failed to locate it."
+  ]
+}

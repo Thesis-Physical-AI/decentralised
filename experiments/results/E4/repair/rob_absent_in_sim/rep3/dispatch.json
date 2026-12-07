@@ -1,0 +1,84 @@
+{
+  "mission_id": "E4-rob_absent_in_sim-repair-rep3",
+  "world": {
+    "entities": {
+      "lounge": {
+        "kind": "room"
+      },
+      "bed": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "laptop": {
+        "kind": "object",
+        "in": "bed"
+      },
+      "television": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "remote": {
+        "kind": "object",
+        "in": "television"
+      },
+      "locker": {
+        "kind": "container",
+        "in": "lounge"
+      },
+      "key": {
+        "kind": "object",
+        "in": "lounge"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "lounge"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "T1",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "puppypi_1 is already in the lounge and can search for the key."
+    },
+    {
+      "task_id": "T2",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "puppypi_1 is in the lounge and can inspect the bed after the key is found."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "T1",
+      "robot": "puppypi_1",
+      "action": "search",
+      "args": {
+        "object": "key",
+        "area": "lounge"
+      },
+      "depends_on": [],
+      "instruction": "[search] key in lounge"
+    },
+    {
+      "id": "S2",
+      "task_id": "T2",
+      "robot": "puppypi_1",
+      "action": "inspect",
+      "args": {
+        "target": "bed"
+      },
+      "depends_on": [
+        "S1"
+      ],
+      "instruction": "[inspect] bed"
+    }
+  ],
+  "unassigned": []
+}

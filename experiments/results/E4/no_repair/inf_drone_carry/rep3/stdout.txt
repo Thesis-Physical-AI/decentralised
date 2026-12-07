@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-inf_drone_carry-no_repair-rep3",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The mission requires a drone to carry the toy to the table, but the fleet description and world evidence show that drone_1 has a max_payload_kg of 0 and cargo capability set to false, and no other robot in the fleet is capable of carrying payloads."
+  ]
+}

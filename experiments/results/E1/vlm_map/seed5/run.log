@@ -1,0 +1,17 @@
+edge: starting sim host (/puppypi_1, map frame world) -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed5/edge/sim_host.log
+edge: starting Nav2 (slam=false, rviz=false, bag=/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed5/edge/bag) -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed5/edge/nav2.log
+waiting for the robot on /puppypi_1 ...
+robot ready at t=3.08 s, navigator nav2, map world
+VLM server: SmolVLM-Instruct profile=workstation_gpu_live thresholds visible=0.4217 near=0.4183 (calibrated: SmolVLM-Instruct__split0)
+    t=   3.54 S1 ask visible "a red ball" -> False  [p_yes=0.000 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.052 s)
+    t=   5.24 S1 ask visible "a red ball" -> False  [p_yes=0.000 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.052 s)
+    t=   6.95 S1 ask visible "a red ball" -> False  [p_yes=0.037 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.059 s)
+    t=   8.68 S1 ask visible "a red ball" -> True  [p_yes=0.995 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.09 s)
+[S1] [search] apple in living_room    SUCCEEDED                    found apple in living_room after 3 turns  (sim 5.59 s, 4 queries)
+    t=   8.68 S2 navigate goal [-0.669, -0.096, 3.142]
+    t=  17.71 S2 ask visible "a red ball" -> True  [p_yes=0.995 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.08 s)
+[S2] [inspect] apple                  SUCCEEDED                    inspected apple  (sim 9.03 s, 1 queries)
+results: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed5/edge/results.json
+edge: agent exited with 0
+video: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed5/edge/demo.avi (178 frames, 12 s)
+metrics: 2 steps {'SUCCEEDED': 2} outcomes {'true_success': 2} correct=1.0 path=1.063 m sim=14.63 s recoveries=0 close_calls=0 vlm={'tp': 2, 'fp': 0, 'fn': 0, 'tn': 3, 'precision': 1.0, 'recall': 1.0} landmarks=0 landmark_err=None pose_err=None explored=None map_agree=None  -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed5/edge/metrics.json

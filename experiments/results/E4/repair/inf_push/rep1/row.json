@@ -1,0 +1,15 @@
+{
+  "prompt_id": "inf_push",
+  "condition": "repair",
+  "rep": 1,
+  "seconds": 1.6,
+  "gemini_transient_retries": 0,
+  "category": "infeasible capability",
+  "status": "needs_attention",
+  "tokens": 2506,
+  "gemini_calls": 1,
+  "interface_warnings": 0,
+  "error": "",
+  "feasible_ok": true,
+  "all_ok": true
+}

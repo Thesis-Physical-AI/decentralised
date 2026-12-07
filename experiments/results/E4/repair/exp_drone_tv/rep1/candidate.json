@@ -1,0 +1,58 @@
+{
+  "mission_id": "E4-exp_drone_tv-repair-rep1",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Use drone_1 to inspect the television in the lounge.",
+      "depends_on": [],
+      "constraints": {
+        "required_actions": [
+          "inspect"
+        ],
+        "allowed_robots": [
+          "drone_1"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "lounge": {
+        "kind": "room"
+      },
+      "bed": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "laptop": {
+        "kind": "object",
+        "in": "bed"
+      },
+      "television": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "remote": {
+        "kind": "object",
+        "in": "television"
+      },
+      "locker": {
+        "kind": "container",
+        "in": "lounge"
+      },
+      "key": {
+        "kind": "object",
+        "in": "lounge"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "lounge"
+      },
+      "drone_1": {
+        "at": "lounge"
+      }
+    }
+  }
+}

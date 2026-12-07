@@ -1,0 +1,52 @@
+{
+  "mission_id": "E4-imp_kitchen_banana-no_repair-rep1",
+  "natural_language": "Check on the banana on the low table.",
+  "world": {
+    "entities": {
+      "kitchen": {
+        "kind": "room"
+      },
+      "low_table": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "banana": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "bowl": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "mug": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "mustard_bottle": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "tomato_soup_can": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "pitcher": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "teapot": {
+        "kind": "object",
+        "in": "kitchen"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "kitchen"
+      },
+      "drone_1": {
+        "at": "kitchen"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-unk_room-repair-rep2",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The requested search target 'remote' is located in the lounge according to the world state, but the mission specifically requests searching for it in the garage, which does not exist in the world model and cannot be accessed."
+  ]
+}

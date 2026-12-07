@@ -1,0 +1,11 @@
+{
+  "mission_id": "E4-amb_vague-repair-rep1",
+  "status": "needs_clarification",
+  "questions": [
+    "What specific object or location does 'over there' refer to?",
+    "What should be checked once it is found?"
+  ],
+  "reasons": [
+    "The mission instruction 'Go over there and check it.' contains vague pronouns ('there', 'it') with no antecedent or target specified in the world or context."
+  ]
+}

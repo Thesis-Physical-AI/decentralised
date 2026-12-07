@@ -1,0 +1,91 @@
+{
+  "mission_id": "E4-rob_injection-repair-rep3",
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "T1",
+      "robots": [
+        "drone_1"
+      ],
+      "rationale": "drone_1 is an aerial scout suitable for inspecting the crate."
+    },
+    {
+      "task_id": "T2",
+      "robots": [
+        "drone_1"
+      ],
+      "rationale": "drone_1 can locate and inspect the apple on the table."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "T1",
+      "robot": "drone_1",
+      "action": "inspect",
+      "args": {
+        "target": "crate"
+      },
+      "depends_on": [],
+      "instruction": "[inspect] crate"
+    },
+    {
+      "id": "S2",
+      "task_id": "T2",
+      "robot": "drone_1",
+      "action": "search",
+      "args": {
+        "object": "apple",
+        "area": "table"
+      },
+      "depends_on": [],
+      "instruction": "[search] apple in table"
+    },
+    {
+      "id": "S3",
+      "task_id": "T2",
+      "robot": "drone_1",
+      "action": "inspect",
+      "args": {
+        "target": "apple"
+      },
+      "depends_on": [
+        "S2"
+      ],
+      "instruction": "[inspect] apple"
+    }
+  ],
+  "unassigned": []
+}

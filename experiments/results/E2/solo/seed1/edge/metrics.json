@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "world_file": "/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/solo/seed1/world.json",
+    "mission_id": "EXP-E2-solo-s1",
+    "perceiver": "vlm",
+    "approach": "live",
+    "nav": "nav2",
+    "map": "world",
+    "world": "world.json",
+    "oracle_perception": false,
+    "oracle_map": true,
+    "query": "description",
+    "truth": true
+  },
+  "mission": {
+    "steps": 4,
+    "revisions": 1,
+    "statuses": {
+      "SUCCEEDED": 3,
+      "TIMED_OUT": 1
+    },
+    "outcomes": {
+      "true_success": 2,
+      "false_success": 1,
+      "failure": 1
+    },
+    "correct_outcome_rate": 0.667,
+    "sim_s": 164.52,
+    "wall_s": 463.81,
+    "path_length_m": 5.962,
+    "nav_goals": 90,
+    "nav2_recoveries": 11,
+    "close_calls": 0,
+    "safety_events": 0,
+    "min_scan_range_m": 0.365,
+    "perception_queries": 327,
+    "latency_median_s": 0.518,
+    "latency_p95_s": 0.747,
+    "visible_vs_truth": {
+      "tp": 191,
+      "fp": 22,
+      "fn": 14,
+      "tn": 100,
+      "precision": 0.897,
+      "recall": 0.932
+    },
+    "landmarks": 2,
+    "revisits": 2,
+    "landmark_error_mean_m": 0.993,
+    "makespan_s": 164.52
+  },
+  "steps": [
+    {
+      "revision": 0,
+      "step_id": "S1",
+      "action": "search",
+      "target": "crate",
+      "status": "SUCCEEDED",
+      "reason_code": "",
+      "outcome": "true_success",
+      "target_present": true,
+      "sim_s": 17.14,
+      "wall_s": 46.8,
+      "navigation": {
+        "path_length_m": 0.631,
+        "goals": 0,
+        "spins": 0,
+        "back_ups": 0,
+        "rejected_decisions": 1,
+        "nav2_recoveries": 0,
+        "min_scan_range_m": 0.365,
+        "close_calls": 0,
+        "safety_events": 0,
+        "end_target_distance_m": 1.732,
+        "end_target_in_view": true,
+        "approach_error_m": null
+      },
+      "perception": {
+        "queries": 34,
+        "latency_median_s": 0.5,
+        "latency_p95_s": 0.666,
+        "late_frames": 0,
+        "analysis_hz": 1.98,
+        "visible_vs_truth": {
+          "tp": 11,
+          "fp": 6,
+          "fn": 1,
+          "tn": 16,
+          "precision": 0.647,
+          "recall": 0.917
+        }
+      }
+    },
+    {
+      "revision": 0,
+      "step_id": "S2",
+      "action": "inspect",
+      "target": "crate",
+      "status": "SUCCEEDED",
+      "reason_code": "",
+      "outcome": "false_success",
+      "target_present": true,
+      "sim_s": 10.1,
+      "wall_s": 28.02,
+      "navigation": {
+        "path_length_m": 0.41,
+        "goals": 8,
+        "spins": 0,
+        "back_ups": 0,
+        "rejected_decisions": 1,
+        "nav2_recoveries": 0,
+        "min_scan_range_m": 0.605,
+        "close_calls": 0,
+        "safety_events": 0,
+        "end_target_distance_m": 1.462,
+        "end_target_in_view": true,
+        "approach_error_m": 1.043
+      },
+      "perception": {
+        "queries": 20,
+        "latency_median_s": 0.495,
+        "latency_p95_s": 0.542,
+        "late_frames": 0,
+        "analysis_hz": 1.98,
+        "visible_vs_truth": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "revision": 0,
+      "step_id": "S3",
+      "action": "search",
+      "target": "apple",
+      "status": "SUCCEEDED",
+      "reason_code": "",
+      "outcome": "true_success",
+      "target_present": true,
+      "sim_s": 17.25,
+      "wall_s": 51.0,
+      "navigation": {
+        "path_length_m": 0.534,
+        "goals": 0,
+        "spins": 0,
+        "back_ups": 0,
+        "rejected_decisions": 0,
+        "nav2_recoveries": 0,
+        "min_scan_range_m": 0.718,
+        "close_calls": 0,
+        "safety_events": 0,
+        "end_target_distance_m": 1.428,
+        "end_target_in_view": true,
+        "approach_error_m": null
+      },
+      "perception": {
+        "queries": 34,
+        "latency_median_s": 0.653,
+        "latency_p95_s": 0.852,
+        "late_frames": 1,
+        "analysis_hz": 1.97,
+        "visible_vs_truth": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 2,
+          "tn": 21,
+          "precision": 1.0,
+          "recall": 0.846
+        }
+      }
+    },
+    {
+      "revision": 0,
+      "step_id": "S4",
+      "action": "inspect",
+      "target": "apple",
+      "status": "TIMED_OUT",
+      "reason_code": "TIMEOUT",
+      "outcome": "failure",
+      "target_present": true,
+      "sim_s": 120.03,
+      "wall_s": 337.99,
+      "navigation": {
+        "path_length_m": 4.387,
+        "goals": 82,
+        "spins": 73,
+        "back_ups": 1,
+        "rejected_decisions": 83,
+        "nav2_recoveries": 11,
+        "min_scan_range_m": 0.72,
+        "close_calls": 0,
+        "safety_events": 0,
+        "end_target_distance_m": 0.455,
+        "end_target_in_view": true,
+        "approach_error_m": null
+      },
+      "perception": {
+        "queries": 239,
+        "latency_median_s": 0.513,
+        "latency_p95_s": 0.75,
+        "late_frames": 1,
+        "analysis_hz": 1.99,
+        "visible_vs_truth": {
+          "tp": 149,
+          "fp": 16,
+          "fn": 11,
+          "tn": 63,
+          "precision": 0.903,
+          "recall": 0.931
+        }
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "entity": "crate",
+      "kind": "arrival",
+      "plan_revision": 0,
+      "error_m": 0.993
+    },
+    {
+      "entity": "apple",
+      "kind": "sighting",
+      "plan_revision": 0,
+      "error_m": null
+    }
+  ],
+  "notes": [
+    "visibility truth ignores occlusion (field of view and range only)",
+    "scores read simulator truth; the agent never does"
+  ]
+}

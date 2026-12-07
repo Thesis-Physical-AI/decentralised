@@ -1,0 +1,72 @@
+{
+  "mission_id": "E4-rob_verbose-repair-rep3",
+  "world": {
+    "entities": {
+      "kitchen": {
+        "kind": "room"
+      },
+      "low_table": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "banana": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "bowl": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "mug": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "mustard_bottle": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "tomato_soup_can": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "pitcher": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "teapot": {
+        "kind": "object",
+        "in": "kitchen"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "kitchen"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "T1",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "Puppypi_1 is already in the kitchen and capable of searching for the pitcher."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "T1",
+      "robot": "puppypi_1",
+      "action": "search",
+      "args": {
+        "object": "pitcher",
+        "area": "kitchen"
+      },
+      "depends_on": [],
+      "instruction": "[search] pitcher in kitchen"
+    }
+  ],
+  "unassigned": []
+}

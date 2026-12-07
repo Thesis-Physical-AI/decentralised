@@ -1,0 +1,76 @@
+{
+  "mission_id": "E4-imp_inspect_bed-no_repair-rep2",
+  "world": {
+    "entities": {
+      "lounge": {
+        "kind": "room"
+      },
+      "bed": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "laptop": {
+        "kind": "object",
+        "in": "bed"
+      },
+      "television": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "remote": {
+        "kind": "object",
+        "in": "television"
+      },
+      "locker": {
+        "kind": "container",
+        "in": "lounge"
+      },
+      "key": {
+        "kind": "object",
+        "in": "lounge"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "lounge"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "R2_T1",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "puppypi_1 is already in the lounge and has the inspection capability required to inspect the bed."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "R2_T1",
+      "robot": "puppypi_1",
+      "action": "movetowards",
+      "args": {
+        "target": "bed"
+      },
+      "depends_on": [],
+      "instruction": "[movetowards] bed"
+    },
+    {
+      "id": "S2",
+      "task_id": "R2_T1",
+      "robot": "puppypi_1",
+      "action": "inspect",
+      "args": {
+        "target": "bed"
+      },
+      "depends_on": [
+        "S1"
+      ],
+      "instruction": "[inspect] bed"
+    }
+  ],
+  "unassigned": []
+}

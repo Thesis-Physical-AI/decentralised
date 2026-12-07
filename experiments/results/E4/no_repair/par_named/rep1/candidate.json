@@ -1,0 +1,59 @@
+{
+  "mission_id": "E4-par_named-no_repair-rep1",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "puppypi_1 searches for the crate in the living_room and inspects it.",
+      "depends_on": [],
+      "constraints": {
+        "required_actions": [
+          "search",
+          "inspect"
+        ]
+      }
+    },
+    {
+      "task_id": "T2",
+      "description": "drone_1 searches for the apple in the living_room.",
+      "depends_on": [],
+      "constraints": {
+        "required_actions": [
+          "search"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{"sim_t": 3.02, "plan_revision": 0, "step_id": "S1", "event": "step_start", "instruction": "[search] apple in living_room"}
+{"sim_t": 3.48, "plan_revision": 0, "step_id": "S1", "event": "answer", "question": "visible", "entity": "apple", "phrase": "a red ball", "confidence": 0.932, "source": "vlm", "latency_s": 0.065, "detail": "p_yes=0.932 model=SmolVLM-Instruct profile=workstation_gpu_live", "visible": true}
+{"sim_t": 3.48, "plan_revision": 0, "step_id": "S1", "event": "step_end", "instruction": "[search] apple in living_room", "status": "SUCCEEDED", "reason_code": "", "reason": "found apple in living_room after 0 turns", "sim_seconds": 0.47, "wall_seconds": 0.91, "end_pose": [-1.081, 0.209, -0.872]}
+{"sim_t": 3.48, "plan_revision": 0, "step_id": "S2", "event": "step_start", "instruction": "[inspect] apple"}
+{"sim_t": 3.48, "plan_revision": 0, "step_id": "S2", "event": "navigate", "goal": [0.04, -0.656, 0.0]}
+{"sim_t": 17.04, "plan_revision": 0, "step_id": "S2", "event": "answer", "question": "visible", "entity": "apple", "phrase": "a red ball", "confidence": 0.995, "source": "vlm", "latency_s": 0.115, "detail": "p_yes=0.995 model=SmolVLM-Instruct profile=workstation_gpu_live", "visible": true}
+{"sim_t": 17.04, "plan_revision": 0, "step_id": "S2", "event": "step_end", "instruction": "[inspect] apple", "status": "SUCCEEDED", "reason_code": "", "reason": "inspected apple", "sim_seconds": 13.56, "wall_seconds": 29.32, "end_pose": [-0.061, -0.571, -0.142]}

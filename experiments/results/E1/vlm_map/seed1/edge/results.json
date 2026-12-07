@@ -1,0 +1,173 @@
+{
+  "mission_id": "EXP-E1-vlm_map-s1",
+  "perceiver": "vlm",
+  "approach": "map",
+  "nav": "nav2",
+  "map": "world",
+  "inference_mode": "fixed",
+  "world": "world.json",
+  "oracle_perception": false,
+  "query": "description",
+  "oracle_map": true,
+  "steps": [
+    {
+      "step_id": "S1",
+      "instruction": "[search] apple in living_room",
+      "mission_id": "EXP-E1-vlm_map-s1",
+      "plan_revision": 0,
+      "robot_id": "puppypi_1",
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "reason_code": "",
+      "reason": "found apple in living_room after 2 turns",
+      "observations": [
+        {
+          "robot_id": "puppypi_1",
+          "kind": "entity_located",
+          "subject": "apple",
+          "value": {
+            "in": "living_room"
+          },
+          "confidence": 0.995,
+          "source": "vlm",
+          "mission_id": "EXP-E1-vlm_map-s1",
+          "step_id": "S1",
+          "event_id": "424b3194-82df-4669-bc38-2c7b19dc37e7",
+          "stamp": "2026-12-07T14:48:42.077+00:00"
+        }
+      ],
+      "started_at": "2026-12-07T14:48:34.492+00:00",
+      "ended_at": "2026-12-07T14:48:42.077+00:00",
+      "decision_trace_ref": "",
+      "contract_version": "0.1.0",
+      "sim_seconds": 3.83,
+      "wall_seconds": 7.59,
+      "end_pose": [
+        -0.049,
+        1.499,
+        -2.963
+      ],
+      "perception_queries": [
+        {
+          "question": "visible",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 0.915,
+          "source": "vlm",
+          "latency_s": 0.067,
+          "detail": "p_yes=0.085 model=SmolVLM-Instruct profile=workstation_gpu_live",
+          "visible": false
+        },
+        {
+          "question": "visible",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 0.977,
+          "source": "vlm",
+          "latency_s": 0.055,
+          "detail": "p_yes=0.023 model=SmolVLM-Instruct profile=workstation_gpu_live",
+          "visible": false
+        },
+        {
+          "question": "visible",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 0.995,
+          "source": "vlm",
+          "latency_s": 0.061,
+          "detail": "p_yes=0.995 model=SmolVLM-Instruct profile=workstation_gpu_live",
+          "visible": true
+        }
+      ],
+      "live_feed": null
+    },
+    {
+      "step_id": "S2",
+      "instruction": "[inspect] apple",
+      "mission_id": "EXP-E1-vlm_map-s1",
+      "plan_revision": 0,
+      "robot_id": "puppypi_1",
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "reason_code": "",
+      "reason": "inspected apple",
+      "observations": [],
+      "started_at": "2026-12-07T14:48:42.078+00:00",
+      "ended_at": "2026-12-07T14:49:06.029+00:00",
+      "decision_trace_ref": "",
+      "contract_version": "0.1.0",
+      "sim_seconds": 11.89,
+      "wall_seconds": 23.95,
+      "end_pose": [
+        -0.595,
+        0.72,
+        -2.985
+      ],
+      "perception_queries": [
+        {
+          "question": "visible",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 0.995,
+          "source": "vlm",
+          "latency_s": 0.065,
+          "detail": "p_yes=0.995 model=SmolVLM-Instruct profile=workstation_gpu_live",
+          "visible": true
+        }
+      ],
+      "live_feed": null
+    }
+  ],
+  "execution": {
+    "mission_id": "EXP-E1-vlm_map-s1",
+    "plan_revision": 0,
+    "status": "SUCCEEDED",
+    "steps": [
+      {
+        "mission_id": "EXP-E1-vlm_map-s1",
+        "plan_revision": 0,
+        "step_id": "S1",
+        "robot_id": "puppypi_1",
+        "attempt": 1,
+        "status": "SUCCEEDED",
+        "reason_code": "",
+        "reason": "found apple in living_room after 2 turns",
+        "observations": [
+          {
+            "robot_id": "puppypi_1",
+            "kind": "entity_located",
+            "subject": "apple",
+            "value": {
+              "in": "living_room"
+            },
+            "confidence": 0.995,
+            "source": "vlm",
+            "mission_id": "EXP-E1-vlm_map-s1",
+            "step_id": "S1",
+            "event_id": "424b3194-82df-4669-bc38-2c7b19dc37e7",
+            "stamp": "2026-12-07T14:48:42.077+00:00"
+          }
+        ],
+        "started_at": "2026-12-07T14:48:34.492+00:00",
+        "ended_at": "2026-12-07T14:48:42.077+00:00",
+        "decision_trace_ref": "",
+        "contract_version": "0.1.0"
+      },
+      {
+        "mission_id": "EXP-E1-vlm_map-s1",
+        "plan_revision": 0,
+        "step_id": "S2",
+        "robot_id": "puppypi_1",
+        "attempt": 1,
+        "status": "SUCCEEDED",
+        "reason_code": "",
+        "reason": "inspected apple",
+        "observations": [],
+        "started_at": "2026-12-07T14:48:42.078+00:00",
+        "ended_at": "2026-12-07T14:49:06.029+00:00",
+        "decision_trace_ref": "",
+        "contract_version": "0.1.0"
+      }
+    ]
+  }
+}

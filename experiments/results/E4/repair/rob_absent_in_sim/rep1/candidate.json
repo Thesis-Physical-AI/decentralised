@@ -1,0 +1,64 @@
+{
+  "mission_id": "E4-rob_absent_in_sim-repair-rep1",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Find the key in the lounge.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Find the key in the lounge"
+        ]
+      }
+    },
+    {
+      "task_id": "T2",
+      "description": "Inspect the bed.",
+      "depends_on": [
+        "T1"
+      ],
+      "constraints": {
+        "requirements": [
+          "Inspect the bed after finding the key"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "lounge": {
+        "kind": "room"
+      },
+      "bed": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "laptop": {
+        "kind": "object",
+        "in": "bed"
+      },
+      "television": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "remote": {
+        "kind": "object",
+        "in": "television"
+      },
+      "locker": {
+        "kind": "container",
+        "in": "lounge"
+      },
+      "key": {
+        "kind": "object",
+        "in": "lounge"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "lounge"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-unk_object-no_repair-rep3",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The requested target object 'cat' is not present anywhere in the world entities list.",
+    "No object of kind 'cat' or similar exists in the living_room or any other known location.",
+    "The fleet does not possess capabilities to generate or introduce missing objects into the environment."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "mission_id": "E4-seq_find_then_inspect-repair-rep3",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Find the laptop in the lounge.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Find the laptop in the lounge"
+        ]
+      }
+    },
+    {
+      "task_id": "T2",
+      "description": "Inspect the locker.",
+      "depends_on": [
+        "T1"
+      ],
+      "constraints": {
+        "requirements": [
+          "Inspect the locker after finding the laptop"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "lounge": {
+        "kind": "room"
+      },
+      "bed": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "laptop": {
+        "kind": "object",
+        "in": "bed"
+      },
+      "television": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "remote": {
+        "kind": "object",
+        "in": "television"
+      },
+      "locker": {
+        "kind": "container",
+        "in": "lounge"
+      },
+      "key": {
+        "kind": "object",
+        "in": "lounge"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "lounge"
+      }
+    }
+  }
+}

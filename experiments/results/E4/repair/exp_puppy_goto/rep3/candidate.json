@@ -1,0 +1,58 @@
+{
+  "mission_id": "E4-exp_puppy_goto-repair-rep3",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Navigate puppypi_1 to the locker in the lounge.",
+      "depends_on": [],
+      "constraints": {
+        "allowed_robots": [
+          "puppypi_1"
+        ],
+        "required_actions": [
+          "movetowards"
+        ],
+        "requirements": [
+          "PuppyPi, go to the locker."
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "lounge": {
+        "kind": "room"
+      },
+      "bed": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "laptop": {
+        "kind": "object",
+        "in": "bed"
+      },
+      "television": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "remote": {
+        "kind": "object",
+        "in": "television"
+      },
+      "locker": {
+        "kind": "container",
+        "in": "lounge"
+      },
+      "key": {
+        "kind": "object",
+        "in": "lounge"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "lounge"
+      }
+    }
+  }
+}

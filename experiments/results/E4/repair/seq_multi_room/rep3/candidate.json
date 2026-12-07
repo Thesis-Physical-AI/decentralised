@@ -1,0 +1,121 @@
+{
+  "mission_id": "E4-seq_multi_room-repair-rep3",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Go to the banana located on the table in the kitchen.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Go to the banana in the kitchen as the first step of the sequence."
+        ]
+      }
+    },
+    {
+      "task_id": "T2",
+      "description": "After reaching the banana, go to the mug located on the office_desk in the office and stop.",
+      "depends_on": [
+        "T1"
+      ],
+      "constraints": {
+        "requirements": [
+          "Go to the mug in the office after the banana",
+          "Stop at the mug as the final destination without returning."
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "kitchen": {
+        "kind": "room"
+      },
+      "hall": {
+        "kind": "room"
+      },
+      "office": {
+        "kind": "room"
+      },
+      "kitchen_counter": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "kitchen_column": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "north_cabinet": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "hall_shelf": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "hall_crate": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "hall_low_block": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "hall_column": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "office_desk": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "office_divider": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "office_cabinet": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "office_low_box": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "banana": {
+        "kind": "object",
+        "in": "table"
+      },
+      "mug": {
+        "kind": "object",
+        "in": "office_desk"
+      },
+      "mustard_bottle": {
+        "kind": "object",
+        "in": "hall"
+      },
+      "teapot": {
+        "kind": "object",
+        "in": "office"
+      }
+    },
+    "passages": [
+      [
+        "kitchen",
+        "hall"
+      ],
+      [
+        "hall",
+        "office"
+      ]
+    ],
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "kitchen"
+      }
+    }
+  }
+}

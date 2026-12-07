@@ -1,0 +1,66 @@
+{
+  "mission_id": "E4-par_apartment-no_repair-rep3",
+  "natural_language": "In parallel, have the drone find the sugar_box in the living_room while the PuppyPi finds the banana in the kitchen.",
+  "world": {
+    "entities": {
+      "kitchen": {
+        "kind": "room"
+      },
+      "living_room": {
+        "kind": "room"
+      },
+      "low_table": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "coffee_table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "banana": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "bowl": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "bleach_bottle": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "mug": {
+        "kind": "object",
+        "in": "coffee_table"
+      },
+      "sugar_box": {
+        "kind": "object",
+        "in": "living_room"
+      },
+      "clamp": {
+        "kind": "object",
+        "in": "living_room"
+      },
+      "teapot": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "kitchen_door": {
+        "kind": "door",
+        "connects": [
+          "kitchen",
+          "living_room"
+        ]
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  }
+}

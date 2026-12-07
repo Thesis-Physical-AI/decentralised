@@ -1,0 +1,186 @@
+2026-12-07 16:36:10 waiting for an idle simulator
+2026-12-07 16:40:10 start
+run  E1/vlm_live/seed1 ...
+done E1/vlm_live/seed1: exit 2, 397.1 s, scored=True
+skip E1/vlm_live/seed1: already scored
+run  E1/gt_live/seed1 ...
+done E1/gt_live/seed1: exit 0, 69.2 s, scored=True
+run  E1/vlm_map/seed1 ...
+done E1/vlm_map/seed1: exit 0, 70.3 s, scored=True
+run  E1/vlm_live/seed2 ...
+done E1/vlm_live/seed2: exit 2, 377.5 s, scored=True
+run  E1/gt_live/seed2 ...
+done E1/gt_live/seed2: exit 0, 55.2 s, scored=True
+run  E1/vlm_map/seed2 ...
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/g05-f26/Desktop/Projects/decentralised/experiments/run_batch.py", line 193, in <module>
+    main()
+  File "/home/g05-f26/Desktop/Projects/decentralised/experiments/run_batch.py", line 189, in main
+    run_one(args.experiment, condition, seed, args.root, seed in screen)
+  File "/home/g05-f26/Desktop/Projects/decentralised/experiments/run_batch.py", line 169, in run_one
+    (folder / "run.json").write_text(json.dumps(summary, indent=2))
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+OSError: [Errno 28] No space left on device
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/pathlib.py", line 1313, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/parallel/seed1'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/pathlib.py", line 1313, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/parallel'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/g05-f26/Desktop/Projects/decentralised/experiments/run_batch.py", line 193, in <module>
+    main()
+  File "/home/g05-f26/Desktop/Projects/decentralised/experiments/run_batch.py", line 189, in main
+    run_one(args.experiment, condition, seed, args.root, seed in screen)
+  File "/home/g05-f26/Desktop/Projects/decentralised/experiments/run_batch.py", line 136, in run_one
+    folder.mkdir(parents=True, exist_ok=True)
+  File "/usr/lib/python3.12/pathlib.py", line 1317, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+  File "/usr/lib/python3.12/pathlib.py", line 1317, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+  File "/usr/lib/python3.12/pathlib.py", line 1313, in mkdir
+    os.mkdir(self, mode)
+OSError: [Errno 28] No space left on device: '/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2'
+run  E3/absent_key_puppy/trial1 ...
+Traceback (most recent call last):
+  File "/home/g05-f26/Desktop/Projects/decentralised/experiments/run_recovery.py", line 125, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/g05-f26/Desktop/Projects/decentralised/experiments/run_recovery.py", line 102, in main
+    identity, final, notes = run_mission(spec)
+                             ^^^^^^^^^^^^^^^^^
+  File "/home/g05-f26/Desktop/Projects/decentralised/experiments/run_recovery.py", line 67, in run_mission
+    identity = call("/api/missions", body)["id"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/g05-f26/Desktop/Projects/decentralised/experiments/run_recovery.py", line 48, in call
+    with urllib.request.urlopen(request, timeout=30) as reply:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chai2026-12-07 20:37:10 waiting for an idle simulator
+2026-12-07 20:37:10 start
+skip E1/vlm_live/seed1: already scored
+skip E1/vlm_live/seed1: already scored
+skip E1/gt_live/seed1: already scored
+skip E1/vlm_map/seed1: already scored
+skip E1/vlm_live/seed2: already scored
+skip E1/gt_live/seed2: already scored
+run  E1/vlm_map/seed2 ...
+done E1/vlm_map/seed2: exit 0, 60.1 s, scored=True
+run  E1/vlm_live/seed3 ...
+done E1/vlm_live/seed3: exit 2, 423.8 s, scored=True
+run  E1/gt_live/seed3 ...
+done E1/gt_live/seed3: exit 0, 96.9 s, scored=True
+run  E1/vlm_map/seed3 ...
+done E1/vlm_map/seed3: exit 0, 95.2 s, scored=True
+run  E1/vlm_live/seed4 ...
+done E1/vlm_live/seed4: exit 0, 116.4 s, scored=True
+run  E1/gt_live/seed4 ...
+done E1/gt_live/seed4: exit 0, 65.8 s, scored=True
+run  E1/vlm_map/seed4 ...
+done E1/vlm_map/seed4: exit 2, 319.4 s, scored=True
+run  E1/vlm_live/seed5 ...
+done E1/vlm_live/seed5: exit 0, 276.5 s, scored=True
+run  E1/gt_live/seed5 ...
+done E1/gt_live/seed5: exit 0, 67.1 s, scored=True
+run  E1/vlm_map/seed5 ...
+done E1/vlm_map/seed5: exit 0, 68.6 s, scored=True
+run  E1/vlm_live/seed6 ...
+done E1/vlm_live/seed6: exit 2, 390.7 s, scored=True
+run  E1/gt_live/seed6 ...
+done E1/gt_live/seed6: exit 0, 81.2 s, scored=True
+run  E1/vlm_map/seed6 ...
+done E1/vlm_map/seed6: exit 0, 69.3 s, scored=True
+run  E1/vlm_live/seed7 ...
+done E1/vlm_live/seed7: exit 2, 394.3 s, scored=True
+run  E1/gt_live/seed7 ...
+done E1/gt_live/seed7: exit 0, 57.8 s, scored=True
+run  E1/vlm_map/seed7 ...
+done E1/vlm_map/seed7: exit 0, 74.3 s, scored=True
+run  E1/vlm_live/seed8 ...
+done E1/vlm_live/seed8: exit 0, 295.0 s, scored=True
+run  E1/gt_live/seed8 ...
+done E1/gt_live/seed8: exit 0, 93.6 s, scored=True
+run  E1/vlm_map/seed8 ...
+done E1/vlm_map/seed8: exit 0, 95.3 s, scored=True
+run  E2/parallel/seed1 ...
+done E2/parallel/seed1: exit 2, 548.2 s, scored=True
+run  E2/solo/seed1 ...
+done E2/solo/seed1: exit 2, 540.9 s, scored=True
+stopping: only 2.6 GB free on the disk (need 3.0 GB)
+run  E3/absent_key_puppy/trial1 ...
+done E3/absent_key_puppy/trial1: stopped / review | Mission stopped. No further plan revisions will be activated.
+run  E3/absent_key_puppy/trial2 ...
+done E3/absent_key_puppy/trial2: stopped / review | Mission stopped. No further plan revisions will be activated.
+run  E3/absent_key_puppy/trial3 ...
+done E3/absent_key_puppy/trial3: stopped / review | Mission stopped. No further plan revisions will be activated.
+run  E3/absent_key_drone/trial1 ...
+done E3/absent_key_drone/trial1: stopped / clarification | Mission stopped. No further plan revisions will be activated.
+run  E3/absent_key_drone/trial2 ...
+done E3/absent_key_drone/trial2: stopped / clarification | Mission stopped. No further plan revisions will be activated.
+run  E3/absent_teapot_lab/trial1 ...
+done E3/absent_teapot_lab/trial1: stopped / clarification | Mission stopped. No further plan revisions will be activated.
+run  E3/absent_teapot_lab/trial2 ...
+done E3/absent_teapot_lab/trial2: error / replanning | Recovery generation failed; the paused session was stopped. See the run log.
+2026-12-07 22:35:39 all simulator experiments finished
+2026-12-07 22:35:51 run_rest: merging fix/near-centre-arrival
+Updating bb43732..b8dddff
+Fast-forward
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
+ puppy_agent/executor.py          | 10 ++++++++++
+ puppy_agent/runner.py            |  2 ++
+ tests/unit/test_live_selector.py | 30 ++++++++++++++++++++++++++++--
+ 3 files changed, 40 insertions(+), 2 deletions(-)
+run  E1/vlm_live_fixed/seed1 ...
+done E1/vlm_live_fixed/seed1: exit 0, 159.1 s, scored=True
+run  E1/vlm_live_fixed/seed2 ...
+done E1/vlm_live_fixed/seed2: exit 0, 77.2 s, scored=True
+run  E1/vlm_live_fixed/seed3 ...
+done E1/vlm_live_fixed/seed3: exit 0, 154.5 s, scored=True
+run  E1/vlm_live_fixed/seed4 ...
+done E1/vlm_live_fixed/seed4: exit 0, 135.5 s, scored=True
+run  E1/vlm_live_fixed/seed5 ...
+done E1/vlm_live_fixed/seed5: exit 0, 84.6 s, scored=True
+run  E1/vlm_live_fixed/seed6 ...
+done E1/vlm_live_fixed/seed6: exit 0, 104.0 s, scored=True
+run  E1/vlm_live_fixed/seed7 ...
+done E1/vlm_live_fixed/seed7: exit 0, 83.1 s, scored=True
+run  E1/vlm_live_fixed/seed8 ...
+done E1/vlm_live_fixed/seed8: exit 0, 120.6 s, scored=True
+2026-12-07 22:52:30 run_rest: E2 with the fix
+run  E2/parallel/seed1 ...
+done E2/parallel/seed1: exit 0, 186.4 s, scored=True
+run  E2/solo/seed1 ...
+done E2/solo/seed1: exit 2, 516.3 s, scored=True
+run  E2/parallel/seed2 ...
+done E2/parallel/seed2: exit 0, 239.2 s, scored=True
+run  E2/solo/seed2 ...
+done E2/solo/seed2: exit 0, 158.9 s, scored=True
+run  E2/parallel/seed3 ...
+done E2/parallel/seed3: exit 0, 165.2 s, scored=True
+run  E2/solo/seed3 ...
+done E2/solo/seed3: exit 0, 372.5 s, scored=True
+run  E2/parallel/seed4 ...
+done E2/parallel/seed4: exit 0, 190.8 s, scored=True
+run  E2/solo/seed4 ...
+done E2/solo/seed4: exit 0, 223.5 s, scored=True
+2026-12-07 23:28:03 run_rest: finished

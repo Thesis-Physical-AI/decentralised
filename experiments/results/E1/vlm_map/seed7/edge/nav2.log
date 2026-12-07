@@ -1,0 +1,334 @@
+[INFO] [launch]: All log files can be found below /home/g05-f26/.ros/log/2026-12-07-21-22-43-921259-cse-p07-2179-g3-Alienware-Aurora-R16-483037
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [483108]
+[INFO] [controller_server-2]: process started with pid [483109]
+[INFO] [planner_server-3]: process started with pid [483110]
+[INFO] [behavior_server-4]: process started with pid [483111]
+[INFO] [bt_navigator-5]: process started with pid [483112]
+[INFO] [lifecycle_manager-6]: process started with pid [483113]
+[INFO] [ros2-7]: process started with pid [483114]
+[controller_server-2] [INFO] [1796671363.987804386] [puppypi_1.controller_server]: 
+[controller_server-2] 	controller_server lifecycle node launched. 
+[controller_server-2] 	Waiting on external lifecycle transitions to activate
+[controller_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-2] [INFO] [1796671363.989145230] [puppypi_1.controller_server]: Creating controller server
+[bt_navigator-5] [INFO] [1796671363.991179196] [puppypi_1.bt_navigator]: 
+[bt_navigator-5] 	bt_navigator lifecycle node launched. 
+[bt_navigator-5] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-5] [INFO] [1796671363.991696571] [puppypi_1.bt_navigator]: Creating
+[controller_server-2] [INFO] [1796671363.992305865] [puppypi_1.local_costmap.local_costmap]: 
+[controller_server-2] 	local_costmap lifecycle node launched. 
+[controller_server-2] 	Waiting on external lifecycle transitions to activate
+[controller_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-2] [INFO] [1796671363.992472829] [puppypi_1.local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-6] [INFO] [1796671363.995802224] [puppypi_1.lifecycle_manager_navigation]: Creating
+[behavior_server-4] [INFO] [1796671363.996546663] [puppypi_1.behavior_server]: 
+[behavior_server-4] 	behavior_server lifecycle node launched. 
+[behavior_server-4] 	Waiting on external lifecycle transitions to activate
+[behavior_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-6] [INFO] [1796671363.998947408] [puppypi_1.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-3] [INFO] [1796671363.998944088] [puppypi_1.planner_server]: 
+[planner_server-3] 	planner_server lifecycle node launched. 
+[planner_server-3] 	Waiting on external lifecycle transitions to activate
+[planner_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-3] [INFO] [1796671363.999825028] [puppypi_1.planner_server]: Creating
+[map_server-1] [INFO] [1796671364.000168390] [puppypi_1.map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1796671364.000205157] [puppypi_1.map_server]: Creating
+[planner_server-3] [INFO] [1796671364.002663169] [puppypi_1.global_costmap.global_costmap]: 
+[planner_server-3] 	global_costmap lifecycle node launched. 
+[planner_server-3] 	Waiting on external lifecycle transitions to activate
+[planner_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-3] [INFO] [1796671364.002813773] [puppypi_1.global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-6] [INFO] [1796671364.098237630] [puppypi_1.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1796671364.098269501] [puppypi_1.lifecycle_manager_navigation]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1796671364.098530636] [puppypi_1.map_server]: Configuring
+[map_server-1] [INFO] [1796671364.098565622] [map_io]: Loading yaml file: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed7/edge/map.yaml
+[map_server-1] [INFO] [1796671364.098692402] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1796671364.098695310] [map_io]: origin[0]: -2.5
+[map_server-1] [INFO] [1796671364.098696736] [map_io]: origin[1]: -2.5
+[map_server-1] [INFO] [1796671364.098698689] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1796671364.098700176] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1796671364.098701528] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1796671364.098703326] [map_io]: mode: trinary
+[map_server-1] [INFO] [1796671364.098705071] [map_io]: negate: 0
+[map_server-1] [INFO] [1796671364.098785810] [map_io]: Loading image_file: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed7/edge/map.pgm
+[map_server-1] [INFO] [1796671364.098952221] [map_io]: Read map /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed7/edge/map.pgm: 100 X 100 map @ 0.05 m/cell
+[lifecycle_manager-6] [INFO] [1796671364.103760447] [puppypi_1.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-2] [INFO] [1796671364.103869115] [puppypi_1.controller_server]: Configuring controller interface
+[controller_server-2] [INFO] [1796671364.103879846] [puppypi_1.controller_server]: getting progress checker plugins..
+[controller_server-2] [INFO] [1796671364.103937422] [puppypi_1.controller_server]: getting goal checker plugins..
+[controller_server-2] [INFO] [1796671364.103953430] [puppypi_1.controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-2] [INFO] [1796671364.103964484] [puppypi_1.local_costmap.local_costmap]: Configuring
+[controller_server-2] [INFO] [1796671364.106519989] [puppypi_1.local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-2] [INFO] [1796671364.108124729] [puppypi_1.local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-2] [INFO] [1796671364.109222538] [puppypi_1.local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-2] [INFO] [1796671364.109231440] [puppypi_1.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-2] [INFO] [1796671364.109359635] [puppypi_1.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-2] [INFO] [1796671364.115478500] [puppypi_1.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-2] [INFO] [1796671364.115553105] [puppypi_1.controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-2] [INFO] [1796671364.115713364] [puppypi_1.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-2] [INFO] [1796671364.115779971] [puppypi_1.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-2] [INFO] [1796671364.116562249] [puppypi_1.controller_server]: Created controller : FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-2] [INFO] [1796671364.117180375] [puppypi_1.controller_server]: Created internal controller for rotation shimming: FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-2] [INFO] [1796671364.118239678] [puppypi_1.controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-6] [INFO] [1796671364.120352000] [puppypi_1.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-3] [INFO] [1796671364.120467118] [puppypi_1.planner_server]: Configuring
+[planner_server-3] [INFO] [1796671364.120483037] [puppypi_1.global_costmap.global_costmap]: Configuring
+[planner_server-3] [INFO] [1796671364.122623408] [puppypi_1.global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-3] [INFO] [1796671364.124157739] [puppypi_1.global_costmap.global_costmap]: Subscribing to the map topic (/puppypi_1/map) with transient local durability
+[planner_server-3] [INFO] [1796671364.124801455] [puppypi_1.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-3] [INFO] [1796671364.124809120] [puppypi_1.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-3] [INFO] [1796671364.124900054] [puppypi_1.global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-3] [INFO] [1796671364.125920252] [puppypi_1.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-3] [INFO] [1796671364.125928583] [puppypi_1.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-3] [INFO] [1796671364.126023931] [puppypi_1.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-3] [INFO] [1796671364.132114065] [puppypi_1.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-3] [INFO] [1796671364.132132560] [puppypi_1.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1796671364.132237864] [puppypi_1.planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-6] [INFO] [1796671364.134911169] [puppypi_1.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-4] [INFO] [1796671364.135079305] [puppypi_1.behavior_server]: Configuring
+[behavior_server-4] [INFO] [1796671364.137033648] [puppypi_1.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-4] [INFO] [1796671364.137562225] [puppypi_1.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-4] [INFO] [1796671364.137916765] [puppypi_1.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-4] [INFO] [1796671364.138229937] [puppypi_1.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-4] [INFO] [1796671364.141689017] [puppypi_1.behavior_server]: Configuring spin
+[behavior_server-4] [INFO] [1796671364.143261650] [puppypi_1.behavior_server]: Configuring backup
+[behavior_server-4] [INFO] [1796671364.144140445] [puppypi_1.behavior_server]: Configuring drive_on_heading
+[behavior_server-4] [INFO] [1796671364.144971464] [puppypi_1.behavior_server]: Configuring wait
+[lifecycle_manager-6] [INFO] [1796671364.145993117] [puppypi_1.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-5] [INFO] [1796671364.146140999] [puppypi_1.bt_navigator]: Configuring
+[bt_navigator-5] [INFO] [1796671364.148987373] [puppypi_1.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-5] [WARN] [1796671364.150820381] [puppypi_1.bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[bt_navigator-5] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-5] [INFO] [1796671364.173067758] [puppypi_1.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-6] [INFO] [1796671364.178286642] [puppypi_1.lifecycle_manager_navigation]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1796671364.178423444] [puppypi_1.map_server]: Activating
+[map_server-1] [INFO] [1796671364.178495716] [puppypi_1.map_server]: Creating bond (map_server) to lifecycle manager.
+[planner_server-3] [INFO] [1796671364.178605177] [puppypi_1.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 100 X 100 at 0.050000 m/pix
+[ros2-7] stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796671364.192780623] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[ros2-7] [INFO] [1796671364.192792218] [rosbag2_recorder]: Event publisher thread: Started
+[ros2-7] [INFO] [1796671364.195131231] [rosbag2_recorder]: Starting recording to '/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed7/edge/bag'
+[ros2-7] [INFO] [1796671364.195843769] [rosbag2_recorder]: Listening for topics...
+[ros2-7] [INFO] [1796671364.195853866] [rosbag2_recorder]: Recording...
+[ros2-7] [INFO] [1796671364.195869397] [rosbag2_recorder]: Topics discovery started.
+[ros2-7] [INFO] [1796671364.195890811] [rosbag2_recorder]: use_sim_time set, waiting for /clock before starting recording...
+[lifecycle_manager-6] [INFO] [1796671364.280354918] [puppypi_1.lifecycle_manager_navigation]: Server map_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796671364.280423635] [puppypi_1.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-2] [INFO] [1796671364.280759453] [puppypi_1.controller_server]: Activating
+[controller_server-2] [INFO] [1796671364.280780017] [puppypi_1.local_costmap.local_costmap]: Activating
+[controller_server-2] [INFO] [1796671364.280783463] [puppypi_1.local_costmap.local_costmap]: Checking transform
+[controller_server-2] [INFO] [1796671364.280805694] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671364.780880227] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671365.280862534] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671365.780857721] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671366.280859077] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671366.780858405] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671367.280857639] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671367.780857113] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671368.280879945] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671368.780884031] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671369.280857363] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671369.780857861] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671370.280865686] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671370.780865004] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671371.280861347] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671371.780859440] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671372.280858035] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671372.780858401] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671373.280857348] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671373.780866248] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671374.280867024] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671374.780863271] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671375.280863824] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671375.780890938] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671376.280865558] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671376.780863709] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671377.280863568] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671377.780861702] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671378.280863175] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796671378.780868126] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[ros2-7] [INFO] [1796671378.899518783] [rosbag2_recorder]: Sim time /clock found, starting recording.
+[ros2-7] [WARN] [1796671378.899818075] [ROSBAG2_TRANSPORT]: Hidden topics are not recorded. Enable them with --include-hidden-topics
+[ros2-7] [INFO] [1796671378.901791100] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/costmap'
+[ros2-7] [INFO] [1796671378.902598307] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/behavior_server/transition_event'
+[ros2-7] [INFO] [1796671378.903986753] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/landmarks'
+[ros2-7] [INFO] [1796671378.904456032] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/is_rotating_to_heading'
+[ros2-7] [INFO] [1796671378.905007535] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/published_footprint'
+[ros2-7] [INFO] [1796671378.905307409] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/planner_server/transition_event'
+[ros2-7] [INFO] [1796671378.905673109] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/ground_truth/pose'
+[ros2-7] [INFO] [1796671378.907973566] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/static_layer_raw_updates'
+[ros2-7] [INFO] [1796671378.908929937] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/obstacle_layer_updates'
+[ros2-7] [INFO] [1796671378.909431694] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/obstacle_layer_raw'
+[ros2-7] [INFO] [1796671378.909744158] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/global_costmap/transition_event'
+[ros2-7] [INFO] [1796671378.910034595] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/bt_navigator/transition_event'
+[ros2-7] [INFO] [1796671378.910312384] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/local_costmap/transition_event'
+[ros2-7] [INFO] [1796671378.910602117] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/map'
+[ros2-7] [INFO] [1796671378.910887429] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/costmap_updates'
+[ros2-7] [INFO] [1796671378.911203506] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/costmap'
+[ros2-7] [INFO] [1796671378.911529890] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/static_layer_raw'
+[ros2-7] [INFO] [1796671378.911834348] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/obstacle_layer'
+[ros2-7] [INFO] [1796671378.912143662] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/obstacle_layer_raw_updates'
+[ros2-7] [INFO] [1796671378.912449355] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/costmap_raw_updates'
+[ros2-7] [INFO] [1796671378.912793633] [rosbag2_recorder]: Subscribed to topic '/clock'
+[ros2-7] [INFO] [1796671378.913098066] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/controller_server/transition_event'
+[ros2-7] [INFO] [1796671378.914004189] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/tf'
+[ros2-7] [INFO] [1796671378.914331426] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/obstacle_layer_updates'
+[ros2-7] [INFO] [1796671378.914695841] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/obstacle_layer_raw'
+[ros2-7] [INFO] [1796671378.915269683] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/odom'
+[ros2-7] [INFO] [1796671378.915973433] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/lookahead_collision_arc'
+[ros2-7] [INFO] [1796671378.916480225] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/static_layer_updates'
+[ros2-7] [INFO] [1796671378.916989054] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/received_global_plan'
+[ros2-7] [INFO] [1796671378.917485873] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/obstacle_layer_raw_updates'
+[ros2-7] [INFO] [1796671378.917969937] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/obstacle_layer'
+[ros2-7] [INFO] [1796671378.918580271] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/safety'
+[ros2-7] [INFO] [1796671378.919072164] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/costmap_raw'
+[ros2-7] [INFO] [1796671378.919587205] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/tf_static'
+[ros2-7] [INFO] [1796671378.920715747] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/bond'
+[ros2-7] [INFO] [1796671378.921732124] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/scan'
+[ros2-7] [INFO] [1796671378.922261637] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/costmap_raw'
+[ros2-7] [INFO] [1796671378.923692041] [rosbag2_recorder]: Subscribed to topic '/rosout'
+[ros2-7] [INFO] [1796671378.924523494] [rosbag2_recorder]: Subscribed to topic '/diagnostics'
+[ros2-7] [INFO] [1796671378.924866008] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/map_server/transition_event'
+[ros2-7] [INFO] [1796671378.925322040] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/camera/image_raw'
+[ros2-7] [INFO] [1796671378.925626448] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/static_layer'
+[ros2-7] [INFO] [1796671378.925993748] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/lookahead_point'
+[ros2-7] [INFO] [1796671378.926649117] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/cmd_vel'
+[ros2-7] [INFO] [1796671378.926946003] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/curvature_lookahead_point'
+[ros2-7] [INFO] [1796671378.927228786] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/costmap_raw_updates'
+[ros2-7] [INFO] [1796671378.927512593] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/costmap_updates'
+[ros2-7] [INFO] [1796671378.927789182] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/plan'
+[ros2-7] [INFO] [1796671378.928165829] [rosbag2_recorder]: Subscribed to topic '/events/write_split'
+[ros2-7] [INFO] [1796671378.929251657] [rosbag2_recorder]: Subscribed to topic '/parameter_events'
+[ros2-7] [INFO] [1796671378.929549256] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/published_footprint'
+[controller_server-2] [INFO] [1796671379.280945204] [puppypi_1.local_costmap.local_costmap]: start
+[controller_server-2] [INFO] [1796671379.481646015] [puppypi_1.controller_server]: Activating controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-2] [INFO] [1796671379.481683453] [puppypi_1.controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-2] [INFO] [1796671379.481707809] [puppypi_1.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796671379.583913723] [puppypi_1.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796671379.583960044] [puppypi_1.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-3] [INFO] [1796671379.584185960] [puppypi_1.planner_server]: Activating
+[planner_server-3] [INFO] [1796671379.584231721] [puppypi_1.global_costmap.global_costmap]: Activating
+[planner_server-3] [INFO] [1796671379.584247662] [puppypi_1.global_costmap.global_costmap]: Checking transform
+[planner_server-3] [INFO] [1796671379.584359014] [puppypi_1.global_costmap.global_costmap]: start
+[planner_server-3] [INFO] [1796671380.585090318] [puppypi_1.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1796671380.585951001] [puppypi_1.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796671380.688485538] [puppypi_1.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796671380.688531877] [puppypi_1.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-4] [INFO] [1796671380.688699888] [puppypi_1.behavior_server]: Activating
+[behavior_server-4] [INFO] [1796671380.688715478] [puppypi_1.behavior_server]: Activating spin
+[behavior_server-4] [INFO] [1796671380.688722352] [puppypi_1.behavior_server]: Activating backup
+[behavior_server-4] [INFO] [1796671380.688730883] [puppypi_1.behavior_server]: Activating drive_on_heading
+[behavior_server-4] [INFO] [1796671380.688742208] [puppypi_1.behavior_server]: Activating wait
+[behavior_server-4] [INFO] [1796671380.688751108] [puppypi_1.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796671380.790551925] [puppypi_1.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796671380.790582513] [puppypi_1.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-5] [INFO] [1796671380.790820347] [puppypi_1.bt_navigator]: Activating
+[ros2-7] [INFO] [1796671380.807705726] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/behavior_tree_log'
+[bt_navigator-5] [INFO] [1796671380.819394548] [puppypi_1.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796671380.921666011] [puppypi_1.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-6] [INFO] [1796671380.921716700] [puppypi_1.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1796671380.921752284] [puppypi_1.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[behavior_server-4] [INFO] [1796671381.790794926] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796671381.791008723] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796671383.991175420] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796671384.884666843] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.73, -0.48) to (0.12, -0.67)
+[controller_server-2] [INFO] [1796671384.905496154] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [WARN] [1796671384.905549022] [puppypi_1.controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-2] [WARN] [1796671384.905567668] [puppypi_1.controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[controller_server-2] [INFO] [1796671385.955666492] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671387.005664362] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671388.005665973] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671389.005615631] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671390.055661830] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671391.055691725] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671392.105668333] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671393.105667278] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671394.105656577] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671395.155677447] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671396.205681975] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671397.205675340] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671398.255677414] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671399.255668329] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671400.305677681] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671401.305656943] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671402.305670586] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [WARN] [1796671402.447040682] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 40.0000 Hz.
+[controller_server-2] [INFO] [1796671403.347139656] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671404.397140011] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671405.397143281] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671406.447145426] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [WARN] [1796671406.887832652] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 60.0000 Hz.
+[controller_server-2] [WARN] [1796671407.088492503] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 40.0000 Hz.
+[controller_server-2] [WARN] [1796671407.369765579] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 40.0000 Hz.
+[controller_server-2] [INFO] [1796671407.469887737] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671408.469877787] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671409.519946386] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671410.519928280] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671411.569883946] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671412.569874406] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671413.619874319] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796671414.569903221] [puppypi_1.controller_server]: Reached the goal!
+[bt_navigator-5] [INFO] [1796671414.595208638] [puppypi_1.bt_navigator]: Goal succeeded
+[behavior_server-4] [INFO] [1796671415.924316760] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-4] [INFO] [1796671415.924380557] [puppypi_1.behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[map_server-1] [INFO] [1796671415.924320293] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1796671415.924408394] [puppypi_1.map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[lifecycle_manager-6] [INFO] [1796671415.924321791] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1796671415.924400117] [puppypi_1.lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[bt_navigator-5] [INFO] [1796671415.924322175] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-5] [INFO] [1796671415.924380506] [puppypi_1.bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[lifecycle_manager-6] [INFO] [1796671415.924442565] [puppypi_1.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[planner_server-3] [INFO] [1796671415.924338619] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-3] [INFO] [1796671415.924384666] [puppypi_1.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-3] [INFO] [1796671415.924454772] [puppypi_1.planner_server]: Deactivating
+[planner_server-3] [INFO] [1796671415.924500623] [puppypi_1.global_costmap.global_costmap]: Deactivating
+[controller_server-2] [INFO] [1796671415.924356673] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-2] [INFO] [1796671415.924396478] [puppypi_1.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-2] [INFO] [1796671415.924469564] [puppypi_1.controller_server]: Deactivating
+[controller_server-2] [INFO] [1796671415.924497956] [puppypi_1.controller_server]: Deactivating controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-2] [INFO] [1796671415.924516054] [puppypi_1.controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[bt_navigator-5] [INFO] [1796671415.924456027] [puppypi_1.bt_navigator]: Deactivating
+[bt_navigator-5] [INFO] [1796671415.924489207] [puppypi_1.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[behavior_server-4] [INFO] [1796671415.924456864] [puppypi_1.behavior_server]: Deactivating
+[behavior_server-4] [INFO] [1796671415.924492190] [puppypi_1.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[map_server-1] [INFO] [1796671415.924481101] [puppypi_1.map_server]: Deactivating
+[map_server-1] [INFO] [1796671415.924506996] [puppypi_1.map_server]: Destroying bond (map_server) to lifecycle manager.
+[controller_server-2] [INFO] [1796671415.924556841] [puppypi_1.local_costmap.local_costmap]: Deactivating
+[map_server-1] [INFO] [1796671415.934762814] [puppypi_1.map_server]: Cleaning up
+[bt_navigator-5] [INFO] [1796671415.934766563] [puppypi_1.bt_navigator]: Cleaning up
+[behavior_server-4] [INFO] [1796671415.934764877] [puppypi_1.behavior_server]: Cleaning up
+[map_server-1] [INFO] [1796671415.934846700] [puppypi_1.map_server]: Destroying bond (map_server) to lifecycle manager.
+[behavior_server-4] [INFO] [1796671415.935737190] [puppypi_1.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[map_server-1] [INFO] [1796671415.936713735] [puppypi_1.map_server]: Destroying
+[behavior_server-4] [INFO] [1796671415.943817006] [puppypi_1.behavior_server]: Destroying
+[bt_navigator-5] [INFO] [1796671415.967553204] [puppypi_1.bt_navigator]: Completed Cleaning up
+[bt_navigator-5] [INFO] [1796671415.967602805] [puppypi_1.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-5] [INFO] [1796671415.969693740] [puppypi_1.bt_navigator]: Destroying
+[lifecycle_manager-6] [INFO] [1796671415.978809668] [puppypi_1.lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [map_server-1]: process has finished cleanly [pid 483108]
+[INFO] [behavior_server-4]: process has finished cleanly [pid 483111]
+[INFO] [bt_navigator-5]: process has finished cleanly [pid 483112]
+[controller_server-2] [INFO] [1796671416.081373473] [puppypi_1.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [lifecycle_manager-6]: process has finished cleanly [pid 483113]
+[controller_server-2] [INFO] [1796671416.091567575] [puppypi_1.controller_server]: Cleaning up
+[controller_server-2] [INFO] [1796671416.091592077] [puppypi_1.controller_server]: Cleaning up controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-2] [INFO] [1796671416.091603855] [puppypi_1.controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-2] [INFO] [1796671416.091675542] [puppypi_1.local_costmap.local_costmap]: Cleaning up
+[controller_server-2] [INFO] [1796671416.096688512] [puppypi_1.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-2] [INFO] [1796671416.099165098] [puppypi_1.local_costmap.local_costmap]: Destroying
+[controller_server-2] [INFO] [1796671416.100731523] [puppypi_1.controller_server]: Destroying
+[INFO] [controller_server-2]: process has finished cleanly [pid 483109]
+[planner_server-3] [INFO] [1796671416.585012704] [puppypi_1.planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1796671416.585123318] [puppypi_1.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-3] [INFO] [1796671416.595631970] [puppypi_1.planner_server]: Cleaning up
+[planner_server-3] [INFO] [1796671416.605529509] [puppypi_1.global_costmap.global_costmap]: Cleaning up
+[planner_server-3] [INFO] [1796671416.610511805] [puppypi_1.planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1796671416.610885644] [puppypi_1.planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1796671416.616747933] [puppypi_1.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-3] [INFO] [1796671416.618496899] [puppypi_1.global_costmap.global_costmap]: Destroying
+[planner_server-3] [INFO] [1796671416.620420291] [puppypi_1.planner_server]: Destroying
+[INFO] [planner_server-3]: process has finished cleanly [pid 483110]

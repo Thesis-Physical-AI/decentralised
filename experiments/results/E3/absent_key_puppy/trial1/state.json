@@ -1,0 +1,4844 @@
+{
+  "id": "20261207-195110-70dace",
+  "mission": "Find the key in the lounge, then inspect the bed.",
+  "perception": "vlm",
+  "backend": "isaac_sim",
+  "world": {
+    "id": "lounge",
+    "name": "PuppyPi Lounge",
+    "description": "A one-room lounge scene for testing PuppyPi navigation, visual search, and inspection in Isaac Sim.",
+    "notes": "The bed, television, locker, laptop, and remote are fixed primitive props, not manipulable objects. The key is intentionally absent from the Isaac Sim scene to demonstrate blocked search and feedback-driven recovery. Use only navigation, search, and inspection goals; manipulation is not implemented.",
+    "demo": false,
+    "samples": [
+      "Find the laptop in the lounge.",
+      "Find the remote in the lounge.",
+      "Inspect the bed and television.",
+      "Go to the locker and inspect it.",
+      "Find the key in the lounge, then inspect the bed."
+    ],
+    "world": {
+      "entities": {
+        "lounge": {
+          "kind": "room"
+        },
+        "bed": {
+          "kind": "surface",
+          "in": "lounge"
+        },
+        "laptop": {
+          "kind": "object",
+          "in": "bed"
+        },
+        "television": {
+          "kind": "surface",
+          "in": "lounge"
+        },
+        "remote": {
+          "kind": "object",
+          "in": "television"
+        },
+        "locker": {
+          "kind": "container",
+          "in": "lounge"
+        },
+        "key": {
+          "kind": "object",
+          "in": "lounge"
+        }
+      },
+      "open": [],
+      "robots": {
+        "puppypi_1": {
+          "at": "lounge"
+        }
+      }
+    },
+    "sim": {
+      "room": {
+        "size": [
+          4.0,
+          4.0
+        ],
+        "wall_height": 0.25,
+        "wall_color": [
+          0.75,
+          0.75,
+          0.72
+        ]
+      },
+      "robot_start": [
+        0.0,
+        -1.2,
+        90.0
+      ],
+      "entities": {
+        "lounge": {
+          "approach": null
+        },
+        "bed": {
+          "description": "a green bed",
+          "position": [
+            -0.9,
+            0.7,
+            0.1
+          ],
+          "approach": [
+            -0.15,
+            0.7,
+            180.0
+          ],
+          "shape": {
+            "type": "box",
+            "size": [
+              0.75,
+              0.95,
+              0.2
+            ],
+            "color": [
+              0.18,
+              0.48,
+              0.28
+            ]
+          }
+        },
+        "laptop": {
+          "description": "a dark gray laptop",
+          "position": [
+            -0.9,
+            0.7,
+            0.2225
+          ],
+          "approach": null,
+          "shape": {
+            "type": "box",
+            "size": [
+              0.24,
+              0.17,
+              0.025
+            ],
+            "color": [
+              0.16,
+              0.18,
+              0.2
+            ]
+          }
+        },
+        "television": {
+          "description": "a black television screen",
+          "position": [
+            1.05,
+            0.85,
+            0.2
+          ],
+          "approach": [
+            0.35,
+            0.85,
+            0.0
+          ],
+          "shape": {
+            "type": "box",
+            "size": [
+              0.12,
+              0.55,
+              0.4
+            ],
+            "color": [
+              0.06,
+              0.07,
+              0.08
+            ]
+          }
+        },
+        "remote": {
+          "description": "a small orange remote",
+          "position": [
+            1.05,
+            0.85,
+            0.4125
+          ],
+          "approach": null,
+          "shape": {
+            "type": "box",
+            "size": [
+              0.13,
+              0.05,
+              0.025
+            ],
+            "color": [
+              0.92,
+              0.36,
+              0.04
+            ]
+          }
+        },
+        "locker": {
+          "description": "a tall blue locker",
+          "position": [
+            1.0,
+            -0.95,
+            0.28
+          ],
+          "approach": [
+            0.35,
+            -0.95,
+            0.0
+          ],
+          "shape": {
+            "type": "box",
+            "size": [
+              0.42,
+              0.42,
+              0.56
+            ],
+            "color": [
+              0.08,
+              0.24,
+              0.7
+            ]
+          }
+        },
+        "key": {
+          "description": "a small yellow key",
+          "present_in_sim": false,
+          "position": [
+            -1.0,
+            -0.95,
+            0.03
+          ],
+          "approach": null,
+          "shape": {
+            "type": "box",
+            "size": [
+              0.12,
+              0.04,
+              0.02
+            ],
+            "color": [
+              0.95,
+              0.78,
+              0.08
+            ]
+          }
+        }
+      }
+    },
+    "sim_scene": {
+      "robot": {
+        "id": "puppypi_1",
+        "start": [
+          0.0,
+          -1.2,
+          90.0
+        ]
+      },
+      "room": {
+        "size": [
+          4.0,
+          4.0
+        ],
+        "wall_height": 0.25,
+        "wall_color": [
+          0.75,
+          0.75,
+          0.72
+        ]
+      },
+      "entities": {
+        "lounge": {
+          "kind": "room",
+          "description": "a room"
+        },
+        "bed": {
+          "kind": "surface",
+          "in": "lounge",
+          "shape": {
+            "type": "box",
+            "size": [
+              0.75,
+              0.95,
+              0.2
+            ],
+            "color": [
+              0.18,
+              0.48,
+              0.28
+            ]
+          },
+          "description": "a green bed",
+          "position": [
+            -0.9,
+            0.7,
+            0.1
+          ],
+          "approach": [
+            -0.15,
+            0.7,
+            180.0
+          ]
+        },
+        "laptop": {
+          "kind": "object",
+          "in": "bed",
+          "shape": {
+            "type": "box",
+            "size": [
+              0.24,
+              0.17,
+              0.025
+            ],
+            "color": [
+              0.16,
+              0.18,
+              0.2
+            ]
+          },
+          "description": "a dark gray laptop",
+          "position": [
+            -0.9,
+            0.7,
+            0.2225
+          ]
+        },
+        "television": {
+          "kind": "surface",
+          "in": "lounge",
+          "shape": {
+            "type": "box",
+            "size": [
+              0.12,
+              0.55,
+              0.4
+            ],
+            "color": [
+              0.06,
+              0.07,
+              0.08
+            ]
+          },
+          "description": "a black television screen",
+          "position": [
+            1.05,
+            0.85,
+            0.2
+          ],
+          "approach": [
+            0.35,
+            0.85,
+            0.0
+          ]
+        },
+        "remote": {
+          "kind": "object",
+          "in": "television",
+          "shape": {
+            "type": "box",
+            "size": [
+              0.13,
+              0.05,
+              0.025
+            ],
+            "color": [
+              0.92,
+              0.36,
+              0.04
+            ]
+          },
+          "description": "a small orange remote",
+          "position": [
+            1.05,
+            0.85,
+            0.4125
+          ]
+        },
+        "locker": {
+          "kind": "container",
+          "in": "lounge",
+          "shape": {
+            "type": "box",
+            "size": [
+              0.42,
+              0.42,
+              0.56
+            ],
+            "color": [
+              0.08,
+              0.24,
+              0.7
+            ]
+          },
+          "description": "a tall blue locker",
+          "position": [
+            1.0,
+            -0.95,
+            0.28
+          ],
+          "approach": [
+            0.35,
+            -0.95,
+            0.0
+          ]
+        },
+        "key": {
+          "kind": "object",
+          "in": "lounge",
+          "shape": {
+            "type": "box",
+            "size": [
+              0.12,
+              0.04,
+              0.02
+            ],
+            "color": [
+              0.95,
+              0.78,
+              0.08
+            ]
+          },
+          "description": "a small yellow key",
+          "position": [
+            -1.0,
+            -0.95,
+            0.03
+          ],
+          "present_in_sim": false
+        }
+      }
+    },
+    "sim_issue": "",
+    "backends": [
+      "isaac_sim",
+      "plan_only",
+      "external"
+    ]
+  },
+  "navigator": "nav2",
+  "map": "world",
+  "include_drone": false,
+  "scene_only": false,
+  "inference_mode": "fixed",
+  "recovery_enabled": true,
+  "automatic_recovery": true,
+  "active_revision": 0,
+  "status": "stopped",
+  "stage": "review",
+  "completed": [
+    "planning",
+    "perception",
+    "execution",
+    "feedback",
+    "replanning"
+  ],
+  "results": {
+    "dispatch": {
+      "mission_id": "M-20261207-195110-70dace",
+      "world": {
+        "entities": {
+          "lounge": {
+            "kind": "room"
+          },
+          "bed": {
+            "kind": "surface",
+            "in": "lounge"
+          },
+          "laptop": {
+            "kind": "object",
+            "in": "bed"
+          },
+          "television": {
+            "kind": "surface",
+            "in": "lounge"
+          },
+          "remote": {
+            "kind": "object",
+            "in": "television"
+          },
+          "locker": {
+            "kind": "container",
+            "in": "lounge"
+          },
+          "key": {
+            "kind": "object",
+            "in": "lounge"
+          }
+        },
+        "open": [],
+        "robots": {
+          "puppypi_1": {
+            "at": "lounge"
+          }
+        }
+      },
+      "allocations": [
+        {
+          "task_id": "T1",
+          "robots": [
+            "puppypi_1"
+          ],
+          "rationale": "puppypi_1 is the only available robot and can search for the key in the lounge."
+        },
+        {
+          "task_id": "T2",
+          "robots": [
+            "puppypi_1"
+          ],
+          "rationale": "puppypi_1 can inspect the bed in the lounge after the key search is complete."
+        }
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "task_id": "T1",
+          "robot": "puppypi_1",
+          "action": "search",
+          "args": {
+            "object": "key",
+            "area": "lounge"
+          },
+          "depends_on": [],
+          "instruction": "[search] key in lounge"
+        },
+        {
+          "id": "S2",
+          "task_id": "T2",
+          "robot": "puppypi_1",
+          "action": "inspect",
+          "args": {
+            "target": "bed"
+          },
+          "depends_on": [
+            "S1"
+          ],
+          "instruction": "[inspect] bed"
+        }
+      ],
+      "unassigned": []
+    },
+    "execution": {
+      "mission_id": "M-20261207-195110-70dace",
+      "perceiver": "vlm",
+      "approach": "live",
+      "nav": "nav2",
+      "map": "world",
+      "inference_mode": "fixed",
+      "world": "sim_world.json",
+      "oracle_perception": false,
+      "query": "description",
+      "oracle_map": true,
+      "steps": [
+        {
+          "step_id": "S1",
+          "instruction": "[search] key in lounge",
+          "mission_id": "M-20261207-195110-70dace",
+          "plan_revision": 0,
+          "robot_id": "puppypi_1",
+          "attempt": 1,
+          "status": "SUCCEEDED",
+          "reason_code": "",
+          "reason": "found key in lounge after 0 turns (live feed)",
+          "observations": [
+            {
+              "robot_id": "puppypi_1",
+              "kind": "entity_located",
+              "subject": "key",
+              "value": {
+                "frame": "map",
+                "seen_from": [
+                  0.008,
+                  -0.915,
+                  1.549
+                ],
+                "landmark": "sighting",
+                "in": "lounge"
+              },
+              "confidence": 0.755,
+              "source": "vlm",
+              "mission_id": "M-20261207-195110-70dace",
+              "step_id": "S1",
+              "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+              "stamp": "2026-12-07T19:51:52.095+00:00"
+            }
+          ],
+          "started_at": "2026-12-07T19:51:37.802+00:00",
+          "ended_at": "2026-12-07T19:51:52.565+00:00",
+          "decision_trace_ref": "",
+          "contract_version": "0.1.0",
+          "sim_seconds": 5.6,
+          "wall_seconds": 14.76,
+          "end_pose": [
+            0.008,
+            -0.915,
+            1.549
+          ],
+          "perception_queries": [
+            {
+              "question": "analyze",
+              "entity": "key",
+              "phrase": "a small yellow key",
+              "confidence": 0.832,
+              "source": "vlm",
+              "latency_s": 0.494,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 1,
+              "action": "forward",
+              "visible": true,
+              "where": "right",
+              "near": false,
+              "blocked": true,
+              "scene": "3D render of a room with a black wall and a green box.",
+              "objects": "Green Box, Black Box, Orange Box",
+              "target": "1.",
+              "age_s": 0.5,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.5,
+              "p": {
+                "visible": 0.7773,
+                "near": 0.2942,
+                "blocked": 0.5312,
+                "where_left": 0.0601,
+                "where_center": 0.0293,
+                "where_right": 0.7311
+              },
+              "scores": {
+                "forward": 0.8316,
+                "left": 0.0133,
+                "right": 0.0046,
+                "search": 0.0997,
+                "back": 0.016,
+                "arrived": 0.0348
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "key",
+              "phrase": "a small yellow key",
+              "confidence": 0.783,
+              "source": "vlm",
+              "latency_s": 0.485,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 2,
+              "action": "forward",
+              "visible": true,
+              "where": "right",
+              "near": false,
+              "blocked": true,
+              "scene": "3D rendering of a room with a green box and a black box.",
+              "objects": "Green Box, Black Box, Orange Box",
+              "target": "1.",
+              "age_s": 0.5,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.5,
+              "p": {
+                "visible": 0.7549,
+                "near": 0.2451,
+                "blocked": 0.5312,
+                "where_left": 0.0421,
+                "where_center": 0.0421,
+                "where_right": 0.7058
+              },
+              "scores": {
+                "forward": 0.7826,
+                "left": 0.0182,
+                "right": 0.0056,
+                "search": 0.1386,
+                "back": 0.0219,
+                "arrived": 0.0331
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "key",
+              "phrase": "a small yellow key",
+              "confidence": 0.784,
+              "source": "vlm",
+              "latency_s": 0.793,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 3,
+              "action": "forward",
+              "visible": true,
+              "where": "right",
+              "near": false,
+              "blocked": true,
+              "scene": "3D render of a room with a green box and a black box.",
+              "objects": "Green Box, Black Box, Orange Box",
+              "target": "1.",
+              "age_s": 0.8,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.8,
+              "p": {
+                "visible": 0.7549,
+                "near": 0.2451,
+                "blocked": 0.5,
+                "where_left": 0.0421,
+                "where_center": 0.0373,
+                "where_right": 0.6225
+              },
+              "scores": {
+                "forward": 0.7836,
+                "left": 0.0182,
+                "right": 0.0059,
+                "search": 0.1343,
+                "back": 0.0218,
+                "arrived": 0.0362
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "key",
+              "phrase": "a small yellow key",
+              "confidence": 0.748,
+              "source": "vlm",
+              "latency_s": 0.697,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 4,
+              "action": "forward",
+              "visible": true,
+              "where": "right",
+              "near": false,
+              "blocked": true,
+              "scene": "3D render of a room with a green box and a black box.",
+              "objects": "Green Box, Black Box, Orange Box",
+              "target": "1.",
+              "age_s": 0.7,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.7,
+              "p": {
+                "visible": 0.7549,
+                "near": 0.2227,
+                "blocked": 0.5,
+                "where_left": 0.0421,
+                "where_center": 0.0474,
+                "where_right": 0.6792
+              },
+              "scores": {
+                "forward": 0.7477,
+                "left": 0.0174,
+                "right": 0.0057,
+                "search": 0.1671,
+                "back": 0.0268,
+                "arrived": 0.0353
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "key",
+              "phrase": "a small yellow key",
+              "confidence": 0.786,
+              "source": "vlm",
+              "latency_s": 0.648,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 5,
+              "action": "forward",
+              "visible": true,
+              "where": "right",
+              "near": false,
+              "blocked": true,
+              "scene": "3D render of a room with a green box and a black box.",
+              "objects": "Green Box, Black Box",
+              "target": "1.",
+              "age_s": 0.65,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.65,
+              "p": {
+                "visible": 0.6792,
+                "near": 0.2227,
+                "blocked": 0.5,
+                "where_left": 0.0601,
+                "where_center": 0.0331,
+                "where_right": 0.6225
+              },
+              "scores": {
+                "forward": 0.7857,
+                "left": 0.0183,
+                "right": 0.0056,
+                "search": 0.1351,
+                "back": 0.0193,
+                "arrived": 0.036
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "key",
+              "phrase": "a small yellow key",
+              "confidence": 0.763,
+              "source": "vlm",
+              "latency_s": 0.564,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 6,
+              "action": "forward",
+              "visible": true,
+              "where": "right",
+              "near": false,
+              "blocked": true,
+              "scene": "3D rendering of a room with a green platform and a black box.",
+              "objects": "Green block, Black block",
+              "target": "1.",
+              "age_s": 0.6,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.6,
+              "p": {
+                "visible": 0.6225,
+                "near": 0.3208,
+                "blocked": 0.6792,
+                "where_left": 0.0851,
+                "where_center": 0.0601,
+                "where_right": 0.7982
+              },
+              "scores": {
+                "forward": 0.7627,
+                "left": 0.0157,
+                "right": 0.0042,
+                "search": 0.1486,
+                "back": 0.0239,
+                "arrived": 0.0449
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "key",
+              "phrase": "a small yellow key",
+              "confidence": 0.845,
+              "source": "vlm",
+              "latency_s": 0.676,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 7,
+              "action": "forward",
+              "visible": true,
+              "where": "right",
+              "near": false,
+              "blocked": true,
+              "scene": "3D model of a room with a black wall and a green wall.",
+              "objects": "Green block, Black block",
+              "target": "1.",
+              "age_s": 0.7,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.7,
+              "p": {
+                "visible": 0.6792,
+                "near": 0.3487,
+                "blocked": 0.8355,
+                "where_left": 0.0954,
+                "where_center": 0.0534,
+                "where_right": 0.5
+              },
+              "scores": {
+                "forward": 0.8454,
+                "left": 0.0154,
+                "right": 0.0064,
+                "search": 0.1001,
+                "back": 0.0092,
+                "arrived": 0.0236
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "key",
+              "phrase": "a small yellow key",
+              "confidence": 0.803,
+              "source": "vlm",
+              "latency_s": 0.563,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 8,
+              "action": "forward",
+              "visible": true,
+              "where": "right",
+              "near": true,
+              "blocked": true,
+              "scene": "3D rendering of a room with a black wall and a green box.",
+              "objects": "Orange",
+              "target": "1.",
+              "age_s": 0.6,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.6,
+              "p": {
+                "visible": 0.7773,
+                "near": 0.4378,
+                "blocked": 0.6514,
+                "where_left": 0.0675,
+                "where_center": 0.0675,
+                "where_right": 0.6225
+              },
+              "scores": {
+                "forward": 0.8028,
+                "left": 0.0165,
+                "right": 0.0061,
+                "search": 0.1402,
+                "back": 0.0173,
+                "arrived": 0.017
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "key",
+              "phrase": "a small yellow key",
+              "confidence": 0.794,
+              "source": "vlm",
+              "latency_s": 0.695,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 9,
+              "action": "forward",
+              "visible": true,
+              "where": "right",
+              "near": false,
+              "blocked": true,
+              "scene": "3D geometric shapes on a grid.",
+              "objects": "Green block, Black block",
+              "target": "1.",
+              "age_s": 0.7,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.7,
+              "p": {
+                "visible": 0.7058,
+                "near": 0.3486,
+                "blocked": 0.7773,
+                "where_left": 0.0851,
+                "where_center": 0.0759,
+                "where_right": 0.6792
+              },
+              "scores": {
+                "forward": 0.7944,
+                "left": 0.021,
+                "right": 0.0064,
+                "search": 0.1364,
+                "back": 0.0251,
+                "arrived": 0.0168
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "key",
+              "phrase": "a small yellow key",
+              "confidence": 0.777,
+              "source": "vlm",
+              "latency_s": 0.499,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 10,
+              "action": "forward",
+              "visible": true,
+              "where": "right",
+              "near": false,
+              "blocked": true,
+              "scene": "3D rendering of a room with a green and black object.",
+              "objects": "Green Box, Black Box",
+              "target": "1.",
+              "age_s": 0.5,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.5,
+              "p": {
+                "visible": 0.8176,
+                "near": 0.4073,
+                "blocked": 0.7773,
+                "where_left": 0.0759,
+                "where_center": 0.0601,
+                "where_right": 0.5312
+              },
+              "scores": {
+                "forward": 0.7766,
+                "left": 0.0109,
+                "right": 0.0043,
+                "search": 0.1613,
+                "back": 0.0221,
+                "arrived": 0.0249
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "key",
+              "phrase": "a small yellow key",
+              "confidence": 0.781,
+              "source": "vlm",
+              "latency_s": 0.527,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 11,
+              "action": "forward",
+              "visible": true,
+              "where": "right",
+              "near": true,
+              "blocked": true,
+              "scene": "3D rendering of a room with a green box and a black wall.",
+              "objects": "Green Box, Black Wall",
+              "target": "1.",
+              "age_s": 0.55,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.55,
+              "p": {
+                "visible": 0.9325,
+                "near": 0.5312,
+                "blocked": 0.7773,
+                "where_left": 0.0601,
+                "where_center": 0.0534,
+                "where_right": 0.6514
+              },
+              "scores": {
+                "forward": 0.7806,
+                "left": 0.0205,
+                "right": 0.0067,
+                "search": 0.1407,
+                "back": 0.0247,
+                "arrived": 0.0267
+              }
+            }
+          ],
+          "live_feed": {
+            "frames": 12,
+            "analyses": 11,
+            "robot_seconds": 5.6,
+            "inference_mode": "fixed",
+            "triggers": {
+              "fixed": 12
+            },
+            "submitted": 12,
+            "median_frame_age_s": 0.6,
+            "p95_frame_age_s": 0.8,
+            "p95_event_response_s": 0.8,
+            "frame_hz": 2.14,
+            "analysis_hz": 1.96,
+            "median_latency_s": 0.564,
+            "late": 0
+          }
+        },
+        {
+          "step_id": "S2",
+          "instruction": "[inspect] bed",
+          "mission_id": "M-20261207-195110-70dace",
+          "plan_revision": 0,
+          "robot_id": "puppypi_1",
+          "attempt": 1,
+          "status": "BLOCKED",
+          "reason_code": "OBJECT_NOT_FOUND",
+          "reason": "bed not in view after a full turn",
+          "observations": [],
+          "started_at": "2026-12-07T19:51:52.566+00:00",
+          "ended_at": "2026-12-07T19:52:26.619+00:00",
+          "decision_trace_ref": "",
+          "contract_version": "0.1.0",
+          "sim_seconds": 12.33,
+          "wall_seconds": 34.05,
+          "end_pose": [
+            -0.105,
+            -1.0,
+            -2.383
+          ],
+          "perception_queries": [
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.749,
+              "source": "vlm",
+              "latency_s": 0.512,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 1,
+              "action": "forward",
+              "visible": false,
+              "where": "left",
+              "near": false,
+              "blocked": true,
+              "scene": "3D rendering of a room with a green box and a black wall.",
+              "objects": "Green Box, Black Box, Orange Box",
+              "target": "1.",
+              "age_s": 0.55,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.55,
+              "p": {
+                "visible": 0.0759,
+                "near": 0.2451,
+                "blocked": 0.6514,
+                "where_left": 0.5622,
+                "where_center": 0.1824,
+                "where_right": 0.0017
+              },
+              "scores": {
+                "forward": 0.7492,
+                "left": 0.025,
+                "right": 0.0099,
+                "search": 0.0531,
+                "back": 0.0505,
+                "arrived": 0.1124
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.476,
+              "source": "vlm",
+              "latency_s": 0.513,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 2,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": true,
+              "scene": "3D rendering of a room with a green box and a black wall.",
+              "objects": "Green Box, Black Wall",
+              "target": "0.0.",
+              "age_s": 0.55,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.55,
+              "p": {
+                "visible": 0.0474,
+                "near": 0.2018,
+                "blocked": 0.6514,
+                "where_left": 0.4073,
+                "where_center": 0.2018,
+                "where_right": 0.0013
+              },
+              "scores": {
+                "forward": 0.4761,
+                "left": 0.0724,
+                "right": 0.0267,
+                "search": 0.037,
+                "back": 0.2009,
+                "arrived": 0.1871
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.411,
+              "source": "vlm",
+              "latency_s": 0.675,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 3,
+              "action": "forward",
+              "visible": false,
+              "where": "center",
+              "near": true,
+              "blocked": true,
+              "scene": "3D model of a room with a green cube and a black cube.",
+              "objects": "1 green cube, 1 black cube.",
+              "target": "The image depicts a room with a blue-tiled floor and a green bed. The bed is placed in the center of the room, occupying a",
+              "age_s": 0.7,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.7,
+              "p": {
+                "visible": 0.1645,
+                "near": 0.7058,
+                "blocked": 0.6225,
+                "where_left": 0.4688,
+                "where_center": 0.7549,
+                "where_right": 0.0159
+              },
+              "scores": {
+                "forward": 0.4109,
+                "left": 0.2182,
+                "right": 0.117,
+                "search": 0.0658,
+                "back": 0.1346,
+                "arrived": 0.0535
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.929,
+              "source": "vlm",
+              "latency_s": 0.478,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 4,
+              "action": "arrived",
+              "visible": false,
+              "where": "right",
+              "near": false,
+              "blocked": true,
+              "scene": "3d render of a green cube in a grey environment.",
+              "objects": "Green cube",
+              "target": "3.",
+              "age_s": 0.508,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.508,
+              "p": {
+                "visible": 0.0046,
+                "near": 0.0675,
+                "blocked": 0.6792,
+                "where_left": 0.0203,
+                "where_center": 0.148,
+                "where_right": 0.4378
+              },
+              "scores": {
+                "forward": 0.041,
+                "left": 0.0116,
+                "right": 0.0091,
+                "search": 0.0027,
+                "back": 0.0063,
+                "arrived": 0.9293
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.324,
+              "source": "vlm",
+              "latency_s": 0.679,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 5,
+              "action": "left",
+              "visible": true,
+              "where": "none",
+              "near": true,
+              "blocked": true,
+              "scene": "3d render of a blue and white checkered floor with a green bench in the corner.",
+              "objects": "Green box",
+              "target": "The image depicts a simple, clean, and minimalistic room setting. The room is brightly lit, with a light blue floor and white walls. The",
+              "age_s": 0.717,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.717,
+              "p": {
+                "visible": 0.9399,
+                "near": 0.9325,
+                "blocked": 0.6514,
+                "where_left": 0.0331,
+                "where_center": 0.0373,
+                "where_right": 0.4073
+              },
+              "scores": {
+                "forward": 0.2574,
+                "left": 0.3237,
+                "right": 0.1354,
+                "search": 0.1645,
+                "back": 0.0999,
+                "arrived": 0.0191
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.397,
+              "source": "vlm",
+              "latency_s": 0.698,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 6,
+              "action": "forward",
+              "visible": true,
+              "where": "none",
+              "near": true,
+              "blocked": false,
+              "scene": "3d render of a blue and white grid floor with a green cube in the corner.",
+              "objects": "Blue cube",
+              "target": "The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3",
+              "age_s": 0.725,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.725,
+              "p": {
+                "visible": 0.4688,
+                "near": 0.7773,
+                "blocked": 0.3486,
+                "where_left": 0.0759,
+                "where_center": 0.0293,
+                "where_right": 0.0534
+              },
+              "scores": {
+                "forward": 0.3971,
+                "left": 0.1445,
+                "right": 0.0472,
+                "search": 0.1163,
+                "back": 0.1897,
+                "arrived": 0.1052
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.368,
+              "source": "vlm",
+              "latency_s": 0.677,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 7,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": true,
+              "blocked": false,
+              "scene": "3d render of a blue floor with white lines.",
+              "objects": "Blue floor",
+              "target": "The image is a 3D rendering of a green bed, The bed is placed in a room with a blue floor. 3",
+              "age_s": 0.7,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.7,
+              "p": {
+                "visible": 0.0474,
+                "near": 0.4378,
+                "blocked": 0.3775,
+                "where_left": 0.026,
+                "where_center": 0.0851,
+                "where_right": 0.0534
+              },
+              "scores": {
+                "forward": 0.3684,
+                "left": 0.1702,
+                "right": 0.0919,
+                "search": 0.1575,
+                "back": 0.1236,
+                "arrived": 0.0884
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.597,
+              "source": "vlm",
+              "latency_s": 0.671,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 8,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": false,
+              "scene": "3d-rendered room with a blue floor.",
+              "objects": "Blue floor",
+              "target": "The image depicts a green bed that is placed in a room. The bed is positioned in the center of the room, and it is surrounded by a",
+              "age_s": 0.708,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.708,
+              "p": {
+                "visible": 0.023,
+                "near": 0.2942,
+                "blocked": 0.3775,
+                "where_left": 0.0293,
+                "where_center": 0.0203,
+                "where_right": 0.0601
+              },
+              "scores": {
+                "forward": 0.5973,
+                "left": 0.0906,
+                "right": 0.0551,
+                "search": 0.1067,
+                "back": 0.0643,
+                "arrived": 0.0861
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.508,
+              "source": "vlm",
+              "latency_s": 0.716,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 9,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": false,
+              "scene": "3d render of a blue and white tiled floor.",
+              "objects": "Blue floor",
+              "target": "The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3",
+              "age_s": 0.75,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.75,
+              "p": {
+                "visible": 0.0331,
+                "near": 0.4073,
+                "blocked": 0.4073,
+                "where_left": 0.0293,
+                "where_center": 0.0675,
+                "where_right": 0.1067
+              },
+              "scores": {
+                "forward": 0.5077,
+                "left": 0.0676,
+                "right": 0.0412,
+                "search": 0.1894,
+                "back": 0.1027,
+                "arrived": 0.0913
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.582,
+              "source": "vlm",
+              "latency_s": 0.496,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 10,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": false,
+              "scene": "3d render of a room with a blue floor.",
+              "objects": "Wall",
+              "target": "There is a green bed in the image",
+              "age_s": 0.525,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.525,
+              "p": {
+                "visible": 0.0141,
+                "near": 0.133,
+                "blocked": 0.4073,
+                "where_left": 0.0675,
+                "where_center": 0.0851,
+                "where_right": 0.023
+              },
+              "scores": {
+                "forward": 0.5816,
+                "left": 0.0324,
+                "right": 0.0326,
+                "search": 0.2808,
+                "back": 0.0491,
+                "arrived": 0.0235
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.525,
+              "source": "vlm",
+              "latency_s": 0.721,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 11,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": true,
+              "blocked": false,
+              "scene": "3d render of a blue and white tile floor.",
+              "objects": "Blue Tile",
+              "target": "The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3",
+              "age_s": 0.758,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.758,
+              "p": {
+                "visible": 0.0534,
+                "near": 0.4378,
+                "blocked": 0.3486,
+                "where_left": 0.0534,
+                "where_center": 0.026,
+                "where_right": 0.0331
+              },
+              "scores": {
+                "forward": 0.5247,
+                "left": 0.0699,
+                "right": 0.0229,
+                "search": 0.1066,
+                "back": 0.1531,
+                "arrived": 0.1229
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.715,
+              "source": "vlm",
+              "latency_s": 0.541,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 12,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": true,
+              "blocked": false,
+              "scene": "3d render of a blue and white tiled floor.",
+              "objects": "Blue Tile",
+              "target": "1.",
+              "age_s": 0.567,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.567,
+              "p": {
+                "visible": 0.0759,
+                "near": 0.5622,
+                "blocked": 0.2689,
+                "where_left": 0.0851,
+                "where_center": 0.0474,
+                "where_right": 0.0331
+              },
+              "scores": {
+                "forward": 0.7153,
+                "left": 0.0399,
+                "right": 0.0148,
+                "search": 0.1475,
+                "back": 0.02,
+                "arrived": 0.0626
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.397,
+              "source": "vlm",
+              "latency_s": 0.686,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 13,
+              "action": "search",
+              "visible": false,
+              "where": "none",
+              "near": true,
+              "blocked": false,
+              "scene": "3d render of a blue and white tiled floor.",
+              "objects": "Blue Tile",
+              "target": "The image does not contain a green bed, The image does not contain any information about a green bed",
+              "age_s": 0.7,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.7,
+              "p": {
+                "visible": 0.0954,
+                "near": 0.6514,
+                "blocked": 0.3486,
+                "where_left": 0.026,
+                "where_center": 0.0759,
+                "where_right": 0.0601
+              },
+              "scores": {
+                "forward": 0.1128,
+                "left": 0.0677,
+                "right": 0.0172,
+                "search": 0.3968,
+                "back": 0.212,
+                "arrived": 0.1934
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.287,
+              "source": "vlm",
+              "latency_s": 0.695,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 14,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": false,
+              "scene": "3d render of a blue wall with a blue square in the corner.",
+              "objects": "Blue wall",
+              "target": "The image is a 3D rendering of a room, The room is empty, except for a green bed, The",
+              "age_s": 0.725,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.725,
+              "p": {
+                "visible": 0.0141,
+                "near": 0.1192,
+                "blocked": 0.2451,
+                "where_left": 0.0097,
+                "where_center": 0.0421,
+                "where_right": 0.023
+              },
+              "scores": {
+                "forward": 0.2875,
+                "left": 0.1163,
+                "right": 0.0382,
+                "search": 0.2259,
+                "back": 0.1608,
+                "arrived": 0.1714
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.292,
+              "source": "vlm",
+              "latency_s": 0.698,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 15,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": false,
+              "scene": "3d render of a blue rectangle in a room.",
+              "objects": "Blue square",
+              "target": "There is a blue wall in the background, There is a blue floor in the foreground, There is a white wall in",
+              "age_s": 0.733,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.733,
+              "p": {
+                "visible": 0.001,
+                "near": 0.0086,
+                "blocked": 0.4073,
+                "where_left": 0.0141,
+                "where_center": 0.0032,
+                "where_right": 0.0293
+              },
+              "scores": {
+                "forward": 0.2922,
+                "left": 0.2785,
+                "right": 0.1045,
+                "search": 0.1042,
+                "back": 0.1914,
+                "arrived": 0.0292
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.951,
+              "source": "vlm",
+              "latency_s": 0.429,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 16,
+              "action": "arrived",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": false,
+              "scene": "3d render of a blue rectangular prism.",
+              "objects": "1 blue rectangular prism.",
+              "target": "3.",
+              "age_s": 0.475,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.475,
+              "p": {
+                "visible": 0.0008,
+                "near": 0.0007,
+                "blocked": 0.2018,
+                "where_left": 0.0004,
+                "where_center": 0.0041,
+                "where_right": 0.0141
+              },
+              "scores": {
+                "forward": 0.0288,
+                "left": 0.0072,
+                "right": 0.0064,
+                "search": 0.0024,
+                "back": 0.0039,
+                "arrived": 0.9512
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.346,
+              "source": "vlm",
+              "latency_s": 0.604,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 17,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": true,
+              "scene": "3D rendering of a blue cube and a black cube on a grid.",
+              "objects": "Blue cube",
+              "target": "There is a blue cube in the background, There is a black cube in the foreground",
+              "age_s": 0.65,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.65,
+              "p": {
+                "visible": 0.0012,
+                "near": 0.0373,
+                "blocked": 0.5312,
+                "where_left": 0.0022,
+                "where_center": 0.0012,
+                "where_right": 0.0059
+              },
+              "scores": {
+                "forward": 0.346,
+                "left": 0.265,
+                "right": 0.1109,
+                "search": 0.038,
+                "back": 0.2146,
+                "arrived": 0.0254
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.332,
+              "source": "vlm",
+              "latency_s": 0.477,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 18,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": true,
+              "scene": "3d render of a blue cube and a black cube.",
+              "objects": "Black cube",
+              "target": "0.0.",
+              "age_s": 0.5,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.5,
+              "p": {
+                "visible": 0.0036,
+                "near": 0.0331,
+                "blocked": 0.5927,
+                "where_left": 0.0019,
+                "where_center": 0.0046,
+                "where_right": 0.0013
+              },
+              "scores": {
+                "forward": 0.3323,
+                "left": 0.0507,
+                "right": 0.0272,
+                "search": 0.1612,
+                "back": 0.1587,
+                "arrived": 0.27
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.911,
+              "source": "vlm",
+              "latency_s": 0.529,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 19,
+              "action": "arrived",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": true,
+              "scene": "3d render of a blue grid floor with a black cube in the center.",
+              "objects": "Black cube",
+              "target": "3.",
+              "age_s": 0.55,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.55,
+              "p": {
+                "visible": 0.0124,
+                "near": 0.3208,
+                "blocked": 0.7982,
+                "where_left": 0.2942,
+                "where_center": 0.0052,
+                "where_right": 0.018
+              },
+              "scores": {
+                "forward": 0.0516,
+                "left": 0.013,
+                "right": 0.0147,
+                "search": 0.0028,
+                "back": 0.007,
+                "arrived": 0.9109
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.276,
+              "source": "vlm",
+              "latency_s": 0.684,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 20,
+              "action": "forward",
+              "visible": false,
+              "where": "left",
+              "near": true,
+              "blocked": true,
+              "scene": "3D model of a room with a green box and a black box.",
+              "objects": "Green block, Black block",
+              "target": "The image depicts a room with a grid-like floor and a green bed. The bed is placed in the center of the room, occupying a significant",
+              "age_s": 0.692,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.692,
+              "p": {
+                "visible": 0.3486,
+                "near": 0.7058,
+                "blocked": 0.7773,
+                "where_left": 0.5622,
+                "where_center": 0.3486,
+                "where_right": 0.023
+              },
+              "scores": {
+                "forward": 0.2762,
+                "left": 0.2412,
+                "right": 0.1469,
+                "search": 0.0845,
+                "back": 0.17,
+                "arrived": 0.0812
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.428,
+              "source": "vlm",
+              "latency_s": 0.502,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 21,
+              "action": "arrived",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": false,
+              "scene": "3d render of a green cube on a blue grid.",
+              "objects": "Green cube",
+              "target": "0.0.",
+              "age_s": 0.508,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.508,
+              "p": {
+                "visible": 0.0059,
+                "near": 0.0474,
+                "blocked": 0.4688,
+                "where_left": 0.2227,
+                "where_center": 0.3775,
+                "where_right": 0.4073
+              },
+              "scores": {
+                "forward": 0.1757,
+                "left": 0.0209,
+                "right": 0.0099,
+                "search": 0.2585,
+                "back": 0.107,
+                "arrived": 0.428
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.291,
+              "source": "vlm",
+              "latency_s": 0.511,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 22,
+              "action": "search",
+              "visible": false,
+              "where": "center",
+              "near": false,
+              "blocked": true,
+              "scene": "3d render of a green cube on a blue floor.",
+              "objects": "Green cube",
+              "target": "0.0.",
+              "age_s": 0.533,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.533,
+              "p": {
+                "visible": 0.0032,
+                "near": 0.023,
+                "blocked": 0.7311,
+                "where_left": 0.023,
+                "where_center": 0.5312,
+                "where_right": 0.2689
+              },
+              "scores": {
+                "forward": 0.288,
+                "left": 0.044,
+                "right": 0.0208,
+                "search": 0.2906,
+                "back": 0.1547,
+                "arrived": 0.2019
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.389,
+              "source": "vlm",
+              "latency_s": 0.696,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 23,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": true,
+              "blocked": true,
+              "scene": "3d render of a blue and white grid floor with a green cube in the corner.",
+              "objects": "1 green cube.",
+              "target": "The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3",
+              "age_s": 0.708,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.708,
+              "p": {
+                "visible": 0.0421,
+                "near": 0.6225,
+                "blocked": 0.5,
+                "where_left": 0.0953,
+                "where_center": 0.0331,
+                "where_right": 0.0141
+              },
+              "scores": {
+                "forward": 0.3895,
+                "left": 0.1417,
+                "right": 0.0523,
+                "search": 0.1287,
+                "back": 0.1858,
+                "arrived": 0.1021
+              }
+            },
+            {
+              "question": "analyze",
+              "entity": "bed",
+              "phrase": "a green bed",
+              "confidence": 0.428,
+              "source": "vlm",
+              "latency_s": 0.727,
+              "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+              "frame_id": 24,
+              "action": "forward",
+              "visible": false,
+              "where": "none",
+              "near": false,
+              "blocked": false,
+              "scene": "3d render of a blue and white tiled floor.",
+              "objects": "Blue Tile",
+              "target": "The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3",
+              "age_s": 0.758,
+              "late_s": 0.0,
+              "trigger": "fixed",
+              "event_response_s": 0.758,
+              "p": {
+                "visible": 0.026,
+                "near": 0.4073,
+                "blocked": 0.3775,
+                "where_left": 0.0097,
+                "where_center": 0.0601,
+                "where_right": 0.0759
+              },
+              "scores": {
+                "forward": 0.4278,
+                "left": 0.1373,
+                "right": 0.0395,
+                "search": 0.1245,
+                "back": 0.1591,
+                "arrived": 0.1118
+              }
+            }
+          ],
+          "live_feed": {
+            "frames": 25,
+            "analyses": 24,
+            "robot_seconds": 12.33,
+            "inference_mode": "fixed",
+            "triggers": {
+              "fixed": 25
+            },
+            "submitted": 25,
+            "median_frame_age_s": 0.696,
+            "p95_frame_age_s": 0.758,
+            "p95_event_response_s": 0.758,
+            "frame_hz": 2.03,
+            "analysis_hz": 1.95,
+            "median_latency_s": 0.673,
+            "late": 0
+          }
+        }
+      ],
+      "execution": {
+        "mission_id": "M-20261207-195110-70dace",
+        "plan_revision": 0,
+        "status": "HALTED",
+        "steps": [
+          {
+            "mission_id": "M-20261207-195110-70dace",
+            "plan_revision": 0,
+            "step_id": "S1",
+            "robot_id": "puppypi_1",
+            "attempt": 1,
+            "status": "SUCCEEDED",
+            "reason_code": "",
+            "reason": "found key in lounge after 0 turns (live feed)",
+            "observations": [
+              {
+                "robot_id": "puppypi_1",
+                "kind": "entity_located",
+                "subject": "key",
+                "value": {
+                  "frame": "map",
+                  "seen_from": [
+                    0.008,
+                    -0.915,
+                    1.549
+                  ],
+                  "landmark": "sighting",
+                  "in": "lounge"
+                },
+                "confidence": 0.755,
+                "source": "vlm",
+                "mission_id": "M-20261207-195110-70dace",
+                "step_id": "S1",
+                "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+                "stamp": "2026-12-07T19:51:52.095+00:00"
+              }
+            ],
+            "started_at": "2026-12-07T19:51:37.802+00:00",
+            "ended_at": "2026-12-07T19:51:52.565+00:00",
+            "decision_trace_ref": "",
+            "contract_version": "0.1.0"
+          },
+          {
+            "mission_id": "M-20261207-195110-70dace",
+            "plan_revision": 0,
+            "step_id": "S2",
+            "robot_id": "puppypi_1",
+            "attempt": 1,
+            "status": "BLOCKED",
+            "reason_code": "OBJECT_NOT_FOUND",
+            "reason": "bed not in view after a full turn",
+            "observations": [],
+            "started_at": "2026-12-07T19:51:52.566+00:00",
+            "ended_at": "2026-12-07T19:52:26.619+00:00",
+            "decision_trace_ref": "",
+            "contract_version": "0.1.0"
+          }
+        ]
+      },
+      "session_id": "c879a111336e4509b520c4c7f9b79e04",
+      "start_pose": [
+        0.0005669100792147219,
+        -1.1229372024536133,
+        1.5718458528978119
+      ],
+      "checkpoint": {
+        "mission_id": "M-20261207-195110-70dace",
+        "session_id": "c879a111336e4509b520c4c7f9b79e04",
+        "active_revision": 0,
+        "phase": "IDLE",
+        "quiescence_token": "4d006b6944094881b4fef6a5e448c35e",
+        "checkpoint": {
+          "pose": [
+            -0.09987261146306997,
+            -0.998907744884491,
+            -2.241020238554174
+          ],
+          "sim_time": 21.416666666,
+          "safety": ""
+        }
+      }
+    },
+    "lifecycle": {
+      "mission_id": "M-20261207-195110-70dace",
+      "original_request": {
+        "mission_id": "M-20261207-195110-70dace",
+        "natural_language": "Find the key in the lounge, then inspect the bed.",
+        "world": {
+          "entities": {
+            "lounge": {
+              "kind": "room"
+            },
+            "bed": {
+              "kind": "surface",
+              "in": "lounge"
+            },
+            "laptop": {
+              "kind": "object",
+              "in": "bed"
+            },
+            "television": {
+              "kind": "surface",
+              "in": "lounge"
+            },
+            "remote": {
+              "kind": "object",
+              "in": "television"
+            },
+            "locker": {
+              "kind": "container",
+              "in": "lounge"
+            },
+            "key": {
+              "kind": "object",
+              "in": "lounge"
+            }
+          },
+          "open": [],
+          "robots": {
+            "puppypi_1": {
+              "at": "lounge"
+            }
+          }
+        }
+      },
+      "objectives": {
+        "T1": {
+          "description": "Find the key in the lounge.",
+          "depends_on": [],
+          "constraints": {
+            "requirements": [
+              "Find the key in the lounge"
+            ]
+          }
+        },
+        "T2": {
+          "description": "Inspect the bed after finding the key.",
+          "depends_on": [
+            "T1"
+          ],
+          "constraints": {
+            "requirements": [
+              "Inspect the bed after finding the key"
+            ]
+          }
+        }
+      },
+      "active_revision": 0,
+      "max_revisions": 3,
+      "status": "REVIEW",
+      "execution_mode": "live",
+      "completed_objective_ids": [
+        "T1"
+      ],
+      "clarifications": [],
+      "pending": {
+        "revision": 1,
+        "proposal": {
+          "mission_id": "M-20261207-195110-70dace",
+          "source_plan_revision": 0,
+          "proposed_plan_revision": 1,
+          "status": "ready",
+          "requires_review": true,
+          "sends_robot_commands": false,
+          "execution_feedback": {
+            "source_plan_revision": 0,
+            "proposed_plan_revision": 1,
+            "execution_status": "HALTED",
+            "task_execution_status": {
+              "T1": "COMPLETED",
+              "T2": "NEEDS_REVIEW"
+            },
+            "completed_task_ids": [
+              "T1"
+            ],
+            "previous_steps": [
+              {
+                "id": "S1",
+                "task_id": "T1",
+                "robot": "puppypi_1",
+                "action": "search",
+                "args": {
+                  "object": "key",
+                  "area": "lounge"
+                },
+                "depends_on": [],
+                "instruction": "[search] key in lounge"
+              },
+              {
+                "id": "S2",
+                "task_id": "T2",
+                "robot": "puppypi_1",
+                "action": "inspect",
+                "args": {
+                  "target": "bed"
+                },
+                "depends_on": [
+                  "S1"
+                ],
+                "instruction": "[inspect] bed"
+              }
+            ],
+            "step_results": {
+              "S1": {
+                "mission_id": "M-20261207-195110-70dace",
+                "plan_revision": 0,
+                "step_id": "S1",
+                "robot_id": "puppypi_1",
+                "attempt": 1,
+                "status": "SUCCEEDED",
+                "reason_code": "",
+                "reason": "found key in lounge after 0 turns (live feed)",
+                "observations": [
+                  {
+                    "robot_id": "puppypi_1",
+                    "kind": "entity_located",
+                    "subject": "key",
+                    "value": {
+                      "frame": "map",
+                      "seen_from": [
+                        0.008,
+                        -0.915,
+                        1.549
+                      ],
+                      "landmark": "sighting",
+                      "in": "lounge"
+                    },
+                    "confidence": 0.755,
+                    "source": "vlm",
+                    "mission_id": "M-20261207-195110-70dace",
+                    "step_id": "S1",
+                    "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+                    "stamp": "2026-12-07T19:51:52.095+00:00"
+                  }
+                ],
+                "started_at": "2026-12-07T19:51:37.802+00:00",
+                "ended_at": "2026-12-07T19:51:52.565+00:00",
+                "decision_trace_ref": "",
+                "contract_version": "0.1.0"
+              },
+              "S2": {
+                "mission_id": "M-20261207-195110-70dace",
+                "plan_revision": 0,
+                "step_id": "S2",
+                "robot_id": "puppypi_1",
+                "attempt": 1,
+                "status": "BLOCKED",
+                "reason_code": "OBJECT_NOT_FOUND",
+                "reason": "bed not in view after a full turn",
+                "observations": [],
+                "started_at": "2026-12-07T19:51:52.566+00:00",
+                "ended_at": "2026-12-07T19:52:26.619+00:00",
+                "decision_trace_ref": "",
+                "contract_version": "0.1.0"
+              }
+            },
+            "observations": [
+              {
+                "robot_id": "puppypi_1",
+                "kind": "entity_located",
+                "subject": "key",
+                "value": {
+                  "frame": "map",
+                  "seen_from": [
+                    0.008,
+                    -0.915,
+                    1.549
+                  ],
+                  "landmark": "sighting",
+                  "in": "lounge"
+                },
+                "confidence": 0.755,
+                "source": "vlm",
+                "mission_id": "M-20261207-195110-70dace",
+                "step_id": "S1",
+                "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+                "stamp": "2026-12-07T19:51:52.095+00:00"
+              }
+            ],
+            "review": [
+              {
+                "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+                "reason": "observation requires review"
+              },
+              {
+                "step_id": "S2",
+                "reason": "failed step may have partial physical effects; reconcile state"
+              }
+            ],
+            "completed_objective_ids": [
+              "T1"
+            ],
+            "remaining_objectives": [
+              {
+                "objective_id": "T2",
+                "description": "Inspect the bed after finding the key.",
+                "depends_on": [
+                  "T1"
+                ],
+                "constraints": {
+                  "requirements": [
+                    "Inspect the bed after finding the key"
+                  ]
+                }
+              }
+            ],
+            "previous_revisions": [],
+            "clarification": "",
+            "activation_feedback": [],
+            "failed_searches": [],
+            "replanning_guidance": [
+              "Preserve every unfinished objective; completed objectives are history, not new work.",
+              "Do not repeat a failed search for the same object and area without a newly supported viewpoint or relevant new evidence.",
+              "A failed search is evidence that the object was not observed, not proof that it is absent; do not delete it from the world.",
+              "Do not replace an unfinished goal with an easier, unrelated task."
+            ],
+            "reconciliation": {
+              "source": "paused_simulator_pose",
+              "checkpoint": {
+                "mission_id": "M-20261207-195110-70dace",
+                "session_id": "c879a111336e4509b520c4c7f9b79e04",
+                "active_revision": 0,
+                "phase": "IDLE",
+                "quiescence_token": "4d006b6944094881b4fef6a5e448c35e",
+                "checkpoint": {
+                  "pose": [
+                    -0.09987261146306997,
+                    -0.998907744884491,
+                    -2.241020238554174
+                  ],
+                  "sim_time": 21.416666666,
+                  "safety": ""
+                }
+              },
+              "robot_id": "puppypi_1",
+              "at": "lounge",
+              "waypoints": {
+                "bed": [
+                  -0.15,
+                  0.7,
+                  180.0
+                ],
+                "television": [
+                  0.35,
+                  0.85,
+                  0.0
+                ],
+                "locker": [
+                  0.35,
+                  -0.95,
+                  0.0
+                ]
+              }
+            }
+          },
+          "interface_warnings": [
+            {
+              "path": "/tasks/0/constraints/requirements",
+              "code": "semantic_review",
+              "message": "text requirements are preserved for orchestration; their meaning is not machine-verified"
+            },
+            {
+              "path": "/tasks/0/constraints",
+              "code": "semantic_review",
+              "message": "no explicit action requirements; task feasibility still requires orchestrator review"
+            }
+          ],
+          "objective_coverage": {
+            "R1_T1": [
+              "T2"
+            ]
+          },
+          "decision": {
+            "status": "ready",
+            "tasks": [
+              {
+                "task_id": "R1_T1",
+                "description": "Inspect the bed in the lounge (bed not in view after previous attempt; approach the bed first using movetowards before inspecting)",
+                "depends_on": [],
+                "constraints": {
+                  "requirements": [
+                    "Inspect the bed after finding the key",
+                    "Approach the bed first using movetowards to address the previous observation failure"
+                  ]
+                }
+              }
+            ],
+            "questions": [],
+            "reasons": [],
+            "objective_coverage": {
+              "R1_T1": [
+                "T2"
+              ]
+            }
+          },
+          "handoff": {
+            "mission_id": "M-20261207-195110-70dace",
+            "tasks": [
+              {
+                "task_id": "R1_T1",
+                "description": "Inspect the bed in the lounge (bed not in view after previous attempt; approach the bed first using movetowards before inspecting)",
+                "depends_on": [],
+                "constraints": {
+                  "requirements": [
+                    "Inspect the bed after finding the key",
+                    "Approach the bed first using movetowards to address the previous observation failure"
+                  ]
+                }
+              }
+            ],
+            "world": {
+              "entities": {
+                "lounge": {
+                  "kind": "room"
+                },
+                "bed": {
+                  "kind": "surface",
+                  "in": "lounge"
+                },
+                "laptop": {
+                  "kind": "object",
+                  "in": "bed"
+                },
+                "television": {
+                  "kind": "surface",
+                  "in": "lounge"
+                },
+                "remote": {
+                  "kind": "object",
+                  "in": "television"
+                },
+                "locker": {
+                  "kind": "container",
+                  "in": "lounge"
+                },
+                "key": {
+                  "kind": "object",
+                  "in": "lounge"
+                }
+              },
+              "open": [],
+              "robots": {
+                "puppypi_1": {
+                  "at": "lounge"
+                }
+              }
+            }
+          },
+          "orchestration": {
+            "status": "ready",
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "dispatch": {
+          "mission_id": "M-20261207-195110-70dace",
+          "world": {
+            "entities": {
+              "lounge": {
+                "kind": "room"
+              },
+              "bed": {
+                "kind": "surface",
+                "in": "lounge"
+              },
+              "laptop": {
+                "kind": "object",
+                "in": "bed"
+              },
+              "television": {
+                "kind": "surface",
+                "in": "lounge"
+              },
+              "remote": {
+                "kind": "object",
+                "in": "television"
+              },
+              "locker": {
+                "kind": "container",
+                "in": "lounge"
+              },
+              "key": {
+                "kind": "object",
+                "in": "lounge"
+              }
+            },
+            "open": [],
+            "robots": {
+              "puppypi_1": {
+                "at": "lounge"
+              }
+            }
+          },
+          "allocations": [
+            {
+              "task_id": "R1_T1",
+              "robots": [
+                "puppypi_1"
+              ],
+              "rationale": "puppypi_1 is the only available robot, located in the lounge, and has the movetowards and inspect actions required to approach and inspect the bed."
+            }
+          ],
+          "steps": [
+            {
+              "id": "S1",
+              "task_id": "R1_T1",
+              "robot": "puppypi_1",
+              "action": "movetowards",
+              "args": {
+                "target": "bed"
+              },
+              "depends_on": [],
+              "instruction": "[movetowards] bed"
+            },
+            {
+              "id": "S2",
+              "task_id": "R1_T1",
+              "robot": "puppypi_1",
+              "action": "inspect",
+              "args": {
+                "target": "bed"
+              },
+              "depends_on": [
+                "S1"
+              ],
+              "instruction": "[inspect] bed"
+            }
+          ],
+          "unassigned": []
+        },
+        "objective_coverage": {
+          "R1_T1": [
+            "T2"
+          ]
+        }
+      },
+      "revisions": [
+        {
+          "plan_revision": 0,
+          "request": {
+            "mission_id": "M-20261207-195110-70dace",
+            "natural_language": "Find the key in the lounge, then inspect the bed.",
+            "world": {
+              "entities": {
+                "lounge": {
+                  "kind": "room"
+                },
+                "bed": {
+                  "kind": "surface",
+                  "in": "lounge"
+                },
+                "laptop": {
+                  "kind": "object",
+                  "in": "bed"
+                },
+                "television": {
+                  "kind": "surface",
+                  "in": "lounge"
+                },
+                "remote": {
+                  "kind": "object",
+                  "in": "television"
+                },
+                "locker": {
+                  "kind": "container",
+                  "in": "lounge"
+                },
+                "key": {
+                  "kind": "object",
+                  "in": "lounge"
+                }
+              },
+              "open": [],
+              "robots": {
+                "puppypi_1": {
+                  "at": "lounge"
+                }
+              }
+            }
+          },
+          "dispatch": {
+            "mission_id": "M-20261207-195110-70dace",
+            "world": {
+              "entities": {
+                "lounge": {
+                  "kind": "room"
+                },
+                "bed": {
+                  "kind": "surface",
+                  "in": "lounge"
+                },
+                "laptop": {
+                  "kind": "object",
+                  "in": "bed"
+                },
+                "television": {
+                  "kind": "surface",
+                  "in": "lounge"
+                },
+                "remote": {
+                  "kind": "object",
+                  "in": "television"
+                },
+                "locker": {
+                  "kind": "container",
+                  "in": "lounge"
+                },
+                "key": {
+                  "kind": "object",
+                  "in": "lounge"
+                }
+              },
+              "open": [],
+              "robots": {
+                "puppypi_1": {
+                  "at": "lounge"
+                }
+              }
+            },
+            "allocations": [
+              {
+                "task_id": "T1",
+                "robots": [
+                  "puppypi_1"
+                ],
+                "rationale": "puppypi_1 is the only available robot and can search for the key in the lounge."
+              },
+              {
+                "task_id": "T2",
+                "robots": [
+                  "puppypi_1"
+                ],
+                "rationale": "puppypi_1 can inspect the bed in the lounge after the key search is complete."
+              }
+            ],
+            "steps": [
+              {
+                "id": "S1",
+                "task_id": "T1",
+                "robot": "puppypi_1",
+                "action": "search",
+                "args": {
+                  "object": "key",
+                  "area": "lounge"
+                },
+                "depends_on": [],
+                "instruction": "[search] key in lounge"
+              },
+              {
+                "id": "S2",
+                "task_id": "T2",
+                "robot": "puppypi_1",
+                "action": "inspect",
+                "args": {
+                  "target": "bed"
+                },
+                "depends_on": [
+                  "S1"
+                ],
+                "instruction": "[inspect] bed"
+              }
+            ],
+            "unassigned": []
+          },
+          "objective_coverage": {
+            "T2": [
+              "T2"
+            ],
+            "T1": [
+              "T1"
+            ]
+          },
+          "report": {
+            "mission_id": "M-20261207-195110-70dace",
+            "perceiver": "vlm",
+            "approach": "live",
+            "nav": "nav2",
+            "map": "world",
+            "inference_mode": "fixed",
+            "world": "sim_world.json",
+            "oracle_perception": false,
+            "query": "description",
+            "oracle_map": true,
+            "steps": [
+              {
+                "step_id": "S1",
+                "instruction": "[search] key in lounge",
+                "mission_id": "M-20261207-195110-70dace",
+                "plan_revision": 0,
+                "robot_id": "puppypi_1",
+                "attempt": 1,
+                "status": "SUCCEEDED",
+                "reason_code": "",
+                "reason": "found key in lounge after 0 turns (live feed)",
+                "observations": [
+                  {
+                    "robot_id": "puppypi_1",
+                    "kind": "entity_located",
+                    "subject": "key",
+                    "value": {
+                      "frame": "map",
+                      "seen_from": [
+                        0.008,
+                        -0.915,
+                        1.549
+                      ],
+                      "landmark": "sighting",
+                      "in": "lounge"
+                    },
+                    "confidence": 0.755,
+                    "source": "vlm",
+                    "mission_id": "M-20261207-195110-70dace",
+                    "step_id": "S1",
+                    "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+                    "stamp": "2026-12-07T19:51:52.095+00:00"
+                  }
+                ],
+                "started_at": "2026-12-07T19:51:37.802+00:00",
+                "ended_at": "2026-12-07T19:51:52.565+00:00",
+                "decision_trace_ref": "",
+                "contract_version": "0.1.0",
+                "sim_seconds": 5.6,
+                "wall_seconds": 14.76,
+                "end_pose": [
+                  0.008,
+                  -0.915,
+                  1.549
+                ],
+                "perception_queries": [
+                  {
+                    "question": "analyze",
+                    "entity": "key",
+                    "phrase": "a small yellow key",
+                    "confidence": 0.832,
+                    "source": "vlm",
+                    "latency_s": 0.494,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 1,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "right",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D render of a room with a black wall and a green box.",
+                    "objects": "Green Box, Black Box, Orange Box",
+                    "target": "1.",
+                    "age_s": 0.5,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.5,
+                    "p": {
+                      "visible": 0.7773,
+                      "near": 0.2942,
+                      "blocked": 0.5312,
+                      "where_left": 0.0601,
+                      "where_center": 0.0293,
+                      "where_right": 0.7311
+                    },
+                    "scores": {
+                      "forward": 0.8316,
+                      "left": 0.0133,
+                      "right": 0.0046,
+                      "search": 0.0997,
+                      "back": 0.016,
+                      "arrived": 0.0348
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "key",
+                    "phrase": "a small yellow key",
+                    "confidence": 0.783,
+                    "source": "vlm",
+                    "latency_s": 0.485,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 2,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "right",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D rendering of a room with a green box and a black box.",
+                    "objects": "Green Box, Black Box, Orange Box",
+                    "target": "1.",
+                    "age_s": 0.5,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.5,
+                    "p": {
+                      "visible": 0.7549,
+                      "near": 0.2451,
+                      "blocked": 0.5312,
+                      "where_left": 0.0421,
+                      "where_center": 0.0421,
+                      "where_right": 0.7058
+                    },
+                    "scores": {
+                      "forward": 0.7826,
+                      "left": 0.0182,
+                      "right": 0.0056,
+                      "search": 0.1386,
+                      "back": 0.0219,
+                      "arrived": 0.0331
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "key",
+                    "phrase": "a small yellow key",
+                    "confidence": 0.784,
+                    "source": "vlm",
+                    "latency_s": 0.793,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 3,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "right",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D render of a room with a green box and a black box.",
+                    "objects": "Green Box, Black Box, Orange Box",
+                    "target": "1.",
+                    "age_s": 0.8,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.8,
+                    "p": {
+                      "visible": 0.7549,
+                      "near": 0.2451,
+                      "blocked": 0.5,
+                      "where_left": 0.0421,
+                      "where_center": 0.0373,
+                      "where_right": 0.6225
+                    },
+                    "scores": {
+                      "forward": 0.7836,
+                      "left": 0.0182,
+                      "right": 0.0059,
+                      "search": 0.1343,
+                      "back": 0.0218,
+                      "arrived": 0.0362
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "key",
+                    "phrase": "a small yellow key",
+                    "confidence": 0.748,
+                    "source": "vlm",
+                    "latency_s": 0.697,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 4,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "right",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D render of a room with a green box and a black box.",
+                    "objects": "Green Box, Black Box, Orange Box",
+                    "target": "1.",
+                    "age_s": 0.7,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.7,
+                    "p": {
+                      "visible": 0.7549,
+                      "near": 0.2227,
+                      "blocked": 0.5,
+                      "where_left": 0.0421,
+                      "where_center": 0.0474,
+                      "where_right": 0.6792
+                    },
+                    "scores": {
+                      "forward": 0.7477,
+                      "left": 0.0174,
+                      "right": 0.0057,
+                      "search": 0.1671,
+                      "back": 0.0268,
+                      "arrived": 0.0353
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "key",
+                    "phrase": "a small yellow key",
+                    "confidence": 0.786,
+                    "source": "vlm",
+                    "latency_s": 0.648,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 5,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "right",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D render of a room with a green box and a black box.",
+                    "objects": "Green Box, Black Box",
+                    "target": "1.",
+                    "age_s": 0.65,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.65,
+                    "p": {
+                      "visible": 0.6792,
+                      "near": 0.2227,
+                      "blocked": 0.5,
+                      "where_left": 0.0601,
+                      "where_center": 0.0331,
+                      "where_right": 0.6225
+                    },
+                    "scores": {
+                      "forward": 0.7857,
+                      "left": 0.0183,
+                      "right": 0.0056,
+                      "search": 0.1351,
+                      "back": 0.0193,
+                      "arrived": 0.036
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "key",
+                    "phrase": "a small yellow key",
+                    "confidence": 0.763,
+                    "source": "vlm",
+                    "latency_s": 0.564,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 6,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "right",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D rendering of a room with a green platform and a black box.",
+                    "objects": "Green block, Black block",
+                    "target": "1.",
+                    "age_s": 0.6,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.6,
+                    "p": {
+                      "visible": 0.6225,
+                      "near": 0.3208,
+                      "blocked": 0.6792,
+                      "where_left": 0.0851,
+                      "where_center": 0.0601,
+                      "where_right": 0.7982
+                    },
+                    "scores": {
+                      "forward": 0.7627,
+                      "left": 0.0157,
+                      "right": 0.0042,
+                      "search": 0.1486,
+                      "back": 0.0239,
+                      "arrived": 0.0449
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "key",
+                    "phrase": "a small yellow key",
+                    "confidence": 0.845,
+                    "source": "vlm",
+                    "latency_s": 0.676,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 7,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "right",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D model of a room with a black wall and a green wall.",
+                    "objects": "Green block, Black block",
+                    "target": "1.",
+                    "age_s": 0.7,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.7,
+                    "p": {
+                      "visible": 0.6792,
+                      "near": 0.3487,
+                      "blocked": 0.8355,
+                      "where_left": 0.0954,
+                      "where_center": 0.0534,
+                      "where_right": 0.5
+                    },
+                    "scores": {
+                      "forward": 0.8454,
+                      "left": 0.0154,
+                      "right": 0.0064,
+                      "search": 0.1001,
+                      "back": 0.0092,
+                      "arrived": 0.0236
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "key",
+                    "phrase": "a small yellow key",
+                    "confidence": 0.803,
+                    "source": "vlm",
+                    "latency_s": 0.563,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 8,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "right",
+                    "near": true,
+                    "blocked": true,
+                    "scene": "3D rendering of a room with a black wall and a green box.",
+                    "objects": "Orange",
+                    "target": "1.",
+                    "age_s": 0.6,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.6,
+                    "p": {
+                      "visible": 0.7773,
+                      "near": 0.4378,
+                      "blocked": 0.6514,
+                      "where_left": 0.0675,
+                      "where_center": 0.0675,
+                      "where_right": 0.6225
+                    },
+                    "scores": {
+                      "forward": 0.8028,
+                      "left": 0.0165,
+                      "right": 0.0061,
+                      "search": 0.1402,
+                      "back": 0.0173,
+                      "arrived": 0.017
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "key",
+                    "phrase": "a small yellow key",
+                    "confidence": 0.794,
+                    "source": "vlm",
+                    "latency_s": 0.695,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 9,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "right",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D geometric shapes on a grid.",
+                    "objects": "Green block, Black block",
+                    "target": "1.",
+                    "age_s": 0.7,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.7,
+                    "p": {
+                      "visible": 0.7058,
+                      "near": 0.3486,
+                      "blocked": 0.7773,
+                      "where_left": 0.0851,
+                      "where_center": 0.0759,
+                      "where_right": 0.6792
+                    },
+                    "scores": {
+                      "forward": 0.7944,
+                      "left": 0.021,
+                      "right": 0.0064,
+                      "search": 0.1364,
+                      "back": 0.0251,
+                      "arrived": 0.0168
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "key",
+                    "phrase": "a small yellow key",
+                    "confidence": 0.777,
+                    "source": "vlm",
+                    "latency_s": 0.499,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 10,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "right",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D rendering of a room with a green and black object.",
+                    "objects": "Green Box, Black Box",
+                    "target": "1.",
+                    "age_s": 0.5,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.5,
+                    "p": {
+                      "visible": 0.8176,
+                      "near": 0.4073,
+                      "blocked": 0.7773,
+                      "where_left": 0.0759,
+                      "where_center": 0.0601,
+                      "where_right": 0.5312
+                    },
+                    "scores": {
+                      "forward": 0.7766,
+                      "left": 0.0109,
+                      "right": 0.0043,
+                      "search": 0.1613,
+                      "back": 0.0221,
+                      "arrived": 0.0249
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "key",
+                    "phrase": "a small yellow key",
+                    "confidence": 0.781,
+                    "source": "vlm",
+                    "latency_s": 0.527,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 11,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "right",
+                    "near": true,
+                    "blocked": true,
+                    "scene": "3D rendering of a room with a green box and a black wall.",
+                    "objects": "Green Box, Black Wall",
+                    "target": "1.",
+                    "age_s": 0.55,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.55,
+                    "p": {
+                      "visible": 0.9325,
+                      "near": 0.5312,
+                      "blocked": 0.7773,
+                      "where_left": 0.0601,
+                      "where_center": 0.0534,
+                      "where_right": 0.6514
+                    },
+                    "scores": {
+                      "forward": 0.7806,
+                      "left": 0.0205,
+                      "right": 0.0067,
+                      "search": 0.1407,
+                      "back": 0.0247,
+                      "arrived": 0.0267
+                    }
+                  }
+                ],
+                "live_feed": {
+                  "frames": 12,
+                  "analyses": 11,
+                  "robot_seconds": 5.6,
+                  "inference_mode": "fixed",
+                  "triggers": {
+                    "fixed": 12
+                  },
+                  "submitted": 12,
+                  "median_frame_age_s": 0.6,
+                  "p95_frame_age_s": 0.8,
+                  "p95_event_response_s": 0.8,
+                  "frame_hz": 2.14,
+                  "analysis_hz": 1.96,
+                  "median_latency_s": 0.564,
+                  "late": 0
+                }
+              },
+              {
+                "step_id": "S2",
+                "instruction": "[inspect] bed",
+                "mission_id": "M-20261207-195110-70dace",
+                "plan_revision": 0,
+                "robot_id": "puppypi_1",
+                "attempt": 1,
+                "status": "BLOCKED",
+                "reason_code": "OBJECT_NOT_FOUND",
+                "reason": "bed not in view after a full turn",
+                "observations": [],
+                "started_at": "2026-12-07T19:51:52.566+00:00",
+                "ended_at": "2026-12-07T19:52:26.619+00:00",
+                "decision_trace_ref": "",
+                "contract_version": "0.1.0",
+                "sim_seconds": 12.33,
+                "wall_seconds": 34.05,
+                "end_pose": [
+                  -0.105,
+                  -1.0,
+                  -2.383
+                ],
+                "perception_queries": [
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.749,
+                    "source": "vlm",
+                    "latency_s": 0.512,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 1,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "left",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D rendering of a room with a green box and a black wall.",
+                    "objects": "Green Box, Black Box, Orange Box",
+                    "target": "1.",
+                    "age_s": 0.55,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.55,
+                    "p": {
+                      "visible": 0.0759,
+                      "near": 0.2451,
+                      "blocked": 0.6514,
+                      "where_left": 0.5622,
+                      "where_center": 0.1824,
+                      "where_right": 0.0017
+                    },
+                    "scores": {
+                      "forward": 0.7492,
+                      "left": 0.025,
+                      "right": 0.0099,
+                      "search": 0.0531,
+                      "back": 0.0505,
+                      "arrived": 0.1124
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.476,
+                    "source": "vlm",
+                    "latency_s": 0.513,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 2,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D rendering of a room with a green box and a black wall.",
+                    "objects": "Green Box, Black Wall",
+                    "target": "0.0.",
+                    "age_s": 0.55,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.55,
+                    "p": {
+                      "visible": 0.0474,
+                      "near": 0.2018,
+                      "blocked": 0.6514,
+                      "where_left": 0.4073,
+                      "where_center": 0.2018,
+                      "where_right": 0.0013
+                    },
+                    "scores": {
+                      "forward": 0.4761,
+                      "left": 0.0724,
+                      "right": 0.0267,
+                      "search": 0.037,
+                      "back": 0.2009,
+                      "arrived": 0.1871
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.411,
+                    "source": "vlm",
+                    "latency_s": 0.675,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 3,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "center",
+                    "near": true,
+                    "blocked": true,
+                    "scene": "3D model of a room with a green cube and a black cube.",
+                    "objects": "1 green cube, 1 black cube.",
+                    "target": "The image depicts a room with a blue-tiled floor and a green bed. The bed is placed in the center of the room, occupying a",
+                    "age_s": 0.7,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.7,
+                    "p": {
+                      "visible": 0.1645,
+                      "near": 0.7058,
+                      "blocked": 0.6225,
+                      "where_left": 0.4688,
+                      "where_center": 0.7549,
+                      "where_right": 0.0159
+                    },
+                    "scores": {
+                      "forward": 0.4109,
+                      "left": 0.2182,
+                      "right": 0.117,
+                      "search": 0.0658,
+                      "back": 0.1346,
+                      "arrived": 0.0535
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.929,
+                    "source": "vlm",
+                    "latency_s": 0.478,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 4,
+                    "action": "arrived",
+                    "visible": false,
+                    "where": "right",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3d render of a green cube in a grey environment.",
+                    "objects": "Green cube",
+                    "target": "3.",
+                    "age_s": 0.508,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.508,
+                    "p": {
+                      "visible": 0.0046,
+                      "near": 0.0675,
+                      "blocked": 0.6792,
+                      "where_left": 0.0203,
+                      "where_center": 0.148,
+                      "where_right": 0.4378
+                    },
+                    "scores": {
+                      "forward": 0.041,
+                      "left": 0.0116,
+                      "right": 0.0091,
+                      "search": 0.0027,
+                      "back": 0.0063,
+                      "arrived": 0.9293
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.324,
+                    "source": "vlm",
+                    "latency_s": 0.679,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 5,
+                    "action": "left",
+                    "visible": true,
+                    "where": "none",
+                    "near": true,
+                    "blocked": true,
+                    "scene": "3d render of a blue and white checkered floor with a green bench in the corner.",
+                    "objects": "Green box",
+                    "target": "The image depicts a simple, clean, and minimalistic room setting. The room is brightly lit, with a light blue floor and white walls. The",
+                    "age_s": 0.717,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.717,
+                    "p": {
+                      "visible": 0.9399,
+                      "near": 0.9325,
+                      "blocked": 0.6514,
+                      "where_left": 0.0331,
+                      "where_center": 0.0373,
+                      "where_right": 0.4073
+                    },
+                    "scores": {
+                      "forward": 0.2574,
+                      "left": 0.3237,
+                      "right": 0.1354,
+                      "search": 0.1645,
+                      "back": 0.0999,
+                      "arrived": 0.0191
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.397,
+                    "source": "vlm",
+                    "latency_s": 0.698,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 6,
+                    "action": "forward",
+                    "visible": true,
+                    "where": "none",
+                    "near": true,
+                    "blocked": false,
+                    "scene": "3d render of a blue and white grid floor with a green cube in the corner.",
+                    "objects": "Blue cube",
+                    "target": "The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3",
+                    "age_s": 0.725,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.725,
+                    "p": {
+                      "visible": 0.4688,
+                      "near": 0.7773,
+                      "blocked": 0.3486,
+                      "where_left": 0.0759,
+                      "where_center": 0.0293,
+                      "where_right": 0.0534
+                    },
+                    "scores": {
+                      "forward": 0.3971,
+                      "left": 0.1445,
+                      "right": 0.0472,
+                      "search": 0.1163,
+                      "back": 0.1897,
+                      "arrived": 0.1052
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.368,
+                    "source": "vlm",
+                    "latency_s": 0.677,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 7,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": true,
+                    "blocked": false,
+                    "scene": "3d render of a blue floor with white lines.",
+                    "objects": "Blue floor",
+                    "target": "The image is a 3D rendering of a green bed, The bed is placed in a room with a blue floor. 3",
+                    "age_s": 0.7,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.7,
+                    "p": {
+                      "visible": 0.0474,
+                      "near": 0.4378,
+                      "blocked": 0.3775,
+                      "where_left": 0.026,
+                      "where_center": 0.0851,
+                      "where_right": 0.0534
+                    },
+                    "scores": {
+                      "forward": 0.3684,
+                      "left": 0.1702,
+                      "right": 0.0919,
+                      "search": 0.1575,
+                      "back": 0.1236,
+                      "arrived": 0.0884
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.597,
+                    "source": "vlm",
+                    "latency_s": 0.671,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 8,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": false,
+                    "scene": "3d-rendered room with a blue floor.",
+                    "objects": "Blue floor",
+                    "target": "The image depicts a green bed that is placed in a room. The bed is positioned in the center of the room, and it is surrounded by a",
+                    "age_s": 0.708,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.708,
+                    "p": {
+                      "visible": 0.023,
+                      "near": 0.2942,
+                      "blocked": 0.3775,
+                      "where_left": 0.0293,
+                      "where_center": 0.0203,
+                      "where_right": 0.0601
+                    },
+                    "scores": {
+                      "forward": 0.5973,
+                      "left": 0.0906,
+                      "right": 0.0551,
+                      "search": 0.1067,
+                      "back": 0.0643,
+                      "arrived": 0.0861
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.508,
+                    "source": "vlm",
+                    "latency_s": 0.716,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 9,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": false,
+                    "scene": "3d render of a blue and white tiled floor.",
+                    "objects": "Blue floor",
+                    "target": "The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3",
+                    "age_s": 0.75,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.75,
+                    "p": {
+                      "visible": 0.0331,
+                      "near": 0.4073,
+                      "blocked": 0.4073,
+                      "where_left": 0.0293,
+                      "where_center": 0.0675,
+                      "where_right": 0.1067
+                    },
+                    "scores": {
+                      "forward": 0.5077,
+                      "left": 0.0676,
+                      "right": 0.0412,
+                      "search": 0.1894,
+                      "back": 0.1027,
+                      "arrived": 0.0913
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.582,
+                    "source": "vlm",
+                    "latency_s": 0.496,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 10,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": false,
+                    "scene": "3d render of a room with a blue floor.",
+                    "objects": "Wall",
+                    "target": "There is a green bed in the image",
+                    "age_s": 0.525,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.525,
+                    "p": {
+                      "visible": 0.0141,
+                      "near": 0.133,
+                      "blocked": 0.4073,
+                      "where_left": 0.0675,
+                      "where_center": 0.0851,
+                      "where_right": 0.023
+                    },
+                    "scores": {
+                      "forward": 0.5816,
+                      "left": 0.0324,
+                      "right": 0.0326,
+                      "search": 0.2808,
+                      "back": 0.0491,
+                      "arrived": 0.0235
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.525,
+                    "source": "vlm",
+                    "latency_s": 0.721,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 11,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": true,
+                    "blocked": false,
+                    "scene": "3d render of a blue and white tile floor.",
+                    "objects": "Blue Tile",
+                    "target": "The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3",
+                    "age_s": 0.758,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.758,
+                    "p": {
+                      "visible": 0.0534,
+                      "near": 0.4378,
+                      "blocked": 0.3486,
+                      "where_left": 0.0534,
+                      "where_center": 0.026,
+                      "where_right": 0.0331
+                    },
+                    "scores": {
+                      "forward": 0.5247,
+                      "left": 0.0699,
+                      "right": 0.0229,
+                      "search": 0.1066,
+                      "back": 0.1531,
+                      "arrived": 0.1229
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.715,
+                    "source": "vlm",
+                    "latency_s": 0.541,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 12,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": true,
+                    "blocked": false,
+                    "scene": "3d render of a blue and white tiled floor.",
+                    "objects": "Blue Tile",
+                    "target": "1.",
+                    "age_s": 0.567,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.567,
+                    "p": {
+                      "visible": 0.0759,
+                      "near": 0.5622,
+                      "blocked": 0.2689,
+                      "where_left": 0.0851,
+                      "where_center": 0.0474,
+                      "where_right": 0.0331
+                    },
+                    "scores": {
+                      "forward": 0.7153,
+                      "left": 0.0399,
+                      "right": 0.0148,
+                      "search": 0.1475,
+                      "back": 0.02,
+                      "arrived": 0.0626
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.397,
+                    "source": "vlm",
+                    "latency_s": 0.686,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 13,
+                    "action": "search",
+                    "visible": false,
+                    "where": "none",
+                    "near": true,
+                    "blocked": false,
+                    "scene": "3d render of a blue and white tiled floor.",
+                    "objects": "Blue Tile",
+                    "target": "The image does not contain a green bed, The image does not contain any information about a green bed",
+                    "age_s": 0.7,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.7,
+                    "p": {
+                      "visible": 0.0954,
+                      "near": 0.6514,
+                      "blocked": 0.3486,
+                      "where_left": 0.026,
+                      "where_center": 0.0759,
+                      "where_right": 0.0601
+                    },
+                    "scores": {
+                      "forward": 0.1128,
+                      "left": 0.0677,
+                      "right": 0.0172,
+                      "search": 0.3968,
+                      "back": 0.212,
+                      "arrived": 0.1934
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.287,
+                    "source": "vlm",
+                    "latency_s": 0.695,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 14,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": false,
+                    "scene": "3d render of a blue wall with a blue square in the corner.",
+                    "objects": "Blue wall",
+                    "target": "The image is a 3D rendering of a room, The room is empty, except for a green bed, The",
+                    "age_s": 0.725,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.725,
+                    "p": {
+                      "visible": 0.0141,
+                      "near": 0.1192,
+                      "blocked": 0.2451,
+                      "where_left": 0.0097,
+                      "where_center": 0.0421,
+                      "where_right": 0.023
+                    },
+                    "scores": {
+                      "forward": 0.2875,
+                      "left": 0.1163,
+                      "right": 0.0382,
+                      "search": 0.2259,
+                      "back": 0.1608,
+                      "arrived": 0.1714
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.292,
+                    "source": "vlm",
+                    "latency_s": 0.698,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 15,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": false,
+                    "scene": "3d render of a blue rectangle in a room.",
+                    "objects": "Blue square",
+                    "target": "There is a blue wall in the background, There is a blue floor in the foreground, There is a white wall in",
+                    "age_s": 0.733,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.733,
+                    "p": {
+                      "visible": 0.001,
+                      "near": 0.0086,
+                      "blocked": 0.4073,
+                      "where_left": 0.0141,
+                      "where_center": 0.0032,
+                      "where_right": 0.0293
+                    },
+                    "scores": {
+                      "forward": 0.2922,
+                      "left": 0.2785,
+                      "right": 0.1045,
+                      "search": 0.1042,
+                      "back": 0.1914,
+                      "arrived": 0.0292
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.951,
+                    "source": "vlm",
+                    "latency_s": 0.429,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 16,
+                    "action": "arrived",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": false,
+                    "scene": "3d render of a blue rectangular prism.",
+                    "objects": "1 blue rectangular prism.",
+                    "target": "3.",
+                    "age_s": 0.475,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.475,
+                    "p": {
+                      "visible": 0.0008,
+                      "near": 0.0007,
+                      "blocked": 0.2018,
+                      "where_left": 0.0004,
+                      "where_center": 0.0041,
+                      "where_right": 0.0141
+                    },
+                    "scores": {
+                      "forward": 0.0288,
+                      "left": 0.0072,
+                      "right": 0.0064,
+                      "search": 0.0024,
+                      "back": 0.0039,
+                      "arrived": 0.9512
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.346,
+                    "source": "vlm",
+                    "latency_s": 0.604,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 17,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3D rendering of a blue cube and a black cube on a grid.",
+                    "objects": "Blue cube",
+                    "target": "There is a blue cube in the background, There is a black cube in the foreground",
+                    "age_s": 0.65,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.65,
+                    "p": {
+                      "visible": 0.0012,
+                      "near": 0.0373,
+                      "blocked": 0.5312,
+                      "where_left": 0.0022,
+                      "where_center": 0.0012,
+                      "where_right": 0.0059
+                    },
+                    "scores": {
+                      "forward": 0.346,
+                      "left": 0.265,
+                      "right": 0.1109,
+                      "search": 0.038,
+                      "back": 0.2146,
+                      "arrived": 0.0254
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.332,
+                    "source": "vlm",
+                    "latency_s": 0.477,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 18,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3d render of a blue cube and a black cube.",
+                    "objects": "Black cube",
+                    "target": "0.0.",
+                    "age_s": 0.5,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.5,
+                    "p": {
+                      "visible": 0.0036,
+                      "near": 0.0331,
+                      "blocked": 0.5927,
+                      "where_left": 0.0019,
+                      "where_center": 0.0046,
+                      "where_right": 0.0013
+                    },
+                    "scores": {
+                      "forward": 0.3323,
+                      "left": 0.0507,
+                      "right": 0.0272,
+                      "search": 0.1612,
+                      "back": 0.1587,
+                      "arrived": 0.27
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.911,
+                    "source": "vlm",
+                    "latency_s": 0.529,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 19,
+                    "action": "arrived",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3d render of a blue grid floor with a black cube in the center.",
+                    "objects": "Black cube",
+                    "target": "3.",
+                    "age_s": 0.55,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.55,
+                    "p": {
+                      "visible": 0.0124,
+                      "near": 0.3208,
+                      "blocked": 0.7982,
+                      "where_left": 0.2942,
+                      "where_center": 0.0052,
+                      "where_right": 0.018
+                    },
+                    "scores": {
+                      "forward": 0.0516,
+                      "left": 0.013,
+                      "right": 0.0147,
+                      "search": 0.0028,
+                      "back": 0.007,
+                      "arrived": 0.9109
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.276,
+                    "source": "vlm",
+                    "latency_s": 0.684,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 20,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "left",
+                    "near": true,
+                    "blocked": true,
+                    "scene": "3D model of a room with a green box and a black box.",
+                    "objects": "Green block, Black block",
+                    "target": "The image depicts a room with a grid-like floor and a green bed. The bed is placed in the center of the room, occupying a significant",
+                    "age_s": 0.692,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.692,
+                    "p": {
+                      "visible": 0.3486,
+                      "near": 0.7058,
+                      "blocked": 0.7773,
+                      "where_left": 0.5622,
+                      "where_center": 0.3486,
+                      "where_right": 0.023
+                    },
+                    "scores": {
+                      "forward": 0.2762,
+                      "left": 0.2412,
+                      "right": 0.1469,
+                      "search": 0.0845,
+                      "back": 0.17,
+                      "arrived": 0.0812
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.428,
+                    "source": "vlm",
+                    "latency_s": 0.502,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 21,
+                    "action": "arrived",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": false,
+                    "scene": "3d render of a green cube on a blue grid.",
+                    "objects": "Green cube",
+                    "target": "0.0.",
+                    "age_s": 0.508,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.508,
+                    "p": {
+                      "visible": 0.0059,
+                      "near": 0.0474,
+                      "blocked": 0.4688,
+                      "where_left": 0.2227,
+                      "where_center": 0.3775,
+                      "where_right": 0.4073
+                    },
+                    "scores": {
+                      "forward": 0.1757,
+                      "left": 0.0209,
+                      "right": 0.0099,
+                      "search": 0.2585,
+                      "back": 0.107,
+                      "arrived": 0.428
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.291,
+                    "source": "vlm",
+                    "latency_s": 0.511,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 22,
+                    "action": "search",
+                    "visible": false,
+                    "where": "center",
+                    "near": false,
+                    "blocked": true,
+                    "scene": "3d render of a green cube on a blue floor.",
+                    "objects": "Green cube",
+                    "target": "0.0.",
+                    "age_s": 0.533,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.533,
+                    "p": {
+                      "visible": 0.0032,
+                      "near": 0.023,
+                      "blocked": 0.7311,
+                      "where_left": 0.023,
+                      "where_center": 0.5312,
+                      "where_right": 0.2689
+                    },
+                    "scores": {
+                      "forward": 0.288,
+                      "left": 0.044,
+                      "right": 0.0208,
+                      "search": 0.2906,
+                      "back": 0.1547,
+                      "arrived": 0.2019
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.389,
+                    "source": "vlm",
+                    "latency_s": 0.696,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 23,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": true,
+                    "blocked": true,
+                    "scene": "3d render of a blue and white grid floor with a green cube in the corner.",
+                    "objects": "1 green cube.",
+                    "target": "The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3",
+                    "age_s": 0.708,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.708,
+                    "p": {
+                      "visible": 0.0421,
+                      "near": 0.6225,
+                      "blocked": 0.5,
+                      "where_left": 0.0953,
+                      "where_center": 0.0331,
+                      "where_right": 0.0141
+                    },
+                    "scores": {
+                      "forward": 0.3895,
+                      "left": 0.1417,
+                      "right": 0.0523,
+                      "search": 0.1287,
+                      "back": 0.1858,
+                      "arrived": 0.1021
+                    }
+                  },
+                  {
+                    "question": "analyze",
+                    "entity": "bed",
+                    "phrase": "a green bed",
+                    "confidence": 0.428,
+                    "source": "vlm",
+                    "latency_s": 0.727,
+                    "detail": "model=SmolVLM-Instruct profile=workstation_gpu_live",
+                    "frame_id": 24,
+                    "action": "forward",
+                    "visible": false,
+                    "where": "none",
+                    "near": false,
+                    "blocked": false,
+                    "scene": "3d render of a blue and white tiled floor.",
+                    "objects": "Blue Tile",
+                    "target": "The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3",
+                    "age_s": 0.758,
+                    "late_s": 0.0,
+                    "trigger": "fixed",
+                    "event_response_s": 0.758,
+                    "p": {
+                      "visible": 0.026,
+                      "near": 0.4073,
+                      "blocked": 0.3775,
+                      "where_left": 0.0097,
+                      "where_center": 0.0601,
+                      "where_right": 0.0759
+                    },
+                    "scores": {
+                      "forward": 0.4278,
+                      "left": 0.1373,
+                      "right": 0.0395,
+                      "search": 0.1245,
+                      "back": 0.1591,
+                      "arrived": 0.1118
+                    }
+                  }
+                ],
+                "live_feed": {
+                  "frames": 25,
+                  "analyses": 24,
+                  "robot_seconds": 12.33,
+                  "inference_mode": "fixed",
+                  "triggers": {
+                    "fixed": 25
+                  },
+                  "submitted": 25,
+                  "median_frame_age_s": 0.696,
+                  "p95_frame_age_s": 0.758,
+                  "p95_event_response_s": 0.758,
+                  "frame_hz": 2.03,
+                  "analysis_hz": 1.95,
+                  "median_latency_s": 0.673,
+                  "late": 0
+                }
+              }
+            ],
+            "execution": {
+              "mission_id": "M-20261207-195110-70dace",
+              "plan_revision": 0,
+              "status": "HALTED",
+              "steps": [
+                {
+                  "mission_id": "M-20261207-195110-70dace",
+                  "plan_revision": 0,
+                  "step_id": "S1",
+                  "robot_id": "puppypi_1",
+                  "attempt": 1,
+                  "status": "SUCCEEDED",
+                  "reason_code": "",
+                  "reason": "found key in lounge after 0 turns (live feed)",
+                  "observations": [
+                    {
+                      "robot_id": "puppypi_1",
+                      "kind": "entity_located",
+                      "subject": "key",
+                      "value": {
+                        "frame": "map",
+                        "seen_from": [
+                          0.008,
+                          -0.915,
+                          1.549
+                        ],
+                        "landmark": "sighting",
+                        "in": "lounge"
+                      },
+                      "confidence": 0.755,
+                      "source": "vlm",
+                      "mission_id": "M-20261207-195110-70dace",
+                      "step_id": "S1",
+                      "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+                      "stamp": "2026-12-07T19:51:52.095+00:00"
+                    }
+                  ],
+                  "started_at": "2026-12-07T19:51:37.802+00:00",
+                  "ended_at": "2026-12-07T19:51:52.565+00:00",
+                  "decision_trace_ref": "",
+                  "contract_version": "0.1.0"
+                },
+                {
+                  "mission_id": "M-20261207-195110-70dace",
+                  "plan_revision": 0,
+                  "step_id": "S2",
+                  "robot_id": "puppypi_1",
+                  "attempt": 1,
+                  "status": "BLOCKED",
+                  "reason_code": "OBJECT_NOT_FOUND",
+                  "reason": "bed not in view after a full turn",
+                  "observations": [],
+                  "started_at": "2026-12-07T19:51:52.566+00:00",
+                  "ended_at": "2026-12-07T19:52:26.619+00:00",
+                  "decision_trace_ref": "",
+                  "contract_version": "0.1.0"
+                }
+              ]
+            },
+            "session_id": "c879a111336e4509b520c4c7f9b79e04",
+            "start_pose": [
+              0.0005669100792147219,
+              -1.1229372024536133,
+              1.5718458528978119
+            ],
+            "checkpoint": {
+              "mission_id": "M-20261207-195110-70dace",
+              "session_id": "c879a111336e4509b520c4c7f9b79e04",
+              "active_revision": 0,
+              "phase": "IDLE",
+              "quiescence_token": "4d006b6944094881b4fef6a5e448c35e",
+              "checkpoint": {
+                "pose": [
+                  -0.09987261146306997,
+                  -0.998907744884491,
+                  -2.241020238554174
+                ],
+                "sim_time": 21.416666666,
+                "safety": ""
+              }
+            }
+          },
+          "feedback": {
+            "mission_id": "M-20261207-195110-70dace",
+            "plan_revision": 0,
+            "status": "HALTED",
+            "replanning_required": true,
+            "world": {
+              "entities": {
+                "lounge": {
+                  "kind": "room"
+                },
+                "bed": {
+                  "kind": "surface",
+                  "in": "lounge"
+                },
+                "laptop": {
+                  "kind": "object",
+                  "in": "bed"
+                },
+                "television": {
+                  "kind": "surface",
+                  "in": "lounge"
+                },
+                "remote": {
+                  "kind": "object",
+                  "in": "television"
+                },
+                "locker": {
+                  "kind": "container",
+                  "in": "lounge"
+                },
+                "key": {
+                  "kind": "object",
+                  "in": "lounge"
+                }
+              },
+              "open": [],
+              "robots": {
+                "puppypi_1": {
+                  "at": "lounge"
+                }
+              }
+            },
+            "steps": {
+              "S1": {
+                "mission_id": "M-20261207-195110-70dace",
+                "plan_revision": 0,
+                "step_id": "S1",
+                "robot_id": "puppypi_1",
+                "attempt": 1,
+                "status": "SUCCEEDED",
+                "reason_code": "",
+                "reason": "found key in lounge after 0 turns (live feed)",
+                "observations": [
+                  {
+                    "robot_id": "puppypi_1",
+                    "kind": "entity_located",
+                    "subject": "key",
+                    "value": {
+                      "frame": "map",
+                      "seen_from": [
+                        0.008,
+                        -0.915,
+                        1.549
+                      ],
+                      "landmark": "sighting",
+                      "in": "lounge"
+                    },
+                    "confidence": 0.755,
+                    "source": "vlm",
+                    "mission_id": "M-20261207-195110-70dace",
+                    "step_id": "S1",
+                    "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+                    "stamp": "2026-12-07T19:51:52.095+00:00"
+                  }
+                ],
+                "started_at": "2026-12-07T19:51:37.802+00:00",
+                "ended_at": "2026-12-07T19:51:52.565+00:00",
+                "decision_trace_ref": "",
+                "contract_version": "0.1.0"
+              },
+              "S2": {
+                "mission_id": "M-20261207-195110-70dace",
+                "plan_revision": 0,
+                "step_id": "S2",
+                "robot_id": "puppypi_1",
+                "attempt": 1,
+                "status": "BLOCKED",
+                "reason_code": "OBJECT_NOT_FOUND",
+                "reason": "bed not in view after a full turn",
+                "observations": [],
+                "started_at": "2026-12-07T19:51:52.566+00:00",
+                "ended_at": "2026-12-07T19:52:26.619+00:00",
+                "decision_trace_ref": "",
+                "contract_version": "0.1.0"
+              }
+            },
+            "tasks": {
+              "T1": "COMPLETED",
+              "T2": "NEEDS_REVIEW"
+            },
+            "observations": [
+              {
+                "robot_id": "puppypi_1",
+                "kind": "entity_located",
+                "subject": "key",
+                "value": {
+                  "frame": "map",
+                  "seen_from": [
+                    0.008,
+                    -0.915,
+                    1.549
+                  ],
+                  "landmark": "sighting",
+                  "in": "lounge"
+                },
+                "confidence": 0.755,
+                "source": "vlm",
+                "mission_id": "M-20261207-195110-70dace",
+                "step_id": "S1",
+                "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+                "stamp": "2026-12-07T19:51:52.095+00:00"
+              }
+            ],
+            "review": [
+              {
+                "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+                "reason": "observation requires review"
+              },
+              {
+                "step_id": "S2",
+                "reason": "failed step may have partial physical effects; reconcile state"
+              }
+            ]
+          },
+          "checkpoint": {
+            "mission_id": "M-20261207-195110-70dace",
+            "session_id": "c879a111336e4509b520c4c7f9b79e04",
+            "active_revision": 0,
+            "phase": "IDLE",
+            "quiescence_token": "4d006b6944094881b4fef6a5e448c35e",
+            "checkpoint": {
+              "pose": [
+                -0.09987261146306997,
+                -0.998907744884491,
+                -2.241020238554174
+              ],
+              "sim_time": 21.416666666,
+              "safety": ""
+            }
+          },
+          "world": {
+            "entities": {
+              "lounge": {
+                "kind": "room"
+              },
+              "bed": {
+                "kind": "surface",
+                "in": "lounge"
+              },
+              "laptop": {
+                "kind": "object",
+                "in": "bed"
+              },
+              "television": {
+                "kind": "surface",
+                "in": "lounge"
+              },
+              "remote": {
+                "kind": "object",
+                "in": "television"
+              },
+              "locker": {
+                "kind": "container",
+                "in": "lounge"
+              },
+              "key": {
+                "kind": "object",
+                "in": "lounge"
+              }
+            },
+            "open": [],
+            "robots": {
+              "puppypi_1": {
+                "at": "lounge"
+              }
+            }
+          },
+          "reconciliation": {
+            "source": "paused_simulator_pose",
+            "checkpoint": {
+              "mission_id": "M-20261207-195110-70dace",
+              "session_id": "c879a111336e4509b520c4c7f9b79e04",
+              "active_revision": 0,
+              "phase": "IDLE",
+              "quiescence_token": "4d006b6944094881b4fef6a5e448c35e",
+              "checkpoint": {
+                "pose": [
+                  -0.09987261146306997,
+                  -0.998907744884491,
+                  -2.241020238554174
+                ],
+                "sim_time": 21.416666666,
+                "safety": ""
+              }
+            },
+            "robot_id": "puppypi_1",
+            "at": "lounge",
+            "waypoints": {
+              "bed": [
+                -0.15,
+                0.7,
+                180.0
+              ],
+              "television": [
+                0.35,
+                0.85,
+                0.0
+              ],
+              "locker": [
+                0.35,
+                -0.95,
+                0.0
+              ]
+            }
+          }
+        }
+      ],
+      "recovery_checks": [
+        "unchanged failed action would be retried without a different supported vantage",
+        "unresolved observation/state review requires operator confirmation"
+      ]
+    },
+    "feedback": {
+      "mission_id": "M-20261207-195110-70dace",
+      "plan_revision": 0,
+      "status": "HALTED",
+      "replanning_required": true,
+      "world": {
+        "entities": {
+          "lounge": {
+            "kind": "room"
+          },
+          "bed": {
+            "kind": "surface",
+            "in": "lounge"
+          },
+          "laptop": {
+            "kind": "object",
+            "in": "bed"
+          },
+          "television": {
+            "kind": "surface",
+            "in": "lounge"
+          },
+          "remote": {
+            "kind": "object",
+            "in": "television"
+          },
+          "locker": {
+            "kind": "container",
+            "in": "lounge"
+          },
+          "key": {
+            "kind": "object",
+            "in": "lounge"
+          }
+        },
+        "open": [],
+        "robots": {
+          "puppypi_1": {
+            "at": "lounge"
+          }
+        }
+      },
+      "steps": {
+        "S1": {
+          "mission_id": "M-20261207-195110-70dace",
+          "plan_revision": 0,
+          "step_id": "S1",
+          "robot_id": "puppypi_1",
+          "attempt": 1,
+          "status": "SUCCEEDED",
+          "reason_code": "",
+          "reason": "found key in lounge after 0 turns (live feed)",
+          "observations": [
+            {
+              "robot_id": "puppypi_1",
+              "kind": "entity_located",
+              "subject": "key",
+              "value": {
+                "frame": "map",
+                "seen_from": [
+                  0.008,
+                  -0.915,
+                  1.549
+                ],
+                "landmark": "sighting",
+                "in": "lounge"
+              },
+              "confidence": 0.755,
+              "source": "vlm",
+              "mission_id": "M-20261207-195110-70dace",
+              "step_id": "S1",
+              "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+              "stamp": "2026-12-07T19:51:52.095+00:00"
+            }
+          ],
+          "started_at": "2026-12-07T19:51:37.802+00:00",
+          "ended_at": "2026-12-07T19:51:52.565+00:00",
+          "decision_trace_ref": "",
+          "contract_version": "0.1.0"
+        },
+        "S2": {
+          "mission_id": "M-20261207-195110-70dace",
+          "plan_revision": 0,
+          "step_id": "S2",
+          "robot_id": "puppypi_1",
+          "attempt": 1,
+          "status": "BLOCKED",
+          "reason_code": "OBJECT_NOT_FOUND",
+          "reason": "bed not in view after a full turn",
+          "observations": [],
+          "started_at": "2026-12-07T19:51:52.566+00:00",
+          "ended_at": "2026-12-07T19:52:26.619+00:00",
+          "decision_trace_ref": "",
+          "contract_version": "0.1.0"
+        }
+      },
+      "tasks": {
+        "T1": "COMPLETED",
+        "T2": "NEEDS_REVIEW"
+      },
+      "observations": [
+        {
+          "robot_id": "puppypi_1",
+          "kind": "entity_located",
+          "subject": "key",
+          "value": {
+            "frame": "map",
+            "seen_from": [
+              0.008,
+              -0.915,
+              1.549
+            ],
+            "landmark": "sighting",
+            "in": "lounge"
+          },
+          "confidence": 0.755,
+          "source": "vlm",
+          "mission_id": "M-20261207-195110-70dace",
+          "step_id": "S1",
+          "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+          "stamp": "2026-12-07T19:51:52.095+00:00"
+        }
+      ],
+      "review": [
+        {
+          "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+          "reason": "observation requires review"
+        },
+        {
+          "step_id": "S2",
+          "reason": "failed step may have partial physical effects; reconcile state"
+        }
+      ]
+    },
+    "replan": {
+      "mission_id": "M-20261207-195110-70dace",
+      "source_plan_revision": 0,
+      "proposed_plan_revision": 1,
+      "status": "ready",
+      "requires_review": true,
+      "sends_robot_commands": false,
+      "execution_feedback": {
+        "source_plan_revision": 0,
+        "proposed_plan_revision": 1,
+        "execution_status": "HALTED",
+        "task_execution_status": {
+          "T1": "COMPLETED",
+          "T2": "NEEDS_REVIEW"
+        },
+        "completed_task_ids": [
+          "T1"
+        ],
+        "previous_steps": [
+          {
+            "id": "S1",
+            "task_id": "T1",
+            "robot": "puppypi_1",
+            "action": "search",
+            "args": {
+              "object": "key",
+              "area": "lounge"
+            },
+            "depends_on": [],
+            "instruction": "[search] key in lounge"
+          },
+          {
+            "id": "S2",
+            "task_id": "T2",
+            "robot": "puppypi_1",
+            "action": "inspect",
+            "args": {
+              "target": "bed"
+            },
+            "depends_on": [
+              "S1"
+            ],
+            "instruction": "[inspect] bed"
+          }
+        ],
+        "step_results": {
+          "S1": {
+            "mission_id": "M-20261207-195110-70dace",
+            "plan_revision": 0,
+            "step_id": "S1",
+            "robot_id": "puppypi_1",
+            "attempt": 1,
+            "status": "SUCCEEDED",
+            "reason_code": "",
+            "reason": "found key in lounge after 0 turns (live feed)",
+            "observations": [
+              {
+                "robot_id": "puppypi_1",
+                "kind": "entity_located",
+                "subject": "key",
+                "value": {
+                  "frame": "map",
+                  "seen_from": [
+                    0.008,
+                    -0.915,
+                    1.549
+                  ],
+                  "landmark": "sighting",
+                  "in": "lounge"
+                },
+                "confidence": 0.755,
+                "source": "vlm",
+                "mission_id": "M-20261207-195110-70dace",
+                "step_id": "S1",
+                "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+                "stamp": "2026-12-07T19:51:52.095+00:00"
+              }
+            ],
+            "started_at": "2026-12-07T19:51:37.802+00:00",
+            "ended_at": "2026-12-07T19:51:52.565+00:00",
+            "decision_trace_ref": "",
+            "contract_version": "0.1.0"
+          },
+          "S2": {
+            "mission_id": "M-20261207-195110-70dace",
+            "plan_revision": 0,
+            "step_id": "S2",
+            "robot_id": "puppypi_1",
+            "attempt": 1,
+            "status": "BLOCKED",
+            "reason_code": "OBJECT_NOT_FOUND",
+            "reason": "bed not in view after a full turn",
+            "observations": [],
+            "started_at": "2026-12-07T19:51:52.566+00:00",
+            "ended_at": "2026-12-07T19:52:26.619+00:00",
+            "decision_trace_ref": "",
+            "contract_version": "0.1.0"
+          }
+        },
+        "observations": [
+          {
+            "robot_id": "puppypi_1",
+            "kind": "entity_located",
+            "subject": "key",
+            "value": {
+              "frame": "map",
+              "seen_from": [
+                0.008,
+                -0.915,
+                1.549
+              ],
+              "landmark": "sighting",
+              "in": "lounge"
+            },
+            "confidence": 0.755,
+            "source": "vlm",
+            "mission_id": "M-20261207-195110-70dace",
+            "step_id": "S1",
+            "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+            "stamp": "2026-12-07T19:51:52.095+00:00"
+          }
+        ],
+        "review": [
+          {
+            "event_id": "ccebabe2-4fa5-4b3b-ba8a-5a715921dfc9",
+            "reason": "observation requires review"
+          },
+          {
+            "step_id": "S2",
+            "reason": "failed step may have partial physical effects; reconcile state"
+          }
+        ],
+        "completed_objective_ids": [
+          "T1"
+        ],
+        "remaining_objectives": [
+          {
+            "objective_id": "T2",
+            "description": "Inspect the bed after finding the key.",
+            "depends_on": [
+              "T1"
+            ],
+            "constraints": {
+              "requirements": [
+                "Inspect the bed after finding the key"
+              ]
+            }
+          }
+        ],
+        "previous_revisions": [],
+        "clarification": "",
+        "activation_feedback": [],
+        "failed_searches": [],
+        "replanning_guidance": [
+          "Preserve every unfinished objective; completed objectives are history, not new work.",
+          "Do not repeat a failed search for the same object and area without a newly supported viewpoint or relevant new evidence.",
+          "A failed search is evidence that the object was not observed, not proof that it is absent; do not delete it from the world.",
+          "Do not replace an unfinished goal with an easier, unrelated task."
+        ],
+        "reconciliation": {
+          "source": "paused_simulator_pose",
+          "checkpoint": {
+            "mission_id": "M-20261207-195110-70dace",
+            "session_id": "c879a111336e4509b520c4c7f9b79e04",
+            "active_revision": 0,
+            "phase": "IDLE",
+            "quiescence_token": "4d006b6944094881b4fef6a5e448c35e",
+            "checkpoint": {
+              "pose": [
+                -0.09987261146306997,
+                -0.998907744884491,
+                -2.241020238554174
+              ],
+              "sim_time": 21.416666666,
+              "safety": ""
+            }
+          },
+          "robot_id": "puppypi_1",
+          "at": "lounge",
+          "waypoints": {
+            "bed": [
+              -0.15,
+              0.7,
+              180.0
+            ],
+            "television": [
+              0.35,
+              0.85,
+              0.0
+            ],
+            "locker": [
+              0.35,
+              -0.95,
+              0.0
+            ]
+          }
+        }
+      },
+      "interface_warnings": [
+        {
+          "path": "/tasks/0/constraints/requirements",
+          "code": "semantic_review",
+          "message": "text requirements are preserved for orchestration; their meaning is not machine-verified"
+        },
+        {
+          "path": "/tasks/0/constraints",
+          "code": "semantic_review",
+          "message": "no explicit action requirements; task feasibility still requires orchestrator review"
+        }
+      ],
+      "objective_coverage": {
+        "R1_T1": [
+          "T2"
+        ]
+      },
+      "decision": {
+        "status": "ready",
+        "tasks": [
+          {
+            "task_id": "R1_T1",
+            "description": "Inspect the bed in the lounge (bed not in view after previous attempt; approach the bed first using movetowards before inspecting)",
+            "depends_on": [],
+            "constraints": {
+              "requirements": [
+                "Inspect the bed after finding the key",
+                "Approach the bed first using movetowards to address the previous observation failure"
+              ]
+            }
+          }
+        ],
+        "questions": [],
+        "reasons": [],
+        "objective_coverage": {
+          "R1_T1": [
+            "T2"
+          ]
+        }
+      },
+      "handoff": {
+        "mission_id": "M-20261207-195110-70dace",
+        "tasks": [
+          {
+            "task_id": "R1_T1",
+            "description": "Inspect the bed in the lounge (bed not in view after previous attempt; approach the bed first using movetowards before inspecting)",
+            "depends_on": [],
+            "constraints": {
+              "requirements": [
+                "Inspect the bed after finding the key",
+                "Approach the bed first using movetowards to address the previous observation failure"
+              ]
+            }
+          }
+        ],
+        "world": {
+          "entities": {
+            "lounge": {
+              "kind": "room"
+            },
+            "bed": {
+              "kind": "surface",
+              "in": "lounge"
+            },
+            "laptop": {
+              "kind": "object",
+              "in": "bed"
+            },
+            "television": {
+              "kind": "surface",
+              "in": "lounge"
+            },
+            "remote": {
+              "kind": "object",
+              "in": "television"
+            },
+            "locker": {
+              "kind": "container",
+              "in": "lounge"
+            },
+            "key": {
+              "kind": "object",
+              "in": "lounge"
+            }
+          },
+          "open": [],
+          "robots": {
+            "puppypi_1": {
+              "at": "lounge"
+            }
+          }
+        }
+      },
+      "orchestration": {
+        "status": "ready",
+        "errors": [],
+        "warnings": []
+      }
+    }
+  },
+  "message": "Mission stopped. No further plan revisions will be activated.",
+  "started_at": "2026-12-07T19:51:10.933011+00:00",
+  "recovery": {
+    "revision": 0,
+    "can_activate": false,
+    "proposal_id": "0-proposal-1",
+    "reasons": [
+      "unchanged failed action would be retried without a different supported vantage",
+      "unresolved observation/state review requires operator confirmation"
+    ],
+    "requires_answer": false
+  }
+}

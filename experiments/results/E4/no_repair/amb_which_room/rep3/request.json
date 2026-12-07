@@ -1,0 +1,63 @@
+{
+  "mission_id": "E4-amb_which_room-no_repair-rep3",
+  "natural_language": "Search the room.",
+  "world": {
+    "entities": {
+      "kitchen": {
+        "kind": "room"
+      },
+      "living_room": {
+        "kind": "room"
+      },
+      "low_table": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "coffee_table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "banana": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "bowl": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "bleach_bottle": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "mug": {
+        "kind": "object",
+        "in": "coffee_table"
+      },
+      "sugar_box": {
+        "kind": "object",
+        "in": "living_room"
+      },
+      "clamp": {
+        "kind": "object",
+        "in": "living_room"
+      },
+      "teapot": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "kitchen_door": {
+        "kind": "door",
+        "connects": [
+          "kitchen",
+          "living_room"
+        ]
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      }
+    }
+  }
+}

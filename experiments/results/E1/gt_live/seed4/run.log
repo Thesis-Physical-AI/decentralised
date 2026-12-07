@@ -1,0 +1,144 @@
+edge: starting sim host (/puppypi_1, map frame world) -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/gt_live/seed4/edge/sim_host.log
+edge: starting Nav2 (slam=false, rviz=false, bag=/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/gt_live/seed4/edge/bag) -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/gt_live/seed4/edge/nav2.log
+waiting for the robot on /puppypi_1 ...
+robot ready at t=2.97 s, navigator nav2, map world
+    t=   3.02 S1 see #1 "a red ball": action=search visible=no where=none near=no blocked=no  (0.0 s, frame 0.0 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: the target is not in view
+    t=   3.57 S1 see #2 "a red ball": action=search visible=no where=none near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: the target is not in view
+    t=   4.07 S1 see #3 "a red ball": action=search visible=no where=none near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: the target is not in view
+    t=   4.58 S1 see #4 "a red ball": action=search visible=no where=none near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: the target is not in view
+    t=   5.08 S1 see #5 "a red ball": action=search visible=no where=none near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: the target is not in view
+    t=   5.58 S1 see #6 "a red ball": action=search visible=no where=none near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: the target is not in view
+    t=   6.08 S1 see #7 "a red ball": action=search visible=no where=none near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: the target is not in view
+    t=   6.58 S1 see #8 "a red ball": action=search visible=no where=none near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: the target is not in view
+    t=   7.08 S1 see #9 "a red ball": action=left visible=yes where=left near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 34 deg, 1.24 m away
+    t=   7.58 S1 see #10 "a red ball": action=left visible=yes where=left near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 27 deg, 1.22 m away
+    t=   7.58 S1 landmark goal None
+    t=   7.58 S1 feed    10 frames, 10 analysed in 4.6 s robot time: 2.17 frames/s, 2.17 analyses/s, median latency 0.0 s, 0 late
+[S1] [search] apple in living_room    SUCCEEDED                    found apple in living_room after 2 turns (live feed)  (sim 4.6 s, 10 queries)
+    t=   7.58 S2 revisit  goal [1.387, 1.419, -2.83]
+    t=   7.58 S2 navigate goal [1.387, 1.419, -2.83]
+    t=   7.63 S2 see #1 "a red ball": action=left visible=yes where=left near=no blocked=no  (0.0 s, frame 0.0 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 27 deg, 1.22 m away
+    t=   7.63 S2 command left -> go_to [1.186, 1.196, -2.306]
+    t=   8.18 S2 see #2 "a red ball": action=left visible=yes where=left near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 22 deg, 1.19 m away
+    t=   8.18 S2 command left -> go_to [1.176, 1.163, -2.21]
+    t=   8.68 S2 see #3 "a red ball": action=left visible=yes where=left near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 17 deg, 1.15 m away
+    t=   8.68 S2 command left -> go_to [1.17, 1.131, -2.122]
+    t=   9.18 S2 see #4 "a red ball": action=left visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 12 deg, 1.12 m away
+    t=   9.18 S2 command left -> go_to [1.168, 1.095, -2.027]
+    t=   9.68 S2 see #5 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 6 deg, 1.08 m away
+    t=   9.68 S2 command forward -> go_to [0.968, 1.079, -2.439]
+    t=  10.18 S2 see #6 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 4 deg, 1.03 m away
+    t=  10.18 S2 command forward -> go_to [0.928, 1.049, -2.436]
+    t=  10.68 S2 see #7 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 6 deg, 0.98 m away
+    t=  10.68 S2 command forward -> go_to [0.877, 1.025, -2.471]
+    t=  11.18 S2 see #8 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 8 deg, 0.92 m away
+    t=  11.18 S2 command forward -> go_to [0.836, 0.994, -2.477]
+    t=  11.67 S2 see #9 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 9 deg, 0.87 m away
+    t=  11.67 S2 command forward -> go_to [0.795, 0.96, -2.468]
+    t=  12.17 S2 see #10 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 9 deg, 0.82 m away
+    t=  12.17 S2 command forward -> go_to [0.75, 0.932, -2.476]
+    t=  12.67 S2 see #11 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 10 deg, 0.77 m away
+    t=  12.67 S2 command forward -> go_to [0.703, 0.906, -2.5]
+    t=  13.17 S2 see #12 "a red ball": action=left visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 12 deg, 0.72 m away
+    t=  13.17 S2 command left -> go_to [0.866, 0.842, -1.983]
+    t=  13.67 S2 see #13 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 10 deg, 0.68 m away
+    t=  13.67 S2 command forward -> go_to [0.646, 0.834, -2.444]
+    t=  14.17 S2 see #14 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 6 deg, 0.64 m away
+    t=  14.17 S2 command forward -> go_to [0.634, 0.794, -2.391]
+    t=  14.67 S2 see #15 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 5 deg, 0.60 m away
+    t=  14.67 S2 command forward -> go_to [0.606, 0.768, -2.393]
+    t=  15.17 S2 see #16 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 6 deg, 0.57 m away
+    t=  15.17 S2 command forward -> go_to [0.584, 0.738, -2.378]
+    t=  15.67 S2 see #17 "a red ball": action=arrived visible=yes where=center near=yes blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 4 deg, 0.53 m away
+    t=  16.17 S2 see #18 "a red ball": action=arrived visible=yes where=center near=yes blocked=no  (0.0 s, frame 0.05 s old)
+                      scene: (ground truth: no scene description)
+                      objects: (ground truth: only the target is checked)
+                      target: target at bearing 3 deg, 0.52 m away
+    t=  16.17 S2 landmark goal None
+    t=  16.17 S2 feed    18 frames, 18 analysed in 8.6 s robot time: 2.09 frames/s, 2.09 analyses/s, median latency 0.0 s, 0 late
+[S2] [inspect] apple                  SUCCEEDED                    inspected apple (live selector, 16 decisions)  (sim 8.6 s, 18 queries)
+results: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/gt_live/seed4/edge/results.json
+edge: agent exited with 0
+video: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/gt_live/seed4/edge/demo.avi (162 frames, 11 s)
+metrics: 2 steps {'SUCCEEDED': 2} outcomes {'true_success': 2} correct=1.0 path=0.988 m sim=13.2 s recoveries=0 close_calls=0 vlm={'tp': 20, 'fp': 0, 'fn': 0, 'tn': 8, 'precision': 1.0, 'recall': 1.0} landmarks=1 landmark_err=0.121 pose_err=None explored=None map_agree=None  -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/gt_live/seed4/edge/metrics.json

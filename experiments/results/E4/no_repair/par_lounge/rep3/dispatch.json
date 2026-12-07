@@ -1,0 +1,84 @@
+{
+  "mission_id": "E4-par_lounge-no_repair-rep3",
+  "world": {
+    "entities": {
+      "lounge": {
+        "kind": "room"
+      },
+      "bed": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "laptop": {
+        "kind": "object",
+        "in": "bed"
+      },
+      "television": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "remote": {
+        "kind": "object",
+        "in": "television"
+      },
+      "locker": {
+        "kind": "container",
+        "in": "lounge"
+      },
+      "key": {
+        "kind": "object",
+        "in": "lounge"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "lounge"
+      },
+      "drone_1": {
+        "at": "lounge"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "T1",
+      "robots": [
+        "drone_1"
+      ],
+      "rationale": "Drone 1 inspects the bed in parallel."
+    },
+    {
+      "task_id": "T2",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "PuppyPi 1 inspects the television in parallel."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "T1",
+      "robot": "drone_1",
+      "action": "inspect",
+      "args": {
+        "target": "bed"
+      },
+      "depends_on": [],
+      "instruction": "[inspect] bed"
+    },
+    {
+      "id": "S2",
+      "task_id": "T2",
+      "robot": "puppypi_1",
+      "action": "inspect",
+      "args": {
+        "target": "television"
+      },
+      "depends_on": [],
+      "instruction": "[inspect] television"
+    }
+  ],
+  "unassigned": []
+}

@@ -1,0 +1,8 @@
+{
+  "experiment": "E1",
+  "condition": "gt_live",
+  "seed": 6,
+  "exit_code": 0,
+  "wall_s": 81.2,
+  "scored": true
+}

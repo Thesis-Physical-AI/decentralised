@@ -1,0 +1,4 @@
+Interface-accepted candidate written to /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E4/repair/exp_puppy_search/rep3/candidate.json
+Validated dispatch plan written to /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E4/repair/exp_puppy_search/rep3/dispatch.json
+Gemini response 1 token usage: input=2567, output=65, thinking=unknown, total=2632
+Gemini response 2 token usage: input=4410, output=109, thinking=unknown, total=4519

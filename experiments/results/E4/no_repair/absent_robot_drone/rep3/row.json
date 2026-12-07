@@ -1,0 +1,15 @@
+{
+  "prompt_id": "absent_robot_drone",
+  "condition": "no_repair",
+  "rep": 3,
+  "seconds": 7.53,
+  "gemini_transient_retries": 0,
+  "category": "unavailable robot",
+  "status": "needs_attention",
+  "tokens": 2447,
+  "gemini_calls": 1,
+  "interface_warnings": 0,
+  "error": "",
+  "feasible_ok": true,
+  "all_ok": true
+}

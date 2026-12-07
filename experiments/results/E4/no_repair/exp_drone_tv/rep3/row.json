@@ -1,0 +1,15 @@
+{
+  "prompt_id": "exp_drone_tv",
+  "condition": "no_repair",
+  "rep": 3,
+  "seconds": 6.62,
+  "gemini_transient_retries": 0,
+  "category": "explicit robot",
+  "status": "invalid_or_error",
+  "tokens": 7335,
+  "gemini_calls": 2,
+  "interface_warnings": 0,
+  "error": "",
+  "feasible_ok": false,
+  "all_ok": false
+}

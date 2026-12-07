@@ -1,0 +1,112 @@
+{
+  "mission_id": "E4-seq_three_steps-no_repair-rep1",
+  "world": {
+    "entities": {
+      "office": {
+        "kind": "room"
+      },
+      "low_desk": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "power_drill": {
+        "kind": "object",
+        "in": "low_desk"
+      },
+      "scissors": {
+        "kind": "object",
+        "in": "low_desk"
+      },
+      "cracker_box": {
+        "kind": "object",
+        "in": "office"
+      },
+      "marker": {
+        "kind": "object",
+        "in": "office"
+      },
+      "foam_brick": {
+        "kind": "object",
+        "in": "office"
+      },
+      "coffee_can": {
+        "kind": "object",
+        "in": "office"
+      },
+      "stapler": {
+        "kind": "object",
+        "in": "office"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "office"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "T1",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "puppypi_1 is already in the office and can move to the low_desk."
+    },
+    {
+      "task_id": "T2",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "puppypi_1 can search for the scissors at the low_desk after reaching it."
+    },
+    {
+      "task_id": "T3",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "puppypi_1 can inspect the cracker_box in the office after the search is complete."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "T1",
+      "robot": "puppypi_1",
+      "action": "movetowards",
+      "args": {
+        "target": "low_desk"
+      },
+      "depends_on": [],
+      "instruction": "[movetowards] low_desk"
+    },
+    {
+      "id": "S2",
+      "task_id": "T2",
+      "robot": "puppypi_1",
+      "action": "search",
+      "args": {
+        "object": "scissors",
+        "area": "low_desk"
+      },
+      "depends_on": [
+        "S1"
+      ],
+      "instruction": "[search] scissors in low_desk"
+    },
+    {
+      "id": "S3",
+      "task_id": "T3",
+      "robot": "puppypi_1",
+      "action": "inspect",
+      "args": {
+        "target": "cracker_box"
+      },
+      "depends_on": [
+        "S2"
+      ],
+      "instruction": "[inspect] cracker_box"
+    }
+  ],
+  "unassigned": []
+}

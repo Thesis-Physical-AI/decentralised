@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-imp_mug_office-repair-rep1",
+  "status": "needs_clarification",
+  "questions": [
+    "The previous search for the marker in the office failed with OBJECT_NOT_FOUND, and no alternative unsearched regions or vantage points are specified in the world. Where else should the robot look for the marker?"
+  ],
+  "reasons": [
+    "Previous search attempt in the office did not locate the marker, and there are no alternative unsearched regions or vantage points defined in the world model to support a credible retry."
+  ]
+}

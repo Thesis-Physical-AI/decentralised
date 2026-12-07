@@ -1,0 +1,5 @@
+Interface-accepted candidate written to /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E4/repair/exp_puppy_goto/rep3/candidate.json
+Interface review: /tasks/0/constraints/requirements: text requirements are preserved for orchestration; their meaning is not machine-verified
+Validated dispatch plan written to /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E4/repair/exp_puppy_goto/rep3/dispatch.json
+Gemini response 1 token usage: input=2380, output=80, thinking=unknown, total=2460
+Gemini response 2 token usage: input=4242, output=107, thinking=unknown, total=4349

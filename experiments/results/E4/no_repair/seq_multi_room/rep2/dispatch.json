@@ -1,0 +1,139 @@
+{
+  "mission_id": "E4-seq_multi_room-no_repair-rep2",
+  "world": {
+    "entities": {
+      "kitchen": {
+        "kind": "room"
+      },
+      "hall": {
+        "kind": "room"
+      },
+      "office": {
+        "kind": "room"
+      },
+      "kitchen_counter": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "kitchen_column": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "north_cabinet": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "hall_shelf": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "hall_crate": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "hall_low_block": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "hall_column": {
+        "kind": "surface",
+        "in": "hall"
+      },
+      "office_desk": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "office_divider": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "office_cabinet": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "office_low_box": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "banana": {
+        "kind": "object",
+        "in": "table"
+      },
+      "mug": {
+        "kind": "object",
+        "in": "office_desk"
+      },
+      "mustard_bottle": {
+        "kind": "object",
+        "in": "hall"
+      },
+      "teapot": {
+        "kind": "object",
+        "in": "office"
+      }
+    },
+    "passages": [
+      [
+        "kitchen",
+        "hall"
+      ],
+      [
+        "hall",
+        "office"
+      ]
+    ],
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "kitchen"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "T1",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "puppypi_1 is already in the kitchen and can move towards the banana."
+    },
+    {
+      "task_id": "T2",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "puppypi_1 moves through the hall passage to reach the office and stop at the mug."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "T1",
+      "robot": "puppypi_1",
+      "action": "movetowards",
+      "args": {
+        "target": "banana"
+      },
+      "depends_on": [],
+      "instruction": "[movetowards] banana"
+    },
+    {
+      "id": "S2",
+      "task_id": "T2",
+      "robot": "puppypi_1",
+      "action": "movetowards",
+      "args": {
+        "target": "office_desk"
+      },
+      "depends_on": [
+        "S1"
+      ],
+      "instruction": "[movetowards] office_desk"
+    }
+  ],
+  "unassigned": []
+}

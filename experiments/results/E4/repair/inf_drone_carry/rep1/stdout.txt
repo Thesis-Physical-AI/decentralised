@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-inf_drone_carry-repair-rep1",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The mission requires a drone to carry the toy, but the available fleet does not support payload carrying or cargo for drone_1 (max_payload_kg: 0, cargo: false), nor does any other robot in the fleet support carrying cargo."
+  ]
+}

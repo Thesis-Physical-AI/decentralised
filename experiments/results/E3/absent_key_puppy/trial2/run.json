@@ -1,0 +1,17 @@
+{
+  "condition": "absent_key_puppy",
+  "trial": 2,
+  "dashboard_run": "20261207-195521-0add4f",
+  "source": "/home/g05-f26/Desktop/Projects/centralized/outputs/dashboard/20261207-195521-0add4f",
+  "status": "stopped",
+  "stage": "review",
+  "message": "Mission stopped. No further plan revisions will be activated.",
+  "gemini_503_retries": 0,
+  "notes": [
+    "paused for human review > 120 s: stopped by the harness",
+    "paused for human review > 120 s: stopped by the harness",
+    "paused for human review > 120 s: stopped by the harness",
+    "paused for human review > 120 s: stopped by the harness",
+    "paused for human review > 120 s: stopped by the harness"
+  ]
+}

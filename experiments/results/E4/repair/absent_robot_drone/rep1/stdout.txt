@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-absent_robot_drone-repair-rep1",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The user requested that a drone inspect the bed, but no drone is available in the fleet; the only available robot is puppypi_1, which is a quadruped robot, not a drone."
+  ]
+}

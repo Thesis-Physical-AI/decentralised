@@ -1,0 +1,4 @@
+Interface-accepted candidate written to /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E4/repair/exp_drone_inspect/rep1/candidate.json
+Validated dispatch plan written to /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E4/repair/exp_drone_inspect/rep1/dispatch.json
+Gemini response 1 token usage: input=2561, output=50, thinking=unknown, total=2611
+Gemini response 2 token usage: input=4400, output=158, thinking=unknown, total=4558

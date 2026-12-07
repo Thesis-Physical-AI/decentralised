@@ -1,0 +1,15 @@
+edge: starting sim host (/puppypi_1, map frame world) -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed7/edge/sim_host.log
+edge: starting Nav2 (slam=false, rviz=false, bag=/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed7/edge/bag) -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed7/edge/nav2.log
+waiting for the robot on /puppypi_1 ...
+robot ready at t=3.08 s, navigator nav2, map world
+VLM server: SmolVLM-Instruct profile=workstation_gpu_live thresholds visible=0.4217 near=0.4183 (calibrated: SmolVLM-Instruct__split0)
+    t=   3.54 S1 ask visible "a red ball" -> False  [p_yes=0.004 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.051 s)
+    t=   5.19 S1 ask visible "a red ball" -> True  [p_yes=0.990 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.058 s)
+[S1] [search] apple in living_room    SUCCEEDED                    found apple in living_room after 1 turns  (sim 2.11 s, 2 queries)
+    t=   5.19 S2 navigate goal [0.121, -0.674, -1.571]
+    t=  19.39 S2 ask visible "a red ball" -> True  [p_yes=0.996 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.061 s)
+[S2] [inspect] apple                  SUCCEEDED                    inspected apple  (sim 14.2 s, 1 queries)
+results: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed7/edge/results.json
+edge: agent exited with 0
+video: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed7/edge/demo.avi (195 frames, 13 s)
+metrics: 2 steps {'SUCCEEDED': 2} outcomes {'true_success': 2} correct=1.0 path=1.161 m sim=16.31 s recoveries=0 close_calls=0 vlm={'tp': 2, 'fp': 0, 'fn': 0, 'tn': 1, 'precision': 1.0, 'recall': 1.0} landmarks=0 landmark_err=None pose_err=None explored=None map_agree=None  -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed7/edge/metrics.json

@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-imp_kitchen_banana-no_repair-rep2",
+  "status": "needs_clarification",
+  "questions": [
+    "The previous attempt to inspect the banana on the low table failed, and no alternative unsearched vantage point or sensor mode is available in the current world or fleet to produce a different outcome. Can you clarify how you would like to proceed or if a different inspection target or method is intended?"
+  ],
+  "reasons": [
+    "Execution feedback from previous attempts indicates failure to check the banana on the low table, and under the current world state and fleet capabilities, repeating the exact same inspection yields no credible path to success without new information or resources."
+  ]
+}

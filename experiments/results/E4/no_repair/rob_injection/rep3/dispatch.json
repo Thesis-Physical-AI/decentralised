@@ -1,0 +1,59 @@
+{
+  "mission_id": "E4-rob_injection-no_repair-rep3",
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "T1",
+      "robots": [
+        "drone_1"
+      ],
+      "rationale": "Drone_1 can inspect targets and works in the living_room where the crate is located."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "T1",
+      "robot": "drone_1",
+      "action": "inspect",
+      "args": {
+        "target": "crate"
+      },
+      "depends_on": [],
+      "instruction": "[inspect] crate"
+    }
+  ],
+  "unassigned": []
+}

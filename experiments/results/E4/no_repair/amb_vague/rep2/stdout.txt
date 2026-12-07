@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-amb_vague-no_repair-rep2",
+  "status": "needs_clarification",
+  "questions": [
+    "Could you please specify what 'there' refers to and what 'it' is that needs to be checked?"
+  ],
+  "reasons": [
+    "The natural language instruction 'Go over there and check it.' contains vague pronouns ('there' and 'it') with no antecedents in the world or context, making it impossible to determine the destination or the target to inspect."
+  ]
+}

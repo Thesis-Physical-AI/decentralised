@@ -1,0 +1,70 @@
+{
+  "mission_id": "E4-par_named-no_repair-rep3",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "PuppyPi (puppypi_1) searches for the crate in the living_room.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "PuppyPi searches for the crate in the living_room"
+        ]
+      }
+    },
+    {
+      "task_id": "T2",
+      "description": "PuppyPi (puppypi_1) inspects the crate in the living_room.",
+      "depends_on": [
+        "T1"
+      ],
+      "constraints": {
+        "requirements": [
+          "PuppyPi inspects the crate after finding it"
+        ]
+      }
+    },
+    {
+      "task_id": "T3",
+      "description": "Drone (drone_1) searches for the apple in the living_room.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Drone searches for the apple in the living_room"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  }
+}

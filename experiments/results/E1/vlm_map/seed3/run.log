@@ -1,0 +1,19 @@
+edge: starting sim host (/puppypi_1, map frame world) -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed3/edge/sim_host.log
+edge: starting Nav2 (slam=false, rviz=false, bag=/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed3/edge/bag) -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed3/edge/nav2.log
+waiting for the robot on /puppypi_1 ...
+robot ready at t=2.96 s, navigator nav2, map world
+VLM server: SmolVLM-Instruct profile=workstation_gpu_live thresholds visible=0.4217 near=0.4183 (calibrated: SmolVLM-Instruct__split0)
+    t=   3.42 S1 ask visible "a red ball" -> False  [p_yes=0.037 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.05 s)
+    t=   5.15 S1 ask visible "a red ball" -> False  [p_yes=0.018 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.059 s)
+    t=   6.90 S1 ask visible "a red ball" -> False  [p_yes=0.085 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.065 s)
+    t=   8.60 S1 ask visible "a red ball" -> False  [p_yes=0.107 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.065 s)
+    t=  10.30 S1 ask visible "a red ball" -> False  [p_yes=0.000 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.06 s)
+    t=  12.00 S1 ask visible "a red ball" -> True  [p_yes=0.980 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.059 s)
+[S1] [search] apple in living_room    SUCCEEDED                    found apple in living_room after 5 turns  (sim 9.04 s, 6 queries)
+    t=  12.00 S2 navigate goal [-0.225, 0.397, -1.571]
+    t=  28.68 S2 ask visible "a red ball" -> True  [p_yes=0.992 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.057 s)
+[S2] [inspect] apple                  SUCCEEDED                    inspected apple  (sim 16.68 s, 1 queries)
+results: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed3/edge/results.json
+edge: agent exited with 0
+video: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed3/edge/demo.avi (288 frames, 19 s)
+metrics: 2 steps {'SUCCEEDED': 2} outcomes {'true_success': 2} correct=1.0 path=2.189 m sim=25.72 s recoveries=0 close_calls=0 vlm={'tp': 2, 'fp': 0, 'fn': 0, 'tn': 5, 'precision': 1.0, 'recall': 1.0} landmarks=0 landmark_err=None pose_err=None explored=None map_agree=None  -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_map/seed3/edge/metrics.json

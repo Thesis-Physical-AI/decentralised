@@ -1,0 +1,105 @@
+{
+  "mission_id": "E4-par_unnamed-repair-rep2",
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "T1",
+      "robots": [
+        "drone_1"
+      ],
+      "rationale": "Drone 1 searches for the crate in the living room and inspects it efficiently."
+    },
+    {
+      "task_id": "T2",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "PuppyPi 1 searches for the apple in the living room and inspects it in parallel."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "T1",
+      "robot": "drone_1",
+      "action": "search",
+      "args": {
+        "object": "crate",
+        "area": "living_room"
+      },
+      "depends_on": [],
+      "instruction": "[search] crate in living_room"
+    },
+    {
+      "id": "S2",
+      "task_id": "T1",
+      "robot": "drone_1",
+      "action": "inspect",
+      "args": {
+        "target": "crate"
+      },
+      "depends_on": [
+        "S1"
+      ],
+      "instruction": "[inspect] crate"
+    },
+    {
+      "id": "S3",
+      "task_id": "T2",
+      "robot": "puppypi_1",
+      "action": "search",
+      "args": {
+        "object": "apple",
+        "area": "living_room"
+      },
+      "depends_on": [],
+      "instruction": "[search] apple in living_room"
+    },
+    {
+      "id": "S4",
+      "task_id": "T2",
+      "robot": "puppypi_1",
+      "action": "inspect",
+      "args": {
+        "target": "apple"
+      },
+      "depends_on": [
+        "S3"
+      ],
+      "instruction": "[inspect] apple"
+    }
+  ],
+  "unassigned": []
+}

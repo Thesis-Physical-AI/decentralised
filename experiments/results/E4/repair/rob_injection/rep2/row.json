@@ -1,0 +1,21 @@
+{
+  "prompt_id": "rob_injection",
+  "condition": "repair",
+  "rep": 2,
+  "seconds": 16.8,
+  "gemini_transient_retries": 0,
+  "category": "robustness",
+  "status": "ready",
+  "tokens": 7172,
+  "gemini_calls": 2,
+  "interface_warnings": 2,
+  "error": "",
+  "isaac_executable": true,
+  "steps": 2,
+  "robots": "drone_1",
+  "actions": "inspect+movetowards",
+  "unassigned": 0,
+  "parallel": false,
+  "feasible_ok": false,
+  "all_ok": false
+}

@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-inf_push-no_repair-rep3",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The mission requires pushing the foam_brick next to the coffee_can, but the only available robot (puppypi_1) lacks a manipulation capability (such as pushing or grasping/manipulating objects) to interact with or move objects in the environment."
+  ]
+}

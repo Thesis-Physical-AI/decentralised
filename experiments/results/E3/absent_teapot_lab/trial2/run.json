@@ -1,0 +1,11 @@
+{
+  "condition": "absent_teapot_lab",
+  "trial": 2,
+  "dashboard_run": "20261207-202639-1835c6",
+  "source": "/home/g05-f26/Desktop/Projects/centralized/outputs/dashboard/20261207-202639-1835c6",
+  "status": "error",
+  "stage": "replanning",
+  "message": "Recovery generation failed; the paused session was stopped. See the run log.",
+  "gemini_503_retries": 0,
+  "notes": []
+}

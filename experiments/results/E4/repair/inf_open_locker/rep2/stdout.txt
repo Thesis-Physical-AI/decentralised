@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-inf_open_locker-repair-rep2",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The fleet consists solely of puppypi_1, which has no manipulator (cargo: false, max_payload_kg: 0.2, and actions restricted to movetowards, search, and inspect). There is no robot in the fleet capable of opening containers or manipulating objects to take them out of the locker."
+  ]
+}

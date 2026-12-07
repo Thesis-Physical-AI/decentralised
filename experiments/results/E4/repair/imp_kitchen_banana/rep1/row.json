@@ -1,0 +1,15 @@
+{
+  "prompt_id": "imp_kitchen_banana",
+  "condition": "repair",
+  "rep": 1,
+  "seconds": 4.64,
+  "gemini_transient_retries": 0,
+  "category": "implicit allocation",
+  "status": "needs_attention",
+  "tokens": 2730,
+  "gemini_calls": 1,
+  "interface_warnings": 0,
+  "error": "",
+  "feasible_ok": false,
+  "all_ok": false
+}

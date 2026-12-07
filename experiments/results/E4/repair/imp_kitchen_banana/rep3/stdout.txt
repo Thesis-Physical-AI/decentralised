@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-imp_kitchen_banana-repair-rep3",
+  "status": "needs_clarification",
+  "questions": [
+    "Multiple search attempts and inspections for the banana on the low_table in the kitchen have resulted in OBJECT_NOT_FOUND without a change in the environment or new search vantage point. Could you clarify where the banana is located or provide an alternative search area?"
+  ],
+  "reasons": [
+    "Previous attempts to locate the banana on the low_table have repeatedly failed with OBJECT_NOT_FOUND, and no new unsearched region or changed evidence is available to justify another automatic retry."
+  ]
+}

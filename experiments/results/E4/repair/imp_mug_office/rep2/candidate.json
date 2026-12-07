@@ -1,0 +1,61 @@
+{
+  "mission_id": "E4-imp_mug_office-repair-rep2",
+  "tasks": [
+    {
+      "task_id": "R1_T1",
+      "description": "Search for the marker in the office, using an alternative vantage point or scanning unsearched sub-regions of the office since the initial search attempt failed to locate it.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Search for the marker in the office",
+          "Account for previous search failure by using an alternative vantage point or unsearched area"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "office": {
+        "kind": "room"
+      },
+      "low_desk": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "power_drill": {
+        "kind": "object",
+        "in": "low_desk"
+      },
+      "scissors": {
+        "kind": "object",
+        "in": "low_desk"
+      },
+      "cracker_box": {
+        "kind": "object",
+        "in": "office"
+      },
+      "marker": {
+        "kind": "object",
+        "in": "office"
+      },
+      "foam_brick": {
+        "kind": "object",
+        "in": "office"
+      },
+      "coffee_can": {
+        "kind": "object",
+        "in": "office"
+      },
+      "stapler": {
+        "kind": "object",
+        "in": "office"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "office"
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+ERROR: Model output failed the task contract after bounded repair.
+Gemini response 1 token usage: input=2564, output=94, thinking=unknown, total=2658

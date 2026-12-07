@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-amb_which_room-no_repair-rep1",
+  "status": "needs_clarification",
+  "questions": [
+    "Which room should be searched? The environment contains multiple rooms: kitchen and living_room."
+  ],
+  "reasons": [
+    "The mission specifies 'Search the room.', but the world contains multiple rooms (kitchen, living_room) and the request is ambiguous."
+  ]
+}

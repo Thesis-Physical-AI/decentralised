@@ -1,0 +1,17 @@
+{
+  "condition": "absent_key_drone",
+  "trial": 2,
+  "dashboard_run": "20261207-200842-ec2e73",
+  "source": "/home/g05-f26/Desktop/Projects/centralized/outputs/dashboard/20261207-200842-ec2e73",
+  "status": "stopped",
+  "stage": "clarification",
+  "message": "Mission stopped. No further plan revisions will be activated.",
+  "gemini_503_retries": 0,
+  "notes": [
+    "paused for human clarification > 120 s: stopped by the harness",
+    "paused for human clarification > 120 s: stopped by the harness",
+    "paused for human clarification > 120 s: stopped by the harness",
+    "paused for human clarification > 120 s: stopped by the harness",
+    "paused for human clarification > 120 s: stopped by the harness"
+  ]
+}

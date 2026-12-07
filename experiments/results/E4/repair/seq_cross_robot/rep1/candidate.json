@@ -1,0 +1,66 @@
+{
+  "mission_id": "E4-seq_cross_robot-repair-rep1",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "drone_1 finds the apple in the living_room.",
+      "depends_on": [],
+      "constraints": {
+        "allowed_robots": [
+          "drone_1"
+        ],
+        "requirements": [
+          "drone_1 finds the apple in the living_room"
+        ]
+      }
+    },
+    {
+      "task_id": "T2",
+      "description": "puppypi_1 goes to the apple, only after drone_1 has found the apple.",
+      "depends_on": [
+        "T1"
+      ],
+      "constraints": {
+        "allowed_robots": [
+          "puppypi_1"
+        ],
+        "requirements": [
+          "puppypi_1 goes to the apple only after drone_1 finds it"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  }
+}

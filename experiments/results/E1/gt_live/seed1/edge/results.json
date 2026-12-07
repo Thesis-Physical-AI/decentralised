@@ -1,0 +1,1252 @@
+{
+  "mission_id": "EXP-E1-gt_live-s1",
+  "perceiver": "ground_truth",
+  "approach": "live",
+  "nav": "nav2",
+  "map": "world",
+  "inference_mode": "fixed",
+  "world": "world.json",
+  "oracle_perception": true,
+  "query": "description",
+  "oracle_map": true,
+  "steps": [
+    {
+      "step_id": "S1",
+      "instruction": "[search] apple in living_room",
+      "mission_id": "EXP-E1-gt_live-s1",
+      "plan_revision": 0,
+      "robot_id": "puppypi_1",
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "reason_code": "",
+      "reason": "found apple in living_room after 1 turns (live feed)",
+      "observations": [
+        {
+          "robot_id": "puppypi_1",
+          "kind": "entity_located",
+          "subject": "apple",
+          "value": {
+            "frame": "map",
+            "seen_from": [
+              -0.051,
+              1.503,
+              -3.014
+            ],
+            "landmark": "sighting",
+            "in": "living_room"
+          },
+          "confidence": 1.0,
+          "source": "perception",
+          "mission_id": "EXP-E1-gt_live-s1",
+          "step_id": "S1",
+          "event_id": "598ea1b5-21b1-4805-a89c-8860d3bb6584",
+          "stamp": "2026-12-07T14:47:21.626+00:00"
+        }
+      ],
+      "started_at": "2026-12-07T14:47:15.524+00:00",
+      "ended_at": "2026-12-07T14:47:21.626+00:00",
+      "decision_trace_ref": "",
+      "contract_version": "0.1.0",
+      "sim_seconds": 3.1,
+      "wall_seconds": 6.1,
+      "end_pose": [
+        -0.051,
+        1.503,
+        -3.014
+      ],
+      "perception_queries": [
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 1,
+          "action": "search",
+          "visible": false,
+          "where": "none",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "the target is not in view",
+          "age_s": 0.0,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0,
+          "p": {
+            "visible": 0.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 0.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "search": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 2,
+          "action": "search",
+          "visible": false,
+          "where": "none",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "the target is not in view",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 0.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 0.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "search": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 3,
+          "action": "search",
+          "visible": false,
+          "where": "none",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "the target is not in view",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 0.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 0.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "search": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 4,
+          "action": "search",
+          "visible": false,
+          "where": "none",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "the target is not in view",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 0.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 0.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "search": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 5,
+          "action": "search",
+          "visible": false,
+          "where": "none",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "the target is not in view",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 0.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 0.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "search": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 6,
+          "action": "left",
+          "visible": true,
+          "where": "left",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 39 deg, 1.47 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 1.0,
+            "where_center": 0.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "left": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 7,
+          "action": "left",
+          "visible": true,
+          "where": "left",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 32 deg, 1.46 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 1.0,
+            "where_center": 0.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "left": 1.0
+          }
+        }
+      ],
+      "live_feed": {
+        "frames": 7,
+        "analyses": 7,
+        "robot_seconds": 3.1,
+        "inference_mode": "fixed",
+        "triggers": {
+          "fixed": 7
+        },
+        "submitted": 7,
+        "median_frame_age_s": 0.05,
+        "p95_frame_age_s": 0.05,
+        "p95_event_response_s": 0.05,
+        "frame_hz": 2.26,
+        "analysis_hz": 2.26,
+        "median_latency_s": 0.0,
+        "late": 0
+      }
+    },
+    {
+      "step_id": "S2",
+      "instruction": "[inspect] apple",
+      "mission_id": "EXP-E1-gt_live-s1",
+      "plan_revision": 0,
+      "robot_id": "puppypi_1",
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "reason_code": "",
+      "reason": "inspected apple (live selector, 22 decisions)",
+      "observations": [
+        {
+          "robot_id": "puppypi_1",
+          "kind": "entity_located",
+          "subject": "apple",
+          "value": {
+            "frame": "map",
+            "seen_from": [
+              -0.833,
+              1.007,
+              -2.478
+            ],
+            "landmark": "arrival",
+            "pose": [
+              -1.227,
+              0.699
+            ]
+          },
+          "confidence": 1.0,
+          "source": "perception",
+          "mission_id": "EXP-E1-gt_live-s1",
+          "step_id": "S2",
+          "event_id": "e30faaa3-a993-43b4-b02f-f6e01c31431a",
+          "stamp": "2026-12-07T14:47:45.617+00:00"
+        }
+      ],
+      "started_at": "2026-12-07T14:47:21.627+00:00",
+      "ended_at": "2026-12-07T14:47:45.618+00:00",
+      "decision_trace_ref": "",
+      "contract_version": "0.1.0",
+      "sim_seconds": 11.6,
+      "wall_seconds": 23.99,
+      "end_pose": [
+        -0.833,
+        1.007,
+        -2.478
+      ],
+      "perception_queries": [
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 1,
+          "action": "left",
+          "visible": true,
+          "where": "left",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 32 deg, 1.46 m away",
+          "age_s": 0.0,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 1.0,
+            "where_center": 0.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "left": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 2,
+          "action": "left",
+          "visible": true,
+          "where": "left",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 28 deg, 1.42 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 1.0,
+            "where_center": 0.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "left": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 3,
+          "action": "left",
+          "visible": true,
+          "where": "left",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 22 deg, 1.39 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 1.0,
+            "where_center": 0.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "left": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 4,
+          "action": "left",
+          "visible": true,
+          "where": "left",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 18 deg, 1.36 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 1.0,
+            "where_center": 0.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "left": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 5,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 12 deg, 1.32 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 6,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 6 deg, 1.29 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 7,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 5 deg, 1.25 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 8,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 6 deg, 1.19 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 9,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 7 deg, 1.14 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 10,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 8 deg, 1.09 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 11,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 10 deg, 1.04 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 12,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 11 deg, 0.99 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 13,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 11 deg, 0.94 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 14,
+          "action": "left",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 13 deg, 0.89 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "left": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 15,
+          "action": "left",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 13 deg, 0.85 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "left": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 16,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 8 deg, 0.82 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 17,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 3 deg, 0.78 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 18,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 5 deg, 0.73 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 19,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 7 deg, 0.68 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 20,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 7 deg, 0.64 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 21,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 8 deg, 0.61 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 22,
+          "action": "forward",
+          "visible": true,
+          "where": "center",
+          "near": false,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 7 deg, 0.57 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 0.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "forward": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 23,
+          "action": "arrived",
+          "visible": true,
+          "where": "center",
+          "near": true,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 8 deg, 0.53 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 1.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "arrived": 1.0
+          }
+        },
+        {
+          "question": "analyze",
+          "entity": "apple",
+          "phrase": "a red ball",
+          "confidence": 1.0,
+          "source": "perception",
+          "latency_s": 0.0,
+          "detail": "",
+          "frame_id": 24,
+          "action": "arrived",
+          "visible": true,
+          "where": "center",
+          "near": true,
+          "blocked": false,
+          "scene": "(ground truth: no scene description)",
+          "objects": "(ground truth: only the target is checked)",
+          "target": "target at bearing 8 deg, 0.53 m away",
+          "age_s": 0.05,
+          "late_s": 0.0,
+          "trigger": "fixed",
+          "event_response_s": 0.05,
+          "p": {
+            "visible": 1.0,
+            "near": 1.0,
+            "blocked": 0.0,
+            "where_left": 0.0,
+            "where_center": 1.0,
+            "where_right": 0.0
+          },
+          "scores": {
+            "arrived": 1.0
+          }
+        }
+      ],
+      "live_feed": {
+        "frames": 24,
+        "analyses": 24,
+        "robot_seconds": 11.6,
+        "inference_mode": "fixed",
+        "triggers": {
+          "fixed": 24
+        },
+        "submitted": 24,
+        "median_frame_age_s": 0.05,
+        "p95_frame_age_s": 0.05,
+        "p95_event_response_s": 0.05,
+        "frame_hz": 2.07,
+        "analysis_hz": 2.07,
+        "median_latency_s": 0.0,
+        "late": 0
+      }
+    }
+  ],
+  "execution": {
+    "mission_id": "EXP-E1-gt_live-s1",
+    "plan_revision": 0,
+    "status": "SUCCEEDED",
+    "steps": [
+      {
+        "mission_id": "EXP-E1-gt_live-s1",
+        "plan_revision": 0,
+        "step_id": "S1",
+        "robot_id": "puppypi_1",
+        "attempt": 1,
+        "status": "SUCCEEDED",
+        "reason_code": "",
+        "reason": "found apple in living_room after 1 turns (live feed)",
+        "observations": [
+          {
+            "robot_id": "puppypi_1",
+            "kind": "entity_located",
+            "subject": "apple",
+            "value": {
+              "frame": "map",
+              "seen_from": [
+                -0.051,
+                1.503,
+                -3.014
+              ],
+              "landmark": "sighting",
+              "in": "living_room"
+            },
+            "confidence": 1.0,
+            "source": "perception",
+            "mission_id": "EXP-E1-gt_live-s1",
+            "step_id": "S1",
+            "event_id": "598ea1b5-21b1-4805-a89c-8860d3bb6584",
+            "stamp": "2026-12-07T14:47:21.626+00:00"
+          }
+        ],
+        "started_at": "2026-12-07T14:47:15.524+00:00",
+        "ended_at": "2026-12-07T14:47:21.626+00:00",
+        "decision_trace_ref": "",
+        "contract_version": "0.1.0"
+      },
+      {
+        "mission_id": "EXP-E1-gt_live-s1",
+        "plan_revision": 0,
+        "step_id": "S2",
+        "robot_id": "puppypi_1",
+        "attempt": 1,
+        "status": "SUCCEEDED",
+        "reason_code": "",
+        "reason": "inspected apple (live selector, 22 decisions)",
+        "observations": [
+          {
+            "robot_id": "puppypi_1",
+            "kind": "entity_located",
+            "subject": "apple",
+            "value": {
+              "frame": "map",
+              "seen_from": [
+                -0.833,
+                1.007,
+                -2.478
+              ],
+              "landmark": "arrival",
+              "pose": [
+                -1.227,
+                0.699
+              ]
+            },
+            "confidence": 1.0,
+            "source": "perception",
+            "mission_id": "EXP-E1-gt_live-s1",
+            "step_id": "S2",
+            "event_id": "e30faaa3-a993-43b4-b02f-f6e01c31431a",
+            "stamp": "2026-12-07T14:47:45.617+00:00"
+          }
+        ],
+        "started_at": "2026-12-07T14:47:21.627+00:00",
+        "ended_at": "2026-12-07T14:47:45.618+00:00",
+        "decision_trace_ref": "",
+        "contract_version": "0.1.0"
+      }
+    ]
+  }
+}

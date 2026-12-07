@@ -1,0 +1,529 @@
+{
+  "robot": {
+    "id": "puppypi_1",
+    "start": [
+      -4.1,
+      -1.6,
+      180
+    ]
+  },
+  "room": {
+    "size": [
+      12,
+      6
+    ],
+    "wall_height": 1.6,
+    "wall_color": [
+      0.78,
+      0.8,
+      0.82
+    ],
+    "interior_walls": [
+      {
+        "center": [
+          -2,
+          -2.6
+        ],
+        "size": [
+          0.12,
+          0.8
+        ]
+      },
+      {
+        "center": [
+          -2,
+          0
+        ],
+        "size": [
+          0.12,
+          2.0
+        ]
+      },
+      {
+        "center": [
+          -2,
+          2.6
+        ],
+        "size": [
+          0.12,
+          0.8
+        ]
+      },
+      {
+        "center": [
+          2,
+          -2.6
+        ],
+        "size": [
+          0.12,
+          0.8
+        ]
+      },
+      {
+        "center": [
+          2,
+          0
+        ],
+        "size": [
+          0.12,
+          2.0
+        ]
+      },
+      {
+        "center": [
+          2,
+          2.6
+        ],
+        "size": [
+          0.12,
+          0.8
+        ]
+      }
+    ]
+  },
+  "entities": {
+    "kitchen": {
+      "kind": "room",
+      "description": "a room",
+      "approach": [
+        -4,
+        0,
+        0
+      ]
+    },
+    "hall": {
+      "kind": "room",
+      "description": "a room",
+      "approach": [
+        0,
+        0,
+        0
+      ]
+    },
+    "office": {
+      "kind": "room",
+      "description": "a room",
+      "approach": [
+        4,
+        0,
+        0
+      ]
+    },
+    "kitchen_counter": {
+      "kind": "surface",
+      "in": "kitchen",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.7,
+          1.5,
+          0.55
+        ],
+        "color": [
+          0.55,
+          0.38,
+          0.22
+        ]
+      },
+      "description": "a brown kitchen counter",
+      "position": [
+        -5.4,
+        0.45,
+        0.275
+      ],
+      "approach": [
+        -4.65,
+        0.45,
+        180
+      ]
+    },
+    "table": {
+      "kind": "surface",
+      "in": "kitchen",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.7,
+          0.12
+        ],
+        "color": [
+          0.55,
+          0.38,
+          0.22
+        ]
+      },
+      "description": "a low brown table",
+      "position": [
+        -4.9,
+        -1.6,
+        0.06
+      ],
+      "approach": [
+        -4.2,
+        -1.6,
+        180
+      ]
+    },
+    "kitchen_column": {
+      "kind": "surface",
+      "in": "kitchen",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.35,
+          0.45,
+          1.3
+        ],
+        "color": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "description": "a grey rectangular column",
+      "position": [
+        -3.0,
+        0.35,
+        0.65
+      ],
+      "approach": [
+        -3.65,
+        0.35,
+        0
+      ]
+    },
+    "north_cabinet": {
+      "kind": "surface",
+      "in": "kitchen",
+      "shape": {
+        "type": "box",
+        "size": [
+          1.4,
+          0.4,
+          0.65
+        ],
+        "color": [
+          0.3,
+          0.45,
+          0.5
+        ]
+      },
+      "description": "a blue kitchen cabinet",
+      "position": [
+        -4.1,
+        2.55,
+        0.325
+      ],
+      "approach": [
+        -4.1,
+        1.9,
+        90
+      ]
+    },
+    "hall_shelf": {
+      "kind": "surface",
+      "in": "hall",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.45,
+          1.2,
+          0.8
+        ],
+        "color": [
+          0.25,
+          0.25,
+          0.3
+        ]
+      },
+      "description": "a dark rectangular shelf",
+      "position": [
+        -0.8,
+        0.2,
+        0.4
+      ],
+      "approach": [
+        -0.05,
+        0.2,
+        180
+      ]
+    },
+    "hall_crate": {
+      "kind": "surface",
+      "in": "hall",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.4
+        ],
+        "color": [
+          0.1,
+          0.25,
+          0.8
+        ]
+      },
+      "description": "a blue crate",
+      "position": [
+        0.85,
+        0.65,
+        0.2
+      ],
+      "approach": [
+        0.85,
+        -0.1,
+        90
+      ]
+    },
+    "hall_low_block": {
+      "kind": "surface",
+      "in": "hall",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.65,
+          0.35,
+          0.18
+        ],
+        "color": [
+          0.75,
+          0.4,
+          0.12
+        ]
+      },
+      "description": "an orange low block",
+      "position": [
+        0.4,
+        -2.45,
+        0.09
+      ],
+      "approach": [
+        0.4,
+        -1.8,
+        -90
+      ]
+    },
+    "hall_column": {
+      "kind": "surface",
+      "in": "hall",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.3,
+          0.3,
+          1.2
+        ],
+        "color": [
+          0.65,
+          0.65,
+          0.65
+        ]
+      },
+      "description": "a grey column",
+      "position": [
+        -0.65,
+        2.35,
+        0.6
+      ],
+      "approach": [
+        -0.65,
+        1.7,
+        90
+      ]
+    },
+    "office_desk": {
+      "kind": "surface",
+      "in": "office",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.6,
+          0.8,
+          0.12
+        ],
+        "color": [
+          0.3,
+          0.22,
+          0.16
+        ]
+      },
+      "description": "a low brown desk",
+      "position": [
+        4.85,
+        1.6,
+        0.06
+      ],
+      "approach": [
+        4.1,
+        1.6,
+        0
+      ]
+    },
+    "office_divider": {
+      "kind": "surface",
+      "in": "office",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.35,
+          1.2,
+          0.65
+        ],
+        "color": [
+          0.4,
+          0.45,
+          0.55
+        ]
+      },
+      "description": "a blue grey partition",
+      "position": [
+        3.35,
+        -0.25,
+        0.325
+      ],
+      "approach": [
+        4.0,
+        -0.25,
+        180
+      ]
+    },
+    "office_cabinet": {
+      "kind": "surface",
+      "in": "office",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.45,
+          1.0,
+          0.85
+        ],
+        "color": [
+          0.5,
+          0.35,
+          0.25
+        ]
+      },
+      "description": "a brown cabinet",
+      "position": [
+        5.45,
+        -1.65,
+        0.425
+      ],
+      "approach": [
+        4.75,
+        -1.65,
+        0
+      ]
+    },
+    "office_low_box": {
+      "kind": "surface",
+      "in": "office",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.65,
+          0.35,
+          0.25
+        ],
+        "color": [
+          0.4,
+          0.6,
+          0.35
+        ]
+      },
+      "description": "a green low box",
+      "position": [
+        4.25,
+        -2.5,
+        0.125
+      ],
+      "approach": [
+        4.25,
+        -1.85,
+        -90
+      ]
+    },
+    "banana": {
+      "kind": "object",
+      "in": "table",
+      "shape": {
+        "type": "asset",
+        "usd": "Props/YCB/Axis_Aligned/011_banana.usd",
+        "yaw": 0
+      },
+      "description": "banana",
+      "position": [
+        -4.9,
+        -1.6,
+        0.12
+      ],
+      "approach": [
+        -4.2,
+        -1.6,
+        180
+      ]
+    },
+    "mug": {
+      "kind": "object",
+      "in": "office_desk",
+      "shape": {
+        "type": "asset",
+        "usd": "Props/YCB/Axis_Aligned/025_mug.usd",
+        "yaw": 0
+      },
+      "description": "mug",
+      "position": [
+        4.85,
+        1.6,
+        0.12
+      ],
+      "approach": [
+        4.1,
+        1.6,
+        0
+      ]
+    },
+    "mustard_bottle": {
+      "kind": "object",
+      "in": "hall",
+      "shape": {
+        "type": "asset",
+        "usd": "Props/YCB/Axis_Aligned/006_mustard_bottle.usd",
+        "yaw": 0
+      },
+      "description": "mustard bottle",
+      "position": [
+        0.55,
+        2.2,
+        0.0
+      ],
+      "approach": [
+        0.55,
+        1.55,
+        90
+      ]
+    },
+    "teapot": {
+      "kind": "object",
+      "in": "office",
+      "shape": {
+        "type": "sphere",
+        "radius": 0.05,
+        "color": [
+          1.0,
+          0.5,
+          0.0
+        ]
+      },
+      "description": "teapot",
+      "position": [
+        5.2,
+        2.4,
+        0.05
+      ],
+      "present_in_sim": false
+    }
+  }
+}

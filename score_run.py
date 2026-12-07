@@ -13,6 +13,7 @@ import math
 import sys
 from pathlib import Path
 
+from puppy_agent.drone_metrics import score_drone
 from puppy_agent.metrics import score
 
 RECOVERY_NODES = {"Spin", "Wait", "BackUp", "DriveOnHeading", "ClearLocalCostmap-Subtree",
@@ -81,6 +82,41 @@ def read_bag(path, namespace):
     return sorted(track), sorted(scans), sorted(safety), sorted(recoveries), estimates, grid
 
 
+def read_drone_bag(path, robot_id="drone_1"):
+    """The drone's true 3-D track [(t, x, y, z, yaw)] and safety text from the bag (its odom is sim state)."""
+    import rosbag2_py
+    from rclpy.serialization import deserialize_message
+    from rosidl_runtime_py.utilities import get_message
+
+    reader = rosbag2_py.SequentialReader()
+    reader.open(rosbag2_py.StorageOptions(uri=str(path)), rosbag2_py.ConverterOptions("", ""))
+    types = {t.name: t.type for t in reader.get_all_topics_and_types()}
+    topics = {f"/{robot_id}/odom": "odom", f"/{robot_id}/safety": "safety"}
+    wanted = [t for t in topics if t in types]
+    if not wanted:
+        return [], []
+    reader.set_filter(rosbag2_py.StorageFilter(topics=wanted))
+    msg_types = {t: get_message(types[t]) for t in wanted}
+    track, safety = [], []
+    while reader.has_next():
+        topic, data, recorded_ns = reader.read_next()
+        msg = deserialize_message(data, msg_types[topic])
+        if topics[topic] == "odom":
+            p, q = msg.pose.pose.position, msg.pose.pose.orientation
+            t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+            track.append((t, p.x, p.y, p.z, yaw_of(q)))
+        else:
+            safety.append((recorded_ns * 1e-9, msg.data))
+    return sorted(track), sorted(safety)
+
+
+def makespan(events):
+    """Mission makespan over every robot: first step_start to last step_end (sim s), or None."""
+    starts = [e["sim_t"] for e in events if e["event"] == "step_start"]
+    ends = [e["sim_t"] for e in events if e["event"] == "step_end"]
+    return round(max(ends) - min(starts), 2) if starts and ends else None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--run", required=True, help="run folder (events.jsonl, results.json, bag/)")
@@ -89,7 +125,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     run = Path(args.run)
     world = json.loads(Path(args.world).read_text(encoding="utf-8"))
-    events = [json.loads(line) for line in (run / "events.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    all_events = [json.loads(line) for line in (run / "events.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    events = all_events
     # Peer robots (e.g. the drone) tag their events; their steps are not scored against this robot's track.
     events = [e for e in events if e.get("robot_id", args.namespace) == args.namespace]
     meta = {"world_file": str(args.world)}
@@ -109,6 +146,20 @@ def main(argv=None):
     meta["truth"] = bool(track)
     metrics = score(world, events, track, scans, safety, recoveries, meta=meta, estimates=estimates,
                     final_map=final_map if meta.get("map") == "slam" else None)
+    metrics["mission"]["makespan_s"] = makespan(all_events)
+    if any(e.get("robot_id") == "drone_1" for e in all_events):
+        drone_track, drone_safety = [], []
+        if (run / "bag").is_dir():
+            try:
+                drone_track, drone_safety = read_drone_bag(run / "bag")
+            except (ImportError, RuntimeError) as error:
+                print(f"score: drone track unavailable ({error})", file=sys.stderr)
+        drone = score_drone(world, all_events, drone_track, drone_safety)
+        if drone is not None:
+            metrics["peers"] = {"drone_1": drone}
+            d = drone["mission"]
+            print(f"metrics: drone_1 {d['steps']} steps outcomes {d['outcomes']} correct={d['correct_outcome_rate']} "
+                  f"path={d['path_length_m']} m vlm={d['visible_vs_truth']}")
     (run / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     m = metrics["mission"]
     print(f"metrics: {m['steps']} steps {m['statuses']} outcomes {m['outcomes']} correct={m['correct_outcome_rate']} "

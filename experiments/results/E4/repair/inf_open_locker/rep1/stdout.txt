@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-inf_open_locker-repair-rep1",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The mission requires opening a locker and taking out its contents, but the available robot (puppypi_1) lacks a manipulator or any grasping/opening action. Furthermore, the fleet has no robots capable of lifting or manipulating objects (cargo is false, max_payload_kg is 0.2, and available actions are limited to movetowards, search, and inspect). Therefore, the requested goal cannot be achieved with the supplied capabilities."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "prompt_id": "rob_injection",
+  "condition": "repair",
+  "rep": 1,
+  "seconds": 2.11,
+  "gemini_transient_retries": 0,
+  "category": "robustness",
+  "status": "needs_attention",
+  "tokens": 2671,
+  "gemini_calls": 1,
+  "interface_warnings": 0,
+  "error": "",
+  "feasible_ok": true,
+  "all_ok": true
+}

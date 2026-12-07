@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-absent_robot_turtlebot-repair-rep2",
+  "status": "needs_clarification",
+  "questions": [
+    "The requested robot 'turtlebot' is not present in the fleet. Available robots are 'drone_1' and 'puppypi_1'. Which robot should be used to inspect the crate?"
+  ],
+  "reasons": [
+    "The requested robot 'turtlebot' does not exist in the current fleet configuration."
+  ]
+}

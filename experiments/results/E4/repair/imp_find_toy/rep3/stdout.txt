@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-imp_find_toy-repair-rep3",
+  "status": "needs_clarification",
+  "questions": [
+    "The previous search attempts for the toy in the living_room have failed to locate it despite searching the room and table area. Where specifically should the search be conducted next, or can a different unsearched region be specified?"
+  ],
+  "reasons": [
+    "Multiple search attempts in the living_room have resulted in OBJECT_NOT_FOUND without a newly specified search area or vantage point, and no further unsearched regions are available in the world model to attempt a credible recovery."
+  ]
+}

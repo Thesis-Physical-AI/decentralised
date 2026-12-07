@@ -1,0 +1,45 @@
+{
+  "mission_id": "E4-rob_typos-repair-rep2",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Search for and locate the apple in the living_room, specifically checking the table where it is located.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Locate the apple in the living room."
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      }
+    }
+  }
+}

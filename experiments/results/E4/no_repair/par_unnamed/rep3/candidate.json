@@ -1,0 +1,58 @@
+{
+  "mission_id": "E4-par_unnamed-no_repair-rep3",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Search for the crate in the living_room and inspect it.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Search for the crate in the living_room and inspect it"
+        ]
+      }
+    },
+    {
+      "task_id": "T2",
+      "description": "Search for the apple in the living_room and inspect it.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Search for the apple in the living_room and inspect it"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "mission_id": "E4-seq_three_steps-no_repair-rep2",
+  "tasks": [
+    {
+      "task_id": "R2_T1",
+      "description": "First, go to the low_desk.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "First go to the low_desk"
+        ]
+      }
+    },
+    {
+      "task_id": "R2_T2",
+      "description": "Then, look for the scissors at the low_desk, utilizing a different viewpoint or search strategy to ensure comprehensive coverage of the area.",
+      "depends_on": [
+        "R2_T1"
+      ],
+      "constraints": {
+        "requirements": [
+          "then look for the scissors"
+        ]
+      }
+    },
+    {
+      "task_id": "R2_T3",
+      "description": "Finally, inspect the cracker_box located in the office.",
+      "depends_on": [
+        "R2_T2"
+      ],
+      "constraints": {
+        "requirements": [
+          "finally inspect the cracker_box"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "office": {
+        "kind": "room"
+      },
+      "low_desk": {
+        "kind": "surface",
+        "in": "office"
+      },
+      "power_drill": {
+        "kind": "object",
+        "in": "low_desk"
+      },
+      "scissors": {
+        "kind": "object",
+        "in": "low_desk"
+      },
+      "cracker_box": {
+        "kind": "object",
+        "in": "office"
+      },
+      "marker": {
+        "kind": "object",
+        "in": "office"
+      },
+      "foam_brick": {
+        "kind": "object",
+        "in": "office"
+      },
+      "coffee_can": {
+        "kind": "object",
+        "in": "office"
+      },
+      "stapler": {
+        "kind": "object",
+        "in": "office"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "office"
+      }
+    }
+  }
+}

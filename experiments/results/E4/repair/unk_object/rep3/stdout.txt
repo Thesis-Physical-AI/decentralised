@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-unk_object-repair-rep3",
+  "status": "needs_clarification",
+  "questions": [
+    "Is the cat located in living_room, or should a broader search area be specified?"
+  ],
+  "reasons": [
+    "The cat is not present in the world entities for living_room or any other location in the current world state, making the search target ambiguous or non-existent."
+  ]
+}

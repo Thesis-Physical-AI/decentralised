@@ -1,0 +1,63 @@
+{
+  "mission_id": "E4-imp_kitchen_banana-no_repair-rep1",
+  "tasks": [
+    {
+      "task_id": "R1_T1",
+      "description": "Inspect the banana located on the low_table in the kitchen using alternative vantage points or an updated sensor check to complete checking on the banana.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Check on the banana on the low table"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "kitchen": {
+        "kind": "room"
+      },
+      "low_table": {
+        "kind": "surface",
+        "in": "kitchen"
+      },
+      "banana": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "bowl": {
+        "kind": "object",
+        "in": "low_table"
+      },
+      "mug": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "mustard_bottle": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "tomato_soup_can": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "pitcher": {
+        "kind": "object",
+        "in": "kitchen"
+      },
+      "teapot": {
+        "kind": "object",
+        "in": "kitchen"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "kitchen"
+      },
+      "drone_1": {
+        "at": "kitchen"
+      }
+    }
+  }
+}

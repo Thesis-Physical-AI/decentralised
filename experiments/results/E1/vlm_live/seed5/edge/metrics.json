@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "world_file": "/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E1/vlm_live/seed5/world.json",
+    "mission_id": "EXP-E1-vlm_live-s5",
+    "perceiver": "vlm",
+    "approach": "live",
+    "nav": "nav2",
+    "map": "world",
+    "world": "world.json",
+    "oracle_perception": false,
+    "oracle_map": true,
+    "query": "description",
+    "truth": true
+  },
+  "mission": {
+    "steps": 2,
+    "revisions": 1,
+    "statuses": {
+      "SUCCEEDED": 2
+    },
+    "outcomes": {
+      "true_success": 2
+    },
+    "correct_outcome_rate": 1.0,
+    "sim_s": 85.36,
+    "wall_s": 231.73,
+    "path_length_m": 3.278,
+    "nav_goals": 59,
+    "nav2_recoveries": 11,
+    "close_calls": 0,
+    "safety_events": 0,
+    "min_scan_range_m": 0.994,
+    "perception_queries": 170,
+    "latency_median_s": 0.526,
+    "latency_p95_s": 0.734,
+    "visible_vs_truth": {
+      "tp": 106,
+      "fp": 18,
+      "fn": 12,
+      "tn": 34,
+      "precision": 0.855,
+      "recall": 0.898
+    },
+    "landmarks": 1,
+    "revisits": 1,
+    "landmark_error_mean_m": 0.195,
+    "makespan_s": 85.36
+  },
+  "steps": [
+    {
+      "revision": 0,
+      "step_id": "S1",
+      "action": "search",
+      "target": "apple",
+      "status": "SUCCEEDED",
+      "reason_code": "",
+      "outcome": "true_success",
+      "target_present": true,
+      "sim_s": 11.18,
+      "wall_s": 29.57,
+      "navigation": {
+        "path_length_m": 0.437,
+        "goals": 0,
+        "spins": 0,
+        "back_ups": 0,
+        "rejected_decisions": 0,
+        "nav2_recoveries": 0,
+        "min_scan_range_m": 1.23,
+        "close_calls": 0,
+        "safety_events": 0,
+        "end_target_distance_m": 1.167,
+        "end_target_in_view": true,
+        "approach_error_m": null
+      },
+      "perception": {
+        "queries": 22,
+        "latency_median_s": 0.519,
+        "latency_p95_s": 0.754,
+        "late_frames": 0,
+        "analysis_hz": 1.97,
+        "visible_vs_truth": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 2,
+          "tn": 9,
+          "precision": 1.0,
+          "recall": 0.846
+        }
+      }
+    },
+    {
+      "revision": 0,
+      "step_id": "S2",
+      "action": "inspect",
+      "target": "apple",
+      "status": "SUCCEEDED",
+      "reason_code": "",
+      "outcome": "true_success",
+      "target_present": true,
+      "sim_s": 74.18,
+      "wall_s": 202.16,
+      "navigation": {
+        "path_length_m": 2.841,
+        "goals": 59,
+        "spins": 35,
+        "back_ups": 1,
+        "rejected_decisions": 36,
+        "nav2_recoveries": 11,
+        "min_scan_range_m": 0.994,
+        "close_calls": 0,
+        "safety_events": 0,
+        "end_target_distance_m": 0.342,
+        "end_target_in_view": true,
+        "approach_error_m": null
+      },
+      "perception": {
+        "queries": 148,
+        "latency_median_s": 0.526,
+        "latency_p95_s": 0.733,
+        "late_frames": 0,
+        "analysis_hz": 2.0,
+        "visible_vs_truth": {
+          "tp": 95,
+          "fp": 18,
+          "fn": 10,
+          "tn": 25,
+          "precision": 0.841,
+          "recall": 0.905
+        }
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "entity": "apple",
+      "kind": "arrival",
+      "plan_revision": 0,
+      "error_m": 0.195
+    }
+  ],
+  "notes": [
+    "visibility truth ignores occlusion (field of view and range only)",
+    "scores read simulator truth; the agent never does"
+  ]
+}

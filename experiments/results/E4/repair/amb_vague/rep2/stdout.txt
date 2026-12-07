@@ -1,0 +1,11 @@
+{
+  "mission_id": "E4-amb_vague-repair-rep2",
+  "status": "needs_clarification",
+  "questions": [
+    "What specific object or location does 'it' refer to?",
+    "Where is the target located?"
+  ],
+  "reasons": [
+    "The mission instruction 'Go over there and check it.' contains ambiguous pronouns ('there', 'it') with no specified target object or location in the world."
+  ]
+}

@@ -1,0 +1,9 @@
+# Raw recordings stay on disk only (too large for git): rosbags, videos, frames
+results/**/bag/
+results/**/bag_slim/
+results/**/*.mcap
+results/**/*.mp4
+results/**/*.avi
+results/**/video_frames/
+results/**/slim.yaml
+__pycache__/

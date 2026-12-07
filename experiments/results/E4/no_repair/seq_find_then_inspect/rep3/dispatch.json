@@ -1,0 +1,84 @@
+{
+  "mission_id": "E4-seq_find_then_inspect-no_repair-rep3",
+  "world": {
+    "entities": {
+      "lounge": {
+        "kind": "room"
+      },
+      "bed": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "laptop": {
+        "kind": "object",
+        "in": "bed"
+      },
+      "television": {
+        "kind": "surface",
+        "in": "lounge"
+      },
+      "remote": {
+        "kind": "object",
+        "in": "television"
+      },
+      "locker": {
+        "kind": "container",
+        "in": "lounge"
+      },
+      "key": {
+        "kind": "object",
+        "in": "lounge"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "lounge"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "task_id": "T1",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "puppypi_1 is the only available robot and is already in the lounge to search for the laptop."
+    },
+    {
+      "task_id": "T2",
+      "robots": [
+        "puppypi_1"
+      ],
+      "rationale": "puppypi_1 is the only available robot to inspect the locker after the laptop is found."
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "task_id": "T1",
+      "robot": "puppypi_1",
+      "action": "search",
+      "args": {
+        "object": "laptop",
+        "area": "bed"
+      },
+      "depends_on": [],
+      "instruction": "[search] laptop in bed"
+    },
+    {
+      "id": "S2",
+      "task_id": "T2",
+      "robot": "puppypi_1",
+      "action": "inspect",
+      "args": {
+        "target": "locker"
+      },
+      "depends_on": [
+        "S1"
+      ],
+      "instruction": "[inspect] locker"
+    }
+  ],
+  "unassigned": []
+}

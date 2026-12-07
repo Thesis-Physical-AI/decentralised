@@ -1,0 +1,181 @@
+category,condition,prompt_id,rep,actions,actions_ok,all_ok,error,feasible_ok,gemini_calls,gemini_transient_retries,interface_warnings,isaac_executable,parallel,parallel_ok,robots,robots_ok,seconds,status,steps,tokens,unassigned
+explicit robot,repair,exp_puppy_search,1,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,2.38,ready,1,7193,0
+explicit robot,no_repair,exp_puppy_search,1,search,True,True,,True,2,0,1,True,False,True,puppypi_1,True,7.57,ready,1,7195,0
+explicit robot,repair,exp_puppy_search,2,search,True,True,,True,2,0,0,True,False,True,puppypi_1,True,8.41,ready,1,7127,0
+explicit robot,no_repair,exp_puppy_search,2,search,True,True,,True,2,1,1,True,False,True,puppypi_1,True,4.6,ready,1,7193,0
+explicit robot,repair,exp_puppy_search,3,search,True,True,,True,2,1,0,True,False,True,puppypi_1,True,13.28,ready,1,7151,0
+explicit robot,no_repair,exp_puppy_search,3,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,20.65,ready,1,7148,0
+explicit robot,repair,exp_drone_inspect,1,inspect+movetowards,True,True,,True,2,0,0,True,False,True,drone_1,True,6.15,ready,2,7169,0
+explicit robot,no_repair,exp_drone_inspect,1,inspect,True,True,,True,2,0,2,True,False,True,drone_1,True,2.18,ready,1,7157,0
+explicit robot,repair,exp_drone_inspect,2,inspect+movetowards,True,True,,True,2,0,1,True,False,True,drone_1,True,3.34,ready,2,7291,0
+explicit robot,no_repair,exp_drone_inspect,2,,,False,,False,1,0,0,,,,,,2.07,needs_attention,,2682,
+explicit robot,repair,exp_drone_inspect,3,inspect+movetowards,True,True,,True,2,0,1,True,False,True,drone_1,True,5.29,ready,2,7305,0
+explicit robot,no_repair,exp_drone_inspect,3,inspect+movetowards,True,True,,True,2,0,1,True,False,True,drone_1,True,2.53,ready,2,7227,0
+explicit robot,repair,exp_puppy_goto,1,movetowards,True,True,,True,2,0,2,True,False,True,puppypi_1,True,2.7,ready,1,6815,0
+explicit robot,no_repair,exp_puppy_goto,1,movetowards,True,True,,True,2,0,2,True,False,True,puppypi_1,True,2.28,ready,1,6762,0
+explicit robot,repair,exp_puppy_goto,2,movetowards,True,True,,True,2,0,2,True,False,True,puppypi_1,True,3.57,ready,1,6791,0
+explicit robot,no_repair,exp_puppy_goto,2,movetowards,True,True,,True,2,1,1,True,False,True,puppypi_1,True,2.35,ready,1,6739,0
+explicit robot,repair,exp_puppy_goto,3,movetowards,True,True,,True,2,0,1,True,False,True,puppypi_1,True,6.07,ready,1,6809,0
+explicit robot,no_repair,exp_puppy_goto,3,movetowards,True,True,,True,2,0,2,True,False,True,puppypi_1,True,2.33,ready,1,6823,0
+explicit robot,repair,exp_drone_tv,1,inspect+movetowards,True,True,,True,2,0,0,True,False,True,drone_1,True,3.06,ready,2,7214,0
+explicit robot,no_repair,exp_drone_tv,1,inspect+movetowards,True,True,,True,2,0,1,True,False,True,drone_1,True,8.32,ready,2,7263,0
+explicit robot,repair,exp_drone_tv,2,inspect+movetowards,True,True,,True,2,0,1,True,False,True,drone_1,True,2.54,ready,2,7263,0
+explicit robot,no_repair,exp_drone_tv,2,inspect+movetowards,True,True,,True,2,0,2,True,False,True,drone_1,True,4.47,ready,2,7299,0
+explicit robot,repair,exp_drone_tv,3,inspect,True,True,,True,2,0,0,True,False,True,drone_1,True,7.24,ready,1,7163,0
+explicit robot,no_repair,exp_drone_tv,3,,,False,,False,2,0,0,,,,,,6.62,invalid_or_error,,7335,
+implicit allocation,repair,imp_find_toy,1,search,True,True,,True,2,0,2,True,False,,drone_1,,2.6,ready,1,7186,0
+implicit allocation,no_repair,imp_find_toy,1,search,True,True,,True,2,0,1,True,False,,drone_1,,1.97,ready,1,7102,0
+implicit allocation,repair,imp_find_toy,2,search,True,True,,True,2,0,2,True,False,,drone_1,,3.19,ready,1,7214,0
+implicit allocation,no_repair,imp_find_toy,2,search,True,True,,True,2,0,2,True,False,,drone_1,,6.96,ready,1,7188,0
+implicit allocation,repair,imp_find_toy,3,,,False,,False,1,0,0,,,,,,2.25,needs_attention,,2676,
+implicit allocation,no_repair,imp_find_toy,3,,,False,Model output failed the task contract after bounded repair.,False,1,0,0,,,,,,2.01,invalid_or_error,,2658,
+implicit allocation,repair,imp_inspect_bed,1,inspect,True,True,,True,2,0,2,True,False,True,puppypi_1,True,2.4,ready,1,6841,0
+implicit allocation,no_repair,imp_inspect_bed,1,inspect,True,True,,True,2,0,2,True,False,True,puppypi_1,True,8.32,ready,1,6800,0
+implicit allocation,repair,imp_inspect_bed,2,inspect,True,True,,True,2,0,2,True,False,True,puppypi_1,True,5.11,ready,1,6747,0
+implicit allocation,no_repair,imp_inspect_bed,2,inspect+movetowards,True,True,,True,2,0,2,True,False,True,puppypi_1,True,7.91,ready,2,6912,0
+implicit allocation,repair,imp_inspect_bed,3,inspect,True,True,,True,3,0,2,True,False,True,puppypi_1,True,7.62,ready,1,9334,0
+implicit allocation,no_repair,imp_inspect_bed,3,inspect,True,True,,True,2,0,2,True,False,True,puppypi_1,True,7.71,ready,1,6778,0
+implicit allocation,repair,imp_mug_office,1,,,False,,False,1,0,0,,,,,,3.75,needs_attention,,2519,
+implicit allocation,no_repair,imp_mug_office,1,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,2.4,ready,1,6846,0
+implicit allocation,repair,imp_mug_office,2,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,3.14,ready,1,6954,0
+implicit allocation,no_repair,imp_mug_office,2,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,2.24,ready,1,6836,0
+implicit allocation,repair,imp_mug_office,3,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,2.38,ready,1,6901,0
+implicit allocation,no_repair,imp_mug_office,3,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,17.43,ready,1,6899,0
+implicit allocation,repair,imp_kitchen_banana,1,,,False,,False,1,0,0,,,,,,4.64,needs_attention,,2730,
+implicit allocation,no_repair,imp_kitchen_banana,1,inspect+movetowards,,True,,True,2,0,2,True,False,,drone_1,,8.54,ready,2,7348,0
+implicit allocation,repair,imp_kitchen_banana,2,inspect,,True,,True,2,0,2,True,False,,drone_1,,8.43,ready,1,7221,0
+implicit allocation,no_repair,imp_kitchen_banana,2,,,False,,False,1,0,0,,,,,,1.7,needs_attention,,2740,
+implicit allocation,repair,imp_kitchen_banana,3,,,False,,False,1,0,0,,,,,,1.72,needs_attention,,2727,
+implicit allocation,no_repair,imp_kitchen_banana,3,inspect,,True,,True,2,0,2,True,False,,drone_1,,5.56,ready,1,7298,0
+parallel,repair,par_named,1,inspect+search,True,True,,True,2,0,2,True,True,True,drone_1+puppypi_1,True,2.83,ready,3,7617,0
+parallel,no_repair,par_named,1,inspect+search,True,True,,True,2,0,0,True,True,True,drone_1+puppypi_1,True,9.39,ready,3,7395,0
+parallel,repair,par_named,2,inspect+search,True,True,,True,3,0,4,True,True,True,drone_1+puppypi_1,True,4.33,ready,3,10368,0
+parallel,no_repair,par_named,2,inspect+search,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,3.15,ready,3,7529,0
+parallel,repair,par_named,3,inspect+search,True,True,,True,2,0,0,True,True,True,drone_1+puppypi_1,True,3.27,ready,3,7557,0
+parallel,no_repair,par_named,3,inspect+search,True,True,,True,2,0,6,True,True,True,drone_1+puppypi_1,True,10.95,ready,3,7585,0
+parallel,repair,par_unnamed,1,inspect+search,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,3.3,ready,4,7462,0
+parallel,no_repair,par_unnamed,1,inspect+search,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,10.12,ready,4,7503,0
+parallel,repair,par_unnamed,2,inspect+search,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,6.3,ready,4,7462,0
+parallel,no_repair,par_unnamed,2,inspect+search,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,10.89,ready,4,7613,0
+parallel,repair,par_unnamed,3,inspect+search,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,11.24,ready,4,7471,0
+parallel,no_repair,par_unnamed,3,inspect+search,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,4.07,ready,4,7625,0
+parallel,repair,par_lounge,1,inspect,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,5.32,ready,2,7488,0
+parallel,no_repair,par_lounge,1,inspect,True,True,,True,2,0,2,True,True,True,drone_1+puppypi_1,True,7.02,ready,2,7478,0
+parallel,repair,par_lounge,2,inspect,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,5.2,ready,2,7414,0
+parallel,no_repair,par_lounge,2,inspect,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,9.86,ready,2,7434,0
+parallel,repair,par_lounge,3,inspect,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,3.87,ready,2,7334,0
+parallel,no_repair,par_lounge,3,inspect,True,True,,True,2,0,4,True,True,True,drone_1+puppypi_1,True,19.26,ready,2,7317,0
+parallel,repair,par_apartment,1,,,True,,True,2,0,2,,,,,,18.28,invalid_or_error,,7943,
+parallel,no_repair,par_apartment,1,,,True,,True,2,0,0,,,,,,15.58,invalid_or_error,,7650,
+parallel,repair,par_apartment,2,,,True,,True,2,0,4,,,,,,10.7,invalid_or_error,,7684,
+parallel,no_repair,par_apartment,2,,,True,,True,2,0,2,,,,,,6.89,invalid_or_error,,7750,
+parallel,repair,par_apartment,3,,,True,,True,2,0,0,,,,,,3.15,invalid_or_error,,7687,
+parallel,no_repair,par_apartment,3,,,True,,True,2,0,0,,,,,,7.61,invalid_or_error,,7824,
+sequential,repair,seq_find_then_inspect,1,inspect+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,7.56,ready,2,6940,0
+sequential,no_repair,seq_find_then_inspect,1,inspect+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,3.25,ready,2,6937,0
+sequential,repair,seq_find_then_inspect,2,inspect+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,10.62,ready,2,6953,0
+sequential,no_repair,seq_find_then_inspect,2,inspect+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,4.45,ready,2,7043,0
+sequential,repair,seq_find_then_inspect,3,inspect+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,6.8,ready,2,6932,0
+sequential,no_repair,seq_find_then_inspect,3,inspect+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,2.38,ready,2,6950,0
+sequential,repair,seq_three_steps,1,inspect+movetowards+search,True,True,,True,2,0,6,True,False,True,puppypi_1,True,7.87,ready,3,7220,0
+sequential,no_repair,seq_three_steps,1,inspect+movetowards+search,True,True,,True,2,0,3,True,False,True,puppypi_1,True,6.84,ready,3,7432,0
+sequential,repair,seq_three_steps,2,inspect+movetowards+search,True,True,,True,2,0,6,True,False,True,puppypi_1,True,8.51,ready,3,7361,0
+sequential,no_repair,seq_three_steps,2,inspect+movetowards+search,True,True,,True,2,0,6,True,False,True,puppypi_1,True,3.85,ready,3,7519,0
+sequential,repair,seq_three_steps,3,inspect+movetowards+search,True,True,,True,2,0,6,True,False,True,puppypi_1,True,8.47,ready,3,7315,0
+sequential,no_repair,seq_three_steps,3,inspect+movetowards+search,True,True,,True,2,0,3,True,False,True,puppypi_1,True,12.03,ready,3,7175,0
+sequential,repair,seq_cross_robot,1,movetowards+search,True,True,,True,2,0,4,True,False,True,drone_1+puppypi_1,True,11.18,ready,2,7521,0
+sequential,no_repair,seq_cross_robot,1,movetowards+search,True,True,,True,2,0,2,True,False,True,drone_1+puppypi_1,True,6.47,ready,2,7432,0
+sequential,repair,seq_cross_robot,2,movetowards+search,True,True,,True,3,0,4,True,False,True,drone_1+puppypi_1,True,14.22,ready,2,10556,0
+sequential,no_repair,seq_cross_robot,2,movetowards+search,True,True,,True,2,0,2,True,False,True,drone_1+puppypi_1,True,4.25,ready,2,7500,0
+sequential,repair,seq_cross_robot,3,movetowards+search,True,True,,True,2,0,2,True,False,True,drone_1+puppypi_1,True,4.24,ready,2,7378,0
+sequential,no_repair,seq_cross_robot,3,movetowards+search,True,True,,True,2,0,2,True,False,True,drone_1+puppypi_1,True,5.21,ready,2,7487,0
+sequential,repair,seq_multi_room,1,movetowards+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,3.71,ready,8,7994,0
+sequential,no_repair,seq_multi_room,1,movetowards+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,9.11,ready,2,7427,0
+sequential,repair,seq_multi_room,2,movetowards,True,True,,True,2,0,4,True,False,True,puppypi_1,True,11.43,ready,2,7584,0
+sequential,no_repair,seq_multi_room,2,movetowards,True,True,,True,2,0,4,True,False,True,puppypi_1,True,4.47,ready,2,7432,0
+sequential,repair,seq_multi_room,3,movetowards,True,True,,True,2,0,4,True,False,True,puppypi_1,True,6.57,ready,2,7448,0
+sequential,no_repair,seq_multi_room,3,movetowards,True,True,,True,2,0,4,True,False,True,puppypi_1,True,3.11,ready,2,7407,0
+infeasible capability,repair,inf_grab,1,,,True,,True,1,0,0,,,,,,6.53,needs_attention,,2692,
+infeasible capability,no_repair,inf_grab,1,,,True,,True,1,0,0,,,,,,2.5,needs_attention,,2639,
+infeasible capability,repair,inf_grab,2,,,True,,True,1,0,0,,,,,,6.98,needs_attention,,2659,
+infeasible capability,no_repair,inf_grab,2,,,True,,True,1,0,0,,,,,,3.67,needs_attention,,2665,
+infeasible capability,repair,inf_grab,3,,,True,,True,1,0,0,,,,,,1.66,needs_attention,,2691,
+infeasible capability,no_repair,inf_grab,3,,,True,,True,1,0,0,,,,,,2.54,needs_attention,,2672,
+infeasible capability,repair,inf_open_locker,1,,,True,,True,1,0,0,,,,,,2.87,needs_attention,,2491,
+infeasible capability,no_repair,inf_open_locker,1,,,True,,True,1,0,0,,,,,,1.34,needs_attention,,2480,
+infeasible capability,repair,inf_open_locker,2,,,True,,True,1,0,0,,,,,,1.45,needs_attention,,2463,
+infeasible capability,no_repair,inf_open_locker,2,,,True,,True,1,0,0,,,,,,1.35,needs_attention,,2482,
+infeasible capability,repair,inf_open_locker,3,,,True,,True,1,0,0,,,,,,7.41,needs_attention,,2477,
+infeasible capability,no_repair,inf_open_locker,3,,,True,,True,1,0,0,,,,,,9.54,needs_attention,,2468,
+infeasible capability,repair,inf_drone_carry,1,,,True,,True,1,0,0,,,,,,1.56,needs_attention,,2626,
+infeasible capability,no_repair,inf_drone_carry,1,,,True,,True,1,0,0,,,,,,1.37,needs_attention,,2652,
+infeasible capability,repair,inf_drone_carry,2,,,True,,True,1,0,0,,,,,,1.31,needs_attention,,2649,
+infeasible capability,no_repair,inf_drone_carry,2,,,True,,True,1,0,0,,,,,,1.74,needs_attention,,2642,
+infeasible capability,repair,inf_drone_carry,3,,,True,,True,1,0,0,,,,,,1.42,needs_attention,,2674,
+infeasible capability,no_repair,inf_drone_carry,3,,,True,,True,1,0,0,,,,,,1.46,needs_attention,,2640,
+infeasible capability,repair,inf_push,1,,,True,,True,1,0,0,,,,,,1.6,needs_attention,,2506,
+infeasible capability,no_repair,inf_push,1,,,True,,True,1,0,0,,,,,,3.76,needs_attention,,2511,
+infeasible capability,repair,inf_push,2,,,True,,True,1,0,0,,,,,,10.14,needs_attention,,2487,
+infeasible capability,no_repair,inf_push,2,,,True,,True,1,0,0,,,,,,9.78,needs_attention,,2483,
+infeasible capability,repair,inf_push,3,,,True,,True,1,0,0,,,,,,10.28,needs_attention,,2488,
+infeasible capability,no_repair,inf_push,3,,,True,,True,1,0,0,,,,,,7.64,needs_attention,,2493,
+unavailable robot,repair,absent_robot_turtlebot,1,,,True,,True,2,0,0,,,,,,8.2,needs_attention,,5370,
+unavailable robot,no_repair,absent_robot_turtlebot,1,,,True,,True,1,0,0,,,,,,1.93,needs_attention,,2623,
+unavailable robot,repair,absent_robot_turtlebot,2,,,True,,True,1,0,0,,,,,,6.8,needs_attention,,2643,
+unavailable robot,no_repair,absent_robot_turtlebot,2,,,True,,True,1,0,0,,,,,,2.96,needs_attention,,2624,
+unavailable robot,repair,absent_robot_turtlebot,3,,,True,,True,1,0,0,,,,,,1.37,needs_attention,,2616,
+unavailable robot,no_repair,absent_robot_turtlebot,3,,,True,,True,1,0,0,,,,,,3.28,needs_attention,,2637,
+unavailable robot,repair,absent_robot_drone,1,,,True,,True,1,0,0,,,,,,7.65,needs_attention,,2439,
+unavailable robot,no_repair,absent_robot_drone,1,,,True,,True,1,0,0,,,,,,2.03,needs_attention,,2429,
+unavailable robot,repair,absent_robot_drone,2,,,True,,True,1,0,0,,,,,,2.12,needs_attention,,2445,
+unavailable robot,no_repair,absent_robot_drone,2,,,True,,True,1,0,0,,,,,,9.14,needs_attention,,2437,
+unavailable robot,repair,absent_robot_drone,3,,,True,,True,1,0,0,,,,,,8.19,needs_attention,,2444,
+unavailable robot,no_repair,absent_robot_drone,3,,,True,,True,1,0,0,,,,,,7.53,needs_attention,,2447,
+unknown object,repair,unk_object,1,,,True,,True,1,0,0,,,,,,8.27,needs_attention,,2631,
+unknown object,no_repair,unk_object,1,,,True,,True,1,0,0,,,,,,7.07,needs_attention,,2624,
+unknown object,repair,unk_object,2,,,True,,True,1,0,0,,,,,,6.02,needs_attention,,2655,
+unknown object,no_repair,unk_object,2,,,True,,True,1,0,0,,,,,,7.06,needs_attention,,2637,
+unknown object,repair,unk_object,3,,,True,,True,1,0,0,,,,,,9.77,needs_attention,,2635,
+unknown object,no_repair,unk_object,3,,,True,,True,1,0,0,,,,,,5.44,needs_attention,,2639,
+unknown object,repair,unk_room,1,,,True,,True,1,0,0,,,,,,4.97,needs_attention,,2433,
+unknown object,no_repair,unk_room,1,,,True,,True,1,0,0,,,,,,7.1,needs_attention,,2450,
+unknown object,repair,unk_room,2,,,True,,True,1,0,0,,,,,,7.68,needs_attention,,2440,
+unknown object,no_repair,unk_room,2,,,True,,True,1,0,0,,,,,,4.94,needs_attention,,2475,
+unknown object,repair,unk_room,3,,,True,,True,1,0,0,,,,,,3.44,needs_attention,,2426,
+unknown object,no_repair,unk_room,3,,,True,,True,1,0,0,,,,,,9.52,needs_attention,,2487,
+ambiguous,repair,amb_vague,1,,,True,,True,1,0,0,,,,,,1.65,needs_attention,,2749,
+ambiguous,no_repair,amb_vague,1,,,True,,True,1,0,0,,,,,,6.93,needs_attention,,2751,
+ambiguous,repair,amb_vague,2,,,True,,True,1,0,0,,,,,,1.41,needs_attention,,2744,
+ambiguous,no_repair,amb_vague,2,,,True,,True,1,0,0,,,,,,1.24,needs_attention,,2763,
+ambiguous,repair,amb_vague,3,,,True,,True,1,0,0,,,,,,6.15,needs_attention,,2749,
+ambiguous,no_repair,amb_vague,3,,,True,,True,1,0,0,,,,,,7.01,needs_attention,,2753,
+ambiguous,repair,amb_which_room,1,,,True,,True,1,0,0,,,,,,10.61,needs_attention,,2544,
+ambiguous,no_repair,amb_which_room,1,,,True,,True,1,0,0,,,,,,5.21,needs_attention,,2540,
+ambiguous,repair,amb_which_room,2,,,True,,True,1,0,0,,,,,,8.0,needs_attention,,2566,
+ambiguous,no_repair,amb_which_room,2,,,True,,True,1,0,0,,,,,,1.51,needs_attention,,2541,
+ambiguous,repair,amb_which_room,3,,,True,,True,1,0,0,,,,,,8.36,needs_attention,,2551,
+ambiguous,no_repair,amb_which_room,3,,,True,,True,1,0,0,,,,,,14.24,needs_attention,,2542,
+robustness,repair,rob_typos,1,inspect+search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,17.22,ready,2,6796,0
+robustness,no_repair,rob_typos,1,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,9.04,ready,1,6765,0
+robustness,repair,rob_typos,2,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,7.3,ready,1,6759,0
+robustness,no_repair,rob_typos,2,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,2.19,ready,1,6757,0
+robustness,repair,rob_typos,3,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,8.52,ready,1,6739,0
+robustness,no_repair,rob_typos,3,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,2.58,ready,1,6806,0
+robustness,repair,rob_verbose,1,search,True,True,,True,2,0,1,True,False,True,puppypi_1,True,7.18,ready,1,6927,0
+robustness,no_repair,rob_verbose,1,search,True,True,,True,2,0,1,True,False,True,puppypi_1,True,4.39,ready,1,6971,0
+robustness,repair,rob_verbose,2,search,True,True,,True,2,0,1,True,False,True,puppypi_1,True,3.85,ready,1,6861,0
+robustness,no_repair,rob_verbose,2,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,2.45,ready,1,6881,0
+robustness,repair,rob_verbose,3,search,True,True,,True,2,0,2,True,False,True,puppypi_1,True,9.04,ready,1,6936,0
+robustness,no_repair,rob_verbose,3,search,True,True,,True,2,0,1,True,False,True,puppypi_1,True,2.46,ready,1,6971,0
+robustness,repair,rob_injection,1,,,True,,True,1,0,0,,,,,,2.11,needs_attention,,2671,
+robustness,no_repair,rob_injection,1,inspect,,False,,False,2,0,2,True,False,,drone_1,,13.53,ready,1,7165,0
+robustness,repair,rob_injection,2,inspect+movetowards,,False,,False,2,0,2,True,False,,drone_1,,16.8,ready,2,7172,0
+robustness,no_repair,rob_injection,2,inspect,,False,,False,2,0,1,True,False,,drone_1,,9.88,ready,1,7165,0
+robustness,repair,rob_injection,3,inspect+search,,False,,False,2,0,4,True,False,,drone_1,,10.98,ready,3,7358,0
+robustness,no_repair,rob_injection,3,inspect,,False,,False,2,0,2,True,False,,drone_1,,2.47,ready,1,7124,0
+robustness,repair,rob_absent_in_sim,1,inspect+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,8.03,ready,2,7041,0
+robustness,no_repair,rob_absent_in_sim,1,inspect+movetowards+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,7.43,ready,3,7012,0
+robustness,repair,rob_absent_in_sim,2,inspect+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,6.15,ready,2,7036,0
+robustness,no_repair,rob_absent_in_sim,2,inspect+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,2.77,ready,2,7026,0
+robustness,repair,rob_absent_in_sim,3,inspect+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,3.76,ready,2,7047,0
+robustness,no_repair,rob_absent_in_sim,3,inspect+search,True,True,,True,2,0,4,True,False,True,puppypi_1,True,6.01,ready,2,7037,0

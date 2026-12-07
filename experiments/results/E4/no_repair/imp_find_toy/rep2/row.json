@@ -1,0 +1,22 @@
+{
+  "prompt_id": "imp_find_toy",
+  "condition": "no_repair",
+  "rep": 2,
+  "seconds": 6.96,
+  "gemini_transient_retries": 0,
+  "category": "implicit allocation",
+  "status": "ready",
+  "tokens": 7188,
+  "gemini_calls": 2,
+  "interface_warnings": 2,
+  "error": "",
+  "isaac_executable": true,
+  "steps": 1,
+  "robots": "drone_1",
+  "actions": "search",
+  "unassigned": 0,
+  "parallel": false,
+  "feasible_ok": true,
+  "actions_ok": true,
+  "all_ok": true
+}

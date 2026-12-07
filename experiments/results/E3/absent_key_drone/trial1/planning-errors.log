@@ -1,0 +1,8 @@
+Interface-accepted candidate written to /home/g05-f26/Desktop/Projects/centralized/outputs/dashboard/20261207-200312-6d80c7/candidate.json
+Interface review: /tasks/0/constraints/requirements: text requirements are preserved for orchestration; their meaning is not machine-verified
+Interface review: /tasks/0/constraints: no explicit action requirements; task feasibility still requires orchestrator review
+Interface review: /tasks/1/constraints/requirements: text requirements are preserved for orchestration; their meaning is not machine-verified
+Interface review: /tasks/1/constraints: no explicit action requirements; task feasibility still requires orchestrator review
+Validated dispatch plan written to /home/g05-f26/Desktop/Projects/centralized/outputs/dashboard/20261207-200312-6d80c7/dispatch.json
+Gemini response 1 token usage: input=2602, output=181, thinking=unknown, total=2783
+Gemini response 2 token usage: input=4540, output=179, thinking=unknown, total=4719

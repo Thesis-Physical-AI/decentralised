@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-inf_grab-repair-rep3",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The mission requires picking up the apple and putting it in the crate, which implies manipulation and cargo transport capabilities (lifting and carrying objects). However, neither available robot in the fleet (drone_1 and puppypi_1) supports carrying cargo (cargo: false). Furthermore, puppypi_1 has no manipulator and a max payload of 0.2 kg while drone_1 has max_payload_kg: 0. Therefore, the fleet lacks the required actions and cargo capabilities to perform the pick up and placement of the apple."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "mission_id": "E4-par_apartment-no_repair-rep2",
+  "status": "invalid_dispatch",
+  "errors": [
+    "S3: puppypi_1 cannot reach 'kitchen' from 'living_room'; closed door(s): kitchen_door"
+  ],
+  "warnings": [],
+  "unassigned": []
+}

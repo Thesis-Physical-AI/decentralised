@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-imp_kitchen_banana-repair-rep1",
+  "status": "needs_clarification",
+  "questions": [
+    "The previous attempt to inspect the banana failed with OBJECT_NOT_FOUND or inspection obstruction, and no unsearched alternative vantage point or changed condition is available in the world model. Can you confirm the location of the banana or provide a specific alternative search region?"
+  ],
+  "reasons": [
+    "The previous execution failed to locate or successfully inspect the banana on the low_table, and under replanning rules, an unchanged retry without a new evidence-supported search region or vantage point is not permitted."
+  ]
+}

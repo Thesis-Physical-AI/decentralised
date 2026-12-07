@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-inf_drone_carry-repair-rep3",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The mission requires a drone to carry an object ('The drone carries the toy to the table'). However, according to the fleet capabilities, drone_1 has max_payload_kg of 0 and cargo: false (movement, search and inspection only; no payload), and no other robot in the fleet is capable of carrying payloads or acting as a carrier with cargo support. Therefore, the requested goal cannot be achieved with the supplied fleet capabilities and constraints."
+  ]
+}

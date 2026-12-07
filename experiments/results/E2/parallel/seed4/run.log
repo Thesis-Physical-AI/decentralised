@@ -1,0 +1,378 @@
+edge: starting sim host (/puppypi_1, map frame world) -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/parallel/seed4/edge/sim_host.log
+edge: starting Nav2 (slam=false, rviz=false, bag=/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/parallel/seed4/edge/bag) -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/parallel/seed4/edge/nav2.log
+waiting for the robot on /puppypi_1 ...
+robot ready at t=2.81 s, navigator nav2, map world
+VLM server: SmolVLM-Instruct profile=workstation_gpu_live thresholds visible=0.4217 near=0.4183 (calibrated: SmolVLM-Instruct__split0)
+waiting for drone_1 ...
+VLM server: SmolVLM-Instruct profile=workstation_gpu_live thresholds visible=0.4217 near=0.4183 (calibrated: SmolVLM-Instruct__split0)
+drone_1 ready: parallel execution with puppypi_1
+    t=   2.82 S1 drone_1 flight   goal [-1.3, 1.42, 1.0]
+    t=   3.13 S1 drone_1 flight   goal [-1.3, 1.42, 1.0]
+    t=   3.71 S3 see #1 "a red ball": action=forward visible=no where=right near=no blocked=yes  (0.808 s, frame 0.85 s old)
+                      scene: 3d render of a room with a box on the right.
+                      objects: Blue Tile Floor
+                      target: The image depicts a room with a blue-tiled floor. The tiles are arranged in a grid pattern, with each tile being a light blue color
+    t=   4.16 S3 see #2 "a red ball": action=forward visible=no where=right near=no blocked=yes  (0.77 s, frame 0.8 s old)
+                      scene: 3d render of a room with a box on the right.
+                      objects: Blue Tile
+                      target: The image depicts a room with a blue-tiled floor. The tiles are arranged in a grid pattern, with each tile being a light blue color
+    t=   4.61 S3 see #3 "a red ball": action=search visible=no where=none near=no blocked=yes  (0.706 s, frame 0.75 s old)
+                      scene: 3d render of a room with blue tile floor.
+                      objects: Blue Tile
+                      target: The image is a 3D rendering of a room, The room is empty, except for a red ball on the right side of
+    t=   4.66 S1 drone_1 flight   goal [-1.3, 1.42, 0.4]
+    t=   5.16 S3 see #4 "a red ball": action=search visible=no where=none near=no blocked=no  (0.791 s, frame 0.8 s old)
+                      scene: 3d model of a tennis court.
+                      objects: Blue floor
+                      target: The image is a 3D rendering of a tennis court, The court is blue with white lines, The court is
+    t=   5.61 S3 see #5 "a red ball": action=search visible=no where=none near=no blocked=no  (0.725 s, frame 0.75 s old)
+                      scene: 3d render of a blue and white tiled floor.
+                      objects: Floor
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=   6.06 S3 see #6 "a red ball": action=search visible=no where=none near=no blocked=no  (0.698 s, frame 0.7 s old)
+                      scene: 3d render of a room with a blue tile floor.
+                      objects: Floor
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=   6.66 S3 see #7 "a red ball": action=search visible=no where=none near=no blocked=no  (0.759 s, frame 0.8 s old)
+                      scene: 3d render of a room with a blue tile floor.
+                      objects: Floor
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=   7.06 S1 drone_1 ask visible "a blue box" -> True  [p_yes=0.438 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.05 s)
+    t=   7.11 S3 see #8 "a red ball": action=search visible=no where=none near=no blocked=no  (0.714 s, frame 0.75 s old)
+                      scene: 3d render of a room with a blue tile floor.
+                      objects: Floor
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=   7.06 S1 drone_1 ask where   "a blue box" -> left  [left=0.755 center=0.438 right=0.223 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.144 s)
+    t=   7.61 S3 see #9 "a red ball": action=search visible=no where=none near=yes blocked=no  (0.745 s, frame 0.75 s old)
+                      scene: 3d render of a blue and gray room.
+                      objects: Blue Tile Floor
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=   7.86 S1 drone_1 ask where   "a blue box" -> center  [left=0.076 center=0.531 right=0.223 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.128 s)
+    t=   7.86 S1 drone_1 ask visible "a blue box" -> True  [p_yes=0.531 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.063 s)
+    t=   7.86 S1 drone_1 ask where   "a blue box" -> center  [left=0.076 center=0.531 right=0.223 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.198 s)
+    t=   7.86 S1 drone_1 ask near    "a blue box" -> True  [p_yes=0.777 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.094 s)
+[S1] drone_1 [search] crate in living_room    SUCCEEDED                    found near crate after 0 hops (VLM)  (sim 5.03 s, 6 queries)
+    t=   7.86 S2 drone_1 flight   goal [-1.3, 1.42, 1.0]
+    t=   8.06 S3 see #10 "a red ball": action=forward visible=no where=none near=yes blocked=no  (0.671 s, frame 0.7 s old)
+                      scene: 3d render of a blue and white tile floor.
+                      objects: Blue Tile
+                      target: The red ball is located in the upper left corner of the image
+    t=   8.61 S3 see #11 "a red ball": action=forward visible=no where=none near=yes blocked=no  (0.728 s, frame 0.75 s old)
+                      scene: 3d-rendered tennis court with a blue background.
+                      objects: Blue Tile
+                      target: The image is a 3D rendering of a tennis court, The court is made of a light-colored material, possibly concrete or
+    t=   9.06 S3 see #12 "a red ball": action=search visible=no where=none near=no blocked=no  (0.699 s, frame 0.7 s old)
+                      scene: 3d render of a blue and white tiled floor.
+                      objects: Blue Tile
+                      target: The image is a 3D rendering of a red ball, The ball is located in the center of the image. 3
+    t=   9.60 S2 drone_1 flight   goal [-1.3, 1.42, 0.4]
+    t=   9.61 S3 see #13 "a red ball": action=search visible=no where=none near=yes blocked=no  (0.717 s, frame 0.75 s old)
+                      scene: 3d render of a room with a blue tile floor.
+                      objects: Blue Tile Floor
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=  10.11 S3 see #14 "a red ball": action=search visible=no where=none near=no blocked=no  (0.713 s, frame 0.75 s old)
+                      scene: 3d render of a room with a blue floor.
+                      objects: Wall
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=  10.56 S3 see #15 "a red ball": action=search visible=no where=none near=no blocked=no  (0.694 s, frame 0.7 s old)
+                      scene: 3d render of a room with a blue floor.
+                      objects: Blue floor tiles
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=  11.11 S3 see #16 "a red ball": action=search visible=no where=none near=no blocked=no  (0.711 s, frame 0.75 s old)
+                      scene: 3d render of a room with a blue floor.
+                      objects: Blue floor
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or objects, The
+    t=  11.66 S3 see #17 "a red ball": action=forward visible=no where=none near=no blocked=no  (0.786 s, frame 0.8 s old)
+                      scene: 3d-rendered room with a blue floor.
+                      objects: Wall
+                      target: The image depicts a tennis court with a blue surface. The court is divided into a grid of squares, each with a white line running through the center
+    t=  12.01 S2 drone_1 ask visible "a blue box" -> True  [p_yes=0.531 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.063 s)
+    t=  12.01 S2 drone_1 ask where   "a blue box" -> center  [left=0.165 center=0.438 right=0.223 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.218 s)
+    t=  12.01 S2 drone_1 ask visible "a blue box" -> True  [p_yes=0.531 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.055 s)
+    t=  12.06 S3 see #18 "a red ball": action=search visible=no where=none near=no blocked=no  (0.676 s, frame 0.7 s old)
+                      scene: 3d render of a blue tiled floor.
+                      objects: Wall
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=  12.01 S2 drone_1 ask where   "a blue box" -> center  [left=0.165 center=0.438 right=0.223 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.187 s)
+    t=  12.01 S2 drone_1 ask near    "a blue box" -> True  [p_yes=0.755 model=SmolVLM-Instruct profile=workstation_gpu_live] (0.054 s)
+[S2] drone_1 [inspect] crate                  SUCCEEDED                    near crate after 0 hops (VLM)  (sim 4.15 s, 5 queries)
+    t=  12.56 S3 see #19 "a red ball": action=search visible=no where=none near=no blocked=yes  (0.679 s, frame 0.7 s old)
+                      scene: 3d render of a blue tile floor with white lines.
+                      objects: Blue floor
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=  13.16 S3 see #20 "a red ball": action=search visible=no where=none near=no blocked=no  (0.757 s, frame 0.8 s old)
+                      scene: 3d render of a blue floor with white lines.
+                      objects: Blue floor
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=  13.61 S3 see #21 "a red ball": action=search visible=no where=none near=no blocked=no  (0.711 s, frame 0.75 s old)
+                      scene: 3d render of a blue floor with white lines.
+                      objects: Blue Tile
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=  14.11 S3 see #22 "a red ball": action=search visible=no where=none near=no blocked=yes  (0.716 s, frame 0.75 s old)
+                      scene: 3d render of a blue cube in a grey room.
+                      objects: Blue cube
+                      target: The image is a 3D rendering of a room, The room is empty, with no furniture or other objects. 3
+    t=  14.36 S3 see #23 "a red ball": action=forward visible=no where=none near=no blocked=yes  (0.475 s, frame 0.5 s old)
+                      scene: 3d render of a blue cube in a grey room.
+                      objects: Blue cube
+                      target: 1.
+    t=  14.86 S3 see #24 "a red ball": action=arrived visible=no where=none near=no blocked=yes  (0.488 s, frame 0.5 s old)
+                      scene: 3d render of a blue cube in a grey room.
+                      objects: Blue cube
+                      target: 3.
+    t=  15.41 S3 see #25 "a red ball": action=arrived visible=no where=none near=no blocked=no  (0.537 s, frame 0.55 s old)
+                      scene: 3d render of a blue cube and a yellow ball on a blue grid.
+                      objects: Blue cube
+                      target: 3.
+    t=  15.96 S3 see #26 "a red ball": action=arrived visible=no where=none near=no blocked=yes  (0.552 s, frame 0.6 s old)
+                      scene: 3d render of a blue cube and a yellow ball with a drone above it.
+                      objects: Blue cube, Yellow ball, Brown box
+                      target: 3.
+    t=  16.41 S3 see #27 "a red ball": action=arrived visible=no where=none near=no blocked=no  (0.507 s, frame 0.55 s old)
+                      scene: 3d render of a room with a drone and a ball.
+                      objects: Blue cube, Yellow ball, Brown box
+                      target: 3.
+    t=  16.96 S3 see #28 "a red ball": action=forward visible=yes where=left near=no blocked=no  (0.583 s, frame 0.6 s old)
+                      scene: 3D environment with a drone, a red ball, a yellow ball and a blue cube.
+                      objects: Blue cube, Red ball, Yellow ball, Drone
+                      target: 3D render.
+    t=  17.36 S3 see #29 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.496 s, frame 0.5 s old)
+                      scene: 3D spheres on a blue floor with a drone in the background.
+                      objects: Red sphere, Yellow sphere, Drone
+                      target: 1.
+    t=  18.06 S3 see #30 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.659 s, frame 0.7 s old)
+                      scene: 3D render of a red sphere and a yellow sphere on a blue floor with a drone in the background.
+                      objects: Red sphere, Yellow sphere, Box
+                      target: 1.
+    t=  18.52 S3 see #31 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.625 s, frame 0.658 s old)
+                      scene: 3D rendering of a drone flying over a blue and white checkered floor with a red sphere and a yellow sphere.
+                      objects: Red sphere, Yellow sphere, Drone
+                      target: 3D render.
+    t=  19.07 S3 see #32 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.702 s, frame 0.708 s old)
+                      scene: 3D rendering of a drone flying over a blue and white checkered floor with a red sphere and a yellow sphere.
+                      objects: Red sphere, Yellow sphere, Drone
+                      target: 1.
+    t=  19.37 S3 see #33 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.483 s, frame 0.5 s old)
+                      scene: 3D rendering of a room with a drone and 2 spheres.
+                      objects: Red sphere, Yellow sphere, Box
+                      target: 1.
+    t=  19.97 S3 see #34 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.599 s, frame 0.6 s old)
+                      scene: 3D rendering of a drone flying over a blue and white checkered floor with a red sphere and a yellow sphere.
+                      objects: Red sphere, Yellow sphere, Drone
+                      target: 1.
+    t=  20.47 S3 see #35 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.598 s, frame 0.6 s old)
+                      scene: 3D rendering of a room with a drone and 2 balls.
+                      objects: Red sphere, Yellow sphere, Brown rectangular platform
+                      target: 1.
+    t=  21.07 S3 see #36 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.686 s, frame 0.7 s old)
+                      scene: 3D render of a room with a drone and 2 balls.
+                      objects: Red sphere, Yellow sphere, Drone
+                      target: 1.
+    t=  21.47 S3 see #37 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.562 s, frame 0.6 s old)
+                      scene: 3D render of a room with a drone and 2 balls.
+                      objects: Red sphere, Yellow sphere, Box
+                      target: 1.
+    t=  21.97 S3 see #38 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.592 s, frame 0.6 s old)
+                      scene: 3D render of a red sphere and a yellow ball on a brown box with a drone in the background.
+                      objects: Red sphere, Yellow ball
+                      target: 1.
+    t=  21.97 S3 second_view goal None
+    t=  21.97 S3 landmark goal None
+    t=  21.97 S3 feed    39 frames, 38 analysed in 19.17 s robot time: 2.03 frames/s, 1.98 analyses/s, median latency 0.696 s, 0 late
+[S3] [search] apple in living_room    SUCCEEDED                    found apple in living_room after 6 turns (live feed)  (sim 19.17 s, 38 queries)
+    t=  21.97 S4 revisit  goal [0.15, -0.852, 2.404]
+    t=  21.97 S4 navigate goal [0.15, -0.852, 2.404]
+    t=  22.66 S4 see #1 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.593 s, frame 0.6 s old)
+                      scene: 3D render of a room with a drone and 2 balls.
+                      objects: Red sphere, Yellow ball
+                      target: 1.
+    t=  22.66 S4 command forward -> go_to [-0.146, -0.583, 2.404]
+    t=  23.16 S4 see #2 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.563 s, frame 0.6 s old)
+                      scene: 3D render of a room with a red sphere and a yellow ball on a box.
+                      objects: Red sphere, Yellow ball, Brown box
+                      target: 1.
+    t=  23.16 S4 command forward -> go_to [-0.168, -0.546, 2.38]
+    t=  23.61 S4 see #3 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.509 s, frame 0.55 s old)
+                      scene: 3D rendering of a room with a red sphere on a box.
+                      objects: Red sphere, Yellow sphere, Box
+                      target: 1.
+    t=  23.61 S4 command forward -> go_to [-0.201, -0.512, 2.372]
+    t=  24.11 S4 see #4 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.532 s, frame 0.55 s old)
+                      scene: 3D rendering of a room with a red ball on a box.
+                      objects: Red sphere, Yellow sphere, Brown box
+                      target: 1.
+    t=  24.11 S4 command forward -> go_to [-0.239, -0.481, 2.38]
+    t=  24.66 S4 see #5 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.566 s, frame 0.6 s old)
+                      scene: 3D rendering of a room with a red ball and a yellow ball on a box.
+                      objects: Red sphere, Yellow ball
+                      target: 1.
+    t=  24.66 S4 command forward -> go_to [-0.277, -0.437, 2.386]
+    t=  25.11 S4 see #6 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.54 s, frame 0.55 s old)
+                      scene: 3 balls on a box.
+                      objects: Red sphere, Yellow ball, Drone
+                      target: 1.
+    t=  25.11 S4 command forward -> go_to [-0.301, -0.402, 2.357]
+    t=  25.61 S4 see #7 "a red ball": action=forward visible=yes where=center near=yes blocked=no  (0.511 s, frame 0.55 s old)
+                      scene: 3 balls on a box.
+                      objects: Red sphere, Yellow sphere, Drone
+                      target: 1.
+    t=  25.61 S4 arrival claim: apple centred and near (VLM voted forward); checking a still image
+    t=  26.11 S4 see #8 "a red ball": action=forward visible=yes where=center near=yes blocked=no  (0.511 s, frame 0.55 s old)
+                      scene: 3D rendering of a room with a red sphere on a brown box.
+                      objects: Red sphere, Yellow sphere, Brown rectangular box
+                      target: 1.
+    t=  26.66 S4 see #9 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.57 s, frame 0.6 s old)
+                      scene: 3 spheres on a box with a drone in the background.
+                      objects: Red sphere, Yellow sphere, Drone
+                      target: 1.
+    t=  26.66 S4 reject  forward: not confirmed on a still image (action=forward, visible=True, near=False, where=center, centred visible+near confirmations 0/2)
+    t=  26.66 S4 command forward -> go_to [-0.338, -0.341, 2.321]
+    t=  27.11 S4 see #10 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.511 s, frame 0.55 s old)
+                      scene: 3 spheres on a box with a drone in the background.
+                      objects: Red sphere, Yellow sphere, Drone
+                      target: 3D render.
+    t=  27.11 S4 command forward -> go_to [-0.371, -0.318, 2.337]
+    t=  27.56 S4 see #11 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.492 s, frame 0.5 s old)
+                      scene: 3 spheres on a box with a drone in the background.
+                      objects: Red sphere, Yellow sphere, Drone
+                      target: 1.
+    t=  27.56 S4 command forward -> go_to [-0.394, -0.271, 2.307]
+    t=  28.06 S4 see #12 "a red ball": action=forward visible=yes where=left near=no blocked=no  (0.472 s, frame 0.5 s old)
+                      scene: 3 spheres on a box.
+                      objects: Red sphere, Yellow sphere, Brown box
+                      target: 1.
+    t=  28.06 S4 steer    goal None (VLM said forward)
+    t=  28.06 S4 command left -> go_to [-0.439, -0.43, 2.823]
+    t=  28.61 S4 see #13 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.537 s, frame 0.55 s old)
+                      scene: 3D render of a room with a red ball on a brown box.
+                      objects: Red sphere, Yellow sphere, Brown rectangular block
+                      target: 1.
+    t=  28.61 S4 command forward -> go_to [-0.464, -0.206, 2.33]
+    t=  29.11 S4 see #14 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.509 s, frame 0.55 s old)
+                      scene: 3 spheres on a box.
+                      objects: Red sphere, Yellow sphere, Brown rectangular block
+                      target: A red ball is on top of a brown rectangular block
+    t=  29.11 S4 command forward -> go_to [-0.513, -0.193, 2.391]
+    t=  29.66 S4 see #15 "a red ball": action=forward visible=yes where=center near=yes blocked=no  (0.571 s, frame 0.6 s old)
+                      scene: 3d render of a red sphere on a brown box in a room with a drone in the background.
+                      objects: Red sphere
+                      target: 1.
+    t=  29.66 S4 arrival claim: apple centred and near (VLM voted forward); checking a still image
+    t=  30.36 S4 see #16 "a red ball": action=forward visible=yes where=left near=yes blocked=no  (0.788 s, frame 0.8 s old)
+                      scene: 3d render of a red sphere on a brown box in a grey room with a drone in the background.
+                      objects: Red sphere
+                      target: The red ball is on a brown rectangular platform, The platform is on a blue floor, The platform is in a white
+    t=  30.66 S4 see #17 "a red ball": action=forward visible=yes where=left near=yes blocked=no  (0.557 s, frame 0.6 s old)
+                      scene: 3d render of a red sphere on a brown box in front of a drone.
+                      objects: Red sphere
+                      target: 1.
+    t=  30.66 S4 centre   goal None (VLM said left)
+    t=  31.17 S4 see #18 "a red ball": action=forward visible=yes where=left near=yes blocked=no  (0.587 s, frame 0.617 s old)
+                      scene: 3d render of a red sphere on a brown box in a room with a drone in the background.
+                      objects: Red sphere
+                      target: 1.
+    t=  31.82 S4 see #19 "a red ball": action=forward visible=yes where=center near=no blocked=no  (0.701 s, frame 0.75 s old)
+                      scene: 3d render of a red sphere on a brown box in a grey room with a drone in the background.
+                      objects: Red sphere
+                      target: 1.
+    t=  32.27 S4 see #20 "a red ball": action=forward visible=yes where=right near=no blocked=no  (0.679 s, frame 0.7 s old)
+                      scene: 1 red sphere on a brown cube.
+                      objects: Red sphere
+                      target: A red ball is on a brown box, The red ball is in the middle of the image, The red ball is
+    t=  32.77 S4 see #21 "a red ball": action=arrived visible=yes where=right near=yes blocked=no  (0.681 s, frame 0.7 s old)
+                      scene: 1 red sphere on a brown cube.
+                      objects: Red sphere
+                      target: The red ball is located in the center of the image, The red ball is on a brown box, The red ball
+    t=  32.77 S4 centre   goal None (VLM said right)
+    t=  33.12 S4 see #22 "a red ball": action=forward visible=yes where=right near=no blocked=no  (0.516 s, frame 0.55 s old)
+                      scene: 3d render of a red sphere on a brown box.
+                      objects: Red sphere
+                      target: 3D render.
+    t=  33.62 S4 see #23 "a red ball": action=forward visible=yes where=right near=yes blocked=no  (0.508 s, frame 0.55 s old)
+                      scene: 3d render of a red sphere on a brown box.
+                      objects: Red sphere
+                      target: 1.
+    t=  34.17 S4 see #24 "a red ball": action=forward visible=yes where=center near=yes blocked=no  (0.587 s, frame 0.6 s old)
+                      scene: 3d render of a red sphere on a brown box in a room with a grey floor and blue walls.
+                      objects: Red sphere
+                      target: 1.
+    t=  34.72 S4 see #25 "a red ball": action=arrived visible=yes where=left near=yes blocked=no  (0.62 s, frame 0.65 s old)
+                      scene: 3d render of a red sphere on a brown box in a room with a drone in the background.
+                      objects: Red sphere
+                      target: 3.
+    t=  34.72 S4 reject  forward: not confirmed on a still image (action=arrived, visible=True, near=True, where=left, centred visible+near confirmations 0/2)
+    t=  34.72 S4 command forward -> go_to [-0.551, -0.126, 2.348]
+    t=  35.17 S4 see #26 "a red ball": action=forward visible=yes where=left near=yes blocked=no  (0.572 s, frame 0.6 s old)
+                      scene: 3d render of a red sphere on a brown box in a room with a drone in the background.
+                      objects: Red sphere
+                      target: 3D render.
+    t=  35.17 S4 steer    goal None (VLM said forward)
+    t=  35.17 S4 command left -> go_to [-0.588, -0.308, 2.886]
+    t=  35.67 S4 see #27 "a red ball": action=forward visible=yes where=left near=no blocked=no  (0.588 s, frame 0.6 s old)
+                      scene: 3d render of a red sphere on a brown box with a drone in the background.
+                      objects: Red sphere
+                      target: 1.
+    t=  35.67 S4 steer    goal None (VLM said forward)
+    t=  35.67 S4 command left -> go_to [-0.619, -0.293, 2.928]
+    t=  36.17 S4 see #28 "a red ball": action=forward visible=yes where=left near=yes blocked=no  (0.556 s, frame 0.6 s old)
+                      scene: 3d render of a red sphere on a brown box in a room with a drone in the background.
+                      objects: Red sphere
+                      target: 1.
+    t=  36.17 S4 steer    goal None (VLM said forward)
+    t=  36.17 S4 command left -> go_to [-0.648, -0.315, 3.04]
+    t=  36.57 S4 see #29 "a red ball": action=forward visible=yes where=center near=yes blocked=no  (0.453 s, frame 0.5 s old)
+                      scene: 3D rendering of a red sphere on a brown box.
+                      objects: Red sphere
+                      target: 1.
+    t=  36.57 S4 arrival claim: apple centred and near (VLM voted forward); checking a still image
+    t=  37.02 S4 see #30 "a red ball": action=forward visible=yes where=right near=yes blocked=no  (0.422 s, frame 0.45 s old)
+                      scene: 1 red sphere on a brown cube.
+                      objects: Red ball
+                      target: 3D render.
+    t=  37.82 S4 see #31 "a red ball": action=arrived visible=yes where=right near=yes blocked=no  (0.736 s, frame 0.75 s old)
+                      scene: 1 red sphere on a brown cube.
+                      objects: Red sphere
+                      target: The red ball is on a brown cube, The red ball is in the center of the image, The red ball is
+    t=  37.82 S4 centre   goal None (VLM said right)
+    t=  38.02 S4 see #32 "a red ball": action=forward visible=yes where=right near=yes blocked=no  (0.427 s, frame 0.45 s old)
+                      scene: 1 red sphere on a brown cube.
+                      objects: Red sphere
+                      target: 1.
+    t=  38.52 S4 see #33 "a red ball": action=forward visible=yes where=right near=yes blocked=no  (0.442 s, frame 0.45 s old)
+                      scene: 1 red sphere on a tan cube.
+                      objects: Red sphere
+                      target: 1.
+    t=  39.27 S4 see #34 "a red ball": action=forward visible=yes where=left near=yes blocked=no  (0.661 s, frame 0.7 s old)
+                      scene: 3d render of a red sphere on a tan box in front of a blue wall with 4 drones in the background.
+                      objects: Red sphere, Brown rectangular prism
+                      target: 3d render.
+    t=  39.57 S4 see #35 "a red ball": action=forward visible=yes where=center near=yes blocked=no  (0.466 s, frame 0.5 s old)
+                      scene: 3 spheres on a brown platform.
+                      objects: Red sphere, Yellow sphere, Brown rectangular platform
+                      target: 1.
+    t=  39.57 S4 reject  forward: not confirmed on a still image (action=forward, visible=True, near=True, where=center, centred visible+near confirmations 1/2)
+    t=  39.57 S4 command forward -> go_to [-0.608, 0.002, 2.2]
+    t=  40.17 S4 see #36 "a red ball": action=forward visible=yes where=center near=yes blocked=no  (0.563 s, frame 0.6 s old)
+                      scene: 3 spheres on a brown surface.
+                      objects: Red sphere, Yellow sphere, Brown rectangular platform
+                      target: 1.
+    t=  40.17 S4 arrival claim: apple centred and near (VLM voted forward); checking a still image
+    t=  40.67 S4 see #37 "a red ball": action=forward visible=yes where=left near=yes blocked=no  (0.554 s, frame 0.6 s old)
+                      scene: 3 spheres on a brown platform.
+                      objects: Red sphere, Yellow sphere, Brown platform
+                      target: 1.
+    t=  41.17 S4 see #38 "a red ball": action=forward visible=yes where=center near=yes blocked=no  (0.555 s, frame 0.6 s old)
+                      scene: 3 spheres on a table.
+                      objects: Red sphere, Yellow sphere, Brown rectangular platform
+                      target: 1.
+    t=  41.17 S4 landmark goal None
+    t=  41.17 S4 feed    39 frames, 38 analysed in 19.2 s robot time: 2.03 frames/s, 1.98 analyses/s, median latency 0.555 s, 0 late
+[S4] [inspect] apple                  SUCCEEDED                    inspected apple (live selector, 17 decisions)  (sim 19.2 s, 38 queries)
+    t=  12.01 finish drone_1 flight   goal [-1.3, 1.42, 1.0]
+    t=  42.77 finish drone_1 flight   goal land
+drone_1: returned and landed
+results: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/parallel/seed4/edge/results.json
+edge: agent exited with 0
+video: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/parallel/seed4/edge/demo.avi (444 frames, 30 s)
+metrics: drone_1 2 steps outcomes {'true_success': 1, 'false_success': 1} correct=0.5 path=2.822 m vlm={'tp': 0, 'fp': 4, 'fn': 0, 'tn': 0, 'precision': 0.0, 'recall': None}
+metrics: 2 steps {'SUCCEEDED': 2} outcomes {'true_success': 2} correct=1.0 path=1.767 m sim=38.36 s recoveries=0 close_calls=0 vlm={'tp': 49, 'fp': 0, 'fn': 1, 'tn': 26, 'precision': 1.0, 'recall': 0.98} landmarks=1 landmark_err=0.208 pose_err=None explored=None map_agree=None  -> /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/parallel/seed4/edge/metrics.json

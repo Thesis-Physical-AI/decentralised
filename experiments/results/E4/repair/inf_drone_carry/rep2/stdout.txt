@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-inf_drone_carry-repair-rep2",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The mission requires a drone to carry the toy to the table, but drone_1 has a maximum payload capacity of 0 kg (no payload capability, cargo: false), and puppypi_1 also has cargo: false and cannot pick up or carry objects. Therefore, no robot in the fleet is capable of carrying objects."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-inf_push-no_repair-rep2",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The mission requires pushing an object (foam_brick), but the only available robot in the fleet (puppypi_1) lacks manipulation or pushing capabilities, supporting only movement, search, and inspection actions."
+  ]
+}

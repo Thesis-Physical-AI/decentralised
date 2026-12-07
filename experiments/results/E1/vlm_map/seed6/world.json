@@ -1,0 +1,133 @@
+{
+  "robot": {
+    "id": "puppypi_1",
+    "start": [
+      -1.13,
+      0.268,
+      -50.0
+    ]
+  },
+  "room": {
+    "size": [
+      4.0,
+      4.0
+    ],
+    "wall_height": 0.25,
+    "wall_color": [
+      0.75,
+      0.75,
+      0.72
+    ]
+  },
+  "entities": {
+    "living_room": {
+      "kind": "room",
+      "description": "a room"
+    },
+    "table": {
+      "kind": "surface",
+      "in": "living_room",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.4,
+          0.6,
+          0.08
+        ],
+        "color": [
+          0.55,
+          0.35,
+          0.2
+        ]
+      },
+      "description": "a brown box",
+      "position": [
+        0.69,
+        -0.656,
+        0.04
+      ],
+      "approach": [
+        0.04,
+        -0.656,
+        0
+      ]
+    },
+    "apple": {
+      "kind": "object",
+      "in": "table",
+      "weight_kg": 0.15,
+      "shape": {
+        "type": "sphere",
+        "radius": 0.05,
+        "color": [
+          0.9,
+          0.05,
+          0.05
+        ]
+      },
+      "description": "a red ball",
+      "position": [
+        0.69,
+        -0.656,
+        0.13
+      ]
+    },
+    "crate": {
+      "kind": "container",
+      "in": "living_room",
+      "shape": {
+        "type": "box",
+        "size": [
+          0.3,
+          0.3,
+          0.25
+        ],
+        "color": [
+          0.1,
+          0.2,
+          0.8
+        ]
+      },
+      "description": "a blue box",
+      "position": [
+        -0.035,
+        0.795,
+        0.125
+      ],
+      "approach": [
+        -0.035,
+        0.145,
+        90
+      ]
+    },
+    "toy": {
+      "kind": "object",
+      "in": "living_room",
+      "shape": {
+        "type": "sphere",
+        "radius": 0.05,
+        "color": [
+          0.95,
+          0.85,
+          0.1
+        ]
+      },
+      "description": "a yellow ball",
+      "position": [
+        -0.918,
+        -1.339,
+        0.05
+      ],
+      "approach": [
+        -0.918,
+        -0.689,
+        -90
+      ],
+      "present_in_sim": true
+    }
+  },
+  "layout": {
+    "seed": 6,
+    "generator": "experiments/layouts.py"
+  }
+}

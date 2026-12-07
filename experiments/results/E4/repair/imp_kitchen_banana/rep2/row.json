@@ -1,0 +1,21 @@
+{
+  "prompt_id": "imp_kitchen_banana",
+  "condition": "repair",
+  "rep": 2,
+  "seconds": 8.43,
+  "gemini_transient_retries": 0,
+  "category": "implicit allocation",
+  "status": "ready",
+  "tokens": 7221,
+  "gemini_calls": 2,
+  "interface_warnings": 2,
+  "error": "",
+  "isaac_executable": true,
+  "steps": 1,
+  "robots": "drone_1",
+  "actions": "inspect",
+  "unassigned": 0,
+  "parallel": false,
+  "feasible_ok": true,
+  "all_ok": true
+}

@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-absent_robot_turtlebot-no_repair-rep2",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The user requested to send the turtlebot to inspect the crate, but the turtlebot is not present in the current fleet (available robots are drone_1 and puppypi_1)."
+  ]
+}

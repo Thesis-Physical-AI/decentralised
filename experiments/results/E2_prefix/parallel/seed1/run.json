@@ -1,0 +1,8 @@
+{
+  "experiment": "E2",
+  "condition": "parallel",
+  "seed": 1,
+  "exit_code": 2,
+  "wall_s": 548.2,
+  "scored": true
+}

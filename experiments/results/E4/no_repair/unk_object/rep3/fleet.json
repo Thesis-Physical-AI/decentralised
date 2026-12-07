@@ -1,0 +1,125 @@
+{
+  "_comment": "Robots available to the orchestrator and the action list of each. Edit to match the deployment. Argument kinds: object, container, door, surface, room, carrier (a robot with cargo: true), any; 'object' also accepts containers and doors.",
+  "robots": [
+    {
+      "id": "drone_1",
+      "role": "Local Isaac Sim quadcopter (only when included in the scene): flies to a viewpoint facing its target and checks it with its camera. Movement, search and inspection only; no payload. It works in parallel with PuppyPi.",
+      "max_payload_kg": 0,
+      "cargo": false,
+      "actions": {
+        "movetowards": {
+          "syntax": "[movetowards] <room>/<surface>/<object>",
+          "args": {
+            "target": [
+              "room",
+              "surface",
+              "object",
+              "carrier"
+            ]
+          }
+        },
+        "search": {
+          "syntax": "[search] <object> in <room>/<surface>/<container>",
+          "args": {
+            "object": [
+              "object"
+            ],
+            "area": [
+              "room",
+              "surface",
+              "container"
+            ]
+          }
+        },
+        "inspect": {
+          "syntax": "[inspect] <anything>",
+          "args": {
+            "target": [
+              "any"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "puppypi_1",
+      "role": "Local Isaac Sim PuppyPi has no manipulator; it supports movement, search and inspection only.",
+      "max_payload_kg": 0.2,
+      "cargo": false,
+      "actions": {
+        "movetowards": {
+          "syntax": "[movetowards] <room>/<surface>/<object>",
+          "args": {
+            "target": [
+              "room",
+              "surface",
+              "object",
+              "carrier"
+            ]
+          }
+        },
+        "search": {
+          "syntax": "[search] <object> in <room>/<surface>/<container>",
+          "args": {
+            "object": [
+              "object"
+            ],
+            "area": [
+              "room",
+              "surface",
+              "container"
+            ]
+          }
+        },
+        "inspect": {
+          "syntax": "[inspect] <anything>",
+          "args": {
+            "target": [
+              "any"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "turtlebot_1",
+      "role": "Transporter: heavier objects, carries several at once on its cargo tray. Arm opens containers but not doors.",
+      "max_payload_kg": 0.5,
+      "cargo": true,
+      "actions": {
+        "movetowards": {
+          "syntax": "[movetowards] <room>/<surface>/<object>",
+          "args": {
+            "target": [
+              "room",
+              "surface",
+              "object",
+              "carrier"
+            ]
+          }
+        },
+        "search": {
+          "syntax": "[search] <object> in <room>/<surface>/<container>",
+          "args": {
+            "object": [
+              "object"
+            ],
+            "area": [
+              "room",
+              "surface",
+              "container"
+            ]
+          }
+        },
+        "inspect": {
+          "syntax": "[inspect] <anything>",
+          "args": {
+            "target": [
+              "any"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "prompt_id": "imp_find_toy",
+  "condition": "no_repair",
+  "rep": 3,
+  "seconds": 2.01,
+  "gemini_transient_retries": 0,
+  "category": "implicit allocation",
+  "status": "invalid_or_error",
+  "tokens": 2658,
+  "gemini_calls": 1,
+  "interface_warnings": 0,
+  "error": "Model output failed the task contract after bounded repair.",
+  "feasible_ok": false,
+  "all_ok": false
+}

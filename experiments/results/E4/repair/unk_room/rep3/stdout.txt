@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-unk_room-repair-rep3",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The requested mission is to search for the remote in the garage, but the garage is not present in the world entities (only lounge is present)."
+  ]
+}

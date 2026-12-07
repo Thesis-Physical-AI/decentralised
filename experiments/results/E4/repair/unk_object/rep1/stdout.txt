@@ -1,0 +1,8 @@
+{
+  "mission_id": "E4-unk_object-repair-rep1",
+  "status": "infeasible",
+  "questions": [],
+  "reasons": [
+    "The requested mission is to find a cat in the living_room, but the world entities and fleet capabilities do not contain any entity of kind 'cat' or any object representing a cat, making the objective impossible to fulfill with the current environment data."
+  ]
+}

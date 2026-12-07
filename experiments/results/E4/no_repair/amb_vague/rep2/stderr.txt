@@ -1,0 +1,2 @@
+No dispatch plan published.
+Gemini response 1 token usage: input=2672, output=91, thinking=unknown, total=2763

@@ -1,0 +1,10 @@
+{
+  "mission_id": "E4-exp_drone_inspect-no_repair-rep2",
+  "status": "needs_clarification",
+  "questions": [
+    "The previous inspection attempt of the crate by drone_1 failed because the crate was not found from the attempted viewpoint. Since drone_1 has already searched the living_room and failed to locate the crate, please confirm the exact location of the crate or specify an unsearched area to inspect."
+  ],
+  "reasons": [
+    "OBJECT_NOT_FOUND encountered for the crate in the living_room during the previous attempt. Without a new known location or a different unsearched region, a retry cannot succeed."
+  ]
+}

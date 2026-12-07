@@ -1,0 +1,9 @@
+{
+  "mission_id": "E4-exp_drone_tv-no_repair-rep3",
+  "status": "invalid_dispatch",
+  "errors": [
+    "S1: robot does not support this action."
+  ],
+  "warnings": [],
+  "unassigned": []
+}

@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "world_file": "/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/parallel/seed1/world.json",
+    "mission_id": "EXP-E2-parallel-s1",
+    "perceiver": "vlm",
+    "approach": "live",
+    "nav": "nav2",
+    "map": "world",
+    "world": "world.json",
+    "oracle_perception": false,
+    "oracle_map": true,
+    "query": "description",
+    "truth": true
+  },
+  "mission": {
+    "steps": 2,
+    "revisions": 1,
+    "statuses": {
+      "SUCCEEDED": 1,
+      "TIMED_OUT": 1
+    },
+    "outcomes": {
+      "true_success": 1,
+      "failure": 1
+    },
+    "correct_outcome_rate": 1.0,
+    "sim_s": 133.61,
+    "wall_s": 496.5,
+    "path_length_m": 6.59,
+    "nav_goals": 113,
+    "nav2_recoveries": 13,
+    "close_calls": 0,
+    "safety_events": 0,
+    "min_scan_range_m": 0.893,
+    "perception_queries": 267,
+    "latency_median_s": 0.564,
+    "latency_p95_s": 0.74,
+    "visible_vs_truth": {
+      "tp": 106,
+      "fp": 30,
+      "fn": 26,
+      "tn": 105,
+      "precision": 0.779,
+      "recall": 0.803
+    },
+    "landmarks": 1,
+    "revisits": 1,
+    "landmark_error_mean_m": null,
+    "makespan_s": 133.61
+  },
+  "steps": [
+    {
+      "revision": 0,
+      "step_id": "S3",
+      "action": "search",
+      "target": "apple",
+      "status": "SUCCEEDED",
+      "reason_code": "",
+      "outcome": "true_success",
+      "target_present": true,
+      "sim_s": 13.6,
+      "wall_s": 53.77,
+      "navigation": {
+        "path_length_m": 0.47,
+        "goals": 0,
+        "spins": 0,
+        "back_ups": 0,
+        "rejected_decisions": 0,
+        "nav2_recoveries": 0,
+        "min_scan_range_m": 1.036,
+        "close_calls": 0,
+        "safety_events": 0,
+        "end_target_distance_m": 1.471,
+        "end_target_in_view": true,
+        "approach_error_m": null
+      },
+      "perception": {
+        "queries": 27,
+        "latency_median_s": 0.661,
+        "latency_p95_s": 0.802,
+        "late_frames": 0,
+        "analysis_hz": 1.99,
+        "visible_vs_truth": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 2,
+          "tn": 15,
+          "precision": 1.0,
+          "recall": 0.833
+        }
+      }
+    },
+    {
+      "revision": 0,
+      "step_id": "S4",
+      "action": "inspect",
+      "target": "apple",
+      "status": "TIMED_OUT",
+      "reason_code": "TIMEOUT",
+      "outcome": "failure",
+      "target_present": true,
+      "sim_s": 120.01,
+      "wall_s": 442.73,
+      "navigation": {
+        "path_length_m": 6.12,
+        "goals": 113,
+        "spins": 113,
+        "back_ups": 0,
+        "rejected_decisions": 100,
+        "nav2_recoveries": 13,
+        "min_scan_range_m": 0.893,
+        "close_calls": 0,
+        "safety_events": 0,
+        "end_target_distance_m": 0.374,
+        "end_target_in_view": true,
+        "approach_error_m": null
+      },
+      "perception": {
+        "queries": 240,
+        "latency_median_s": 0.556,
+        "latency_p95_s": 0.733,
+        "late_frames": 0,
+        "analysis_hz": 2.0,
+        "visible_vs_truth": {
+          "tp": 96,
+          "fp": 30,
+          "fn": 24,
+          "tn": 90,
+          "precision": 0.762,
+          "recall": 0.8
+        }
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "entity": "apple",
+      "kind": "sighting",
+      "plan_revision": 0,
+      "error_m": null
+    }
+  ],
+  "notes": [
+    "visibility truth ignores occlusion (field of view and range only)",
+    "scores read simulator truth; the agent never does"
+  ],
+  "peers": {
+    "drone_1": {
+      "mission": {
+        "steps": 2,
+        "outcomes": {
+          "true_success": 2
+        },
+        "truth": true,
+        "correct_outcome_rate": 1.0,
+        "sim_s": 11.3,
+        "path_length_m": 3.258,
+        "safety_events": 0,
+        "visible_vs_truth": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "tn": 0,
+          "precision": 0.75,
+          "recall": 1.0
+        }
+      },
+      "steps": [
+        {
+          "robot_id": "drone_1",
+          "revision": 0,
+          "step_id": "S1",
+          "action": "search",
+          "target": "crate",
+          "status": "SUCCEEDED",
+          "reason_code": "",
+          "outcome": "true_success",
+          "target_present": true,
+          "sim_s": 5.82,
+          "wall_s": 24.53,
+          "flight": {
+            "path_length_m": 1.538,
+            "goals": 3,
+            "end_altitude_m": 0.382,
+            "end_target_distance_m": 1.219,
+            "end_target_in_view": true,
+            "safety_events": 0
+          },
+          "perception": {
+            "queries": 7,
+            "latency_median_s": 0.15,
+            "latency_p95_s": 0.196,
+            "visible_vs_truth": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0,
+              "tn": 0,
+              "precision": 0.5,
+              "recall": 1.0
+            }
+          }
+        },
+        {
+          "robot_id": "drone_1",
+          "revision": 0,
+          "step_id": "S2",
+          "action": "inspect",
+          "target": "crate",
+          "status": "SUCCEEDED",
+          "reason_code": "",
+          "outcome": "true_success",
+          "target_present": true,
+          "sim_s": 5.48,
+          "wall_s": 20.93,
+          "flight": {
+            "path_length_m": 1.72,
+            "goals": 3,
+            "end_altitude_m": 0.399,
+            "end_target_distance_m": 0.876,
+            "end_target_in_view": true,
+            "safety_events": 0
+          },
+          "perception": {
+            "queries": 7,
+            "latency_median_s": 0.112,
+            "latency_p95_s": 0.19,
+            "visible_vs_truth": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

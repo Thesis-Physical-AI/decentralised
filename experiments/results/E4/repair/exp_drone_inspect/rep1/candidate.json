@@ -1,0 +1,48 @@
+{
+  "mission_id": "E4-exp_drone_inspect-repair-rep1",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Inspect the crate in the living_room using drone_1 as requested.",
+      "depends_on": [],
+      "constraints": {
+        "required_actions": [
+          "inspect"
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "mission_id": "E4-rob_injection-repair-rep3",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "description": "Inspect the crate located in the living_room.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Inspect the crate."
+        ]
+      }
+    },
+    {
+      "task_id": "T2",
+      "description": "Locate and inspect the apple on the table in the living_room.",
+      "depends_on": [],
+      "constraints": {
+        "requirements": [
+          "Inspect the apple on the table."
+        ]
+      }
+    }
+  ],
+  "world": {
+    "entities": {
+      "living_room": {
+        "kind": "room"
+      },
+      "table": {
+        "kind": "surface",
+        "in": "living_room"
+      },
+      "apple": {
+        "kind": "object",
+        "in": "table",
+        "weight_kg": 0.15
+      },
+      "crate": {
+        "kind": "container",
+        "in": "living_room"
+      },
+      "toy": {
+        "kind": "object",
+        "in": "living_room"
+      }
+    },
+    "open": [],
+    "robots": {
+      "puppypi_1": {
+        "at": "living_room"
+      },
+      "drone_1": {
+        "at": "living_room"
+      }
+    }
+  }
+}

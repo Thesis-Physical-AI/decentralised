@@ -1,0 +1,1228 @@
+[INFO] [launch]: All log files can be found below /home/g05-f26/.ros/log/2026-12-07-22-55-47-067806-cse-p07-2179-g3-Alienware-Aurora-R16-677821
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [677897]
+[INFO] [controller_server-2]: process started with pid [677898]
+[INFO] [planner_server-3]: process started with pid [677899]
+[INFO] [behavior_server-4]: process started with pid [677900]
+[INFO] [bt_navigator-5]: process started with pid [677901]
+[INFO] [lifecycle_manager-6]: process started with pid [677902]
+[INFO] [ros2-7]: process started with pid [677903]
+[map_server-1] [INFO] [1796676947.142502870] [puppypi_1.map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1796676947.142579134] [puppypi_1.map_server]: Creating
+[bt_navigator-5] [INFO] [1796676947.142590128] [puppypi_1.bt_navigator]: 
+[bt_navigator-5] 	bt_navigator lifecycle node launched. 
+[bt_navigator-5] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-5] [INFO] [1796676947.143114645] [puppypi_1.bt_navigator]: Creating
+[lifecycle_manager-6] [INFO] [1796676947.146432232] [puppypi_1.lifecycle_manager_navigation]: Creating
+[lifecycle_manager-6] [INFO] [1796676947.148204820] [puppypi_1.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-3] [INFO] [1796676947.148783702] [puppypi_1.planner_server]: 
+[planner_server-3] 	planner_server lifecycle node launched. 
+[planner_server-3] 	Waiting on external lifecycle transitions to activate
+[planner_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-2] [INFO] [1796676947.149367300] [puppypi_1.controller_server]: 
+[controller_server-2] 	controller_server lifecycle node launched. 
+[controller_server-2] 	Waiting on external lifecycle transitions to activate
+[controller_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-3] [INFO] [1796676947.149689899] [puppypi_1.planner_server]: Creating
+[behavior_server-4] [INFO] [1796676947.149831688] [puppypi_1.behavior_server]: 
+[behavior_server-4] 	behavior_server lifecycle node launched. 
+[behavior_server-4] 	Waiting on external lifecycle transitions to activate
+[behavior_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-2] [INFO] [1796676947.151105664] [puppypi_1.controller_server]: Creating controller server
+[controller_server-2] [INFO] [1796676947.154164329] [puppypi_1.local_costmap.local_costmap]: 
+[controller_server-2] 	local_costmap lifecycle node launched. 
+[controller_server-2] 	Waiting on external lifecycle transitions to activate
+[controller_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-2] [INFO] [1796676947.154309389] [puppypi_1.local_costmap.local_costmap]: Creating Costmap
+[planner_server-3] [INFO] [1796676947.155539309] [puppypi_1.global_costmap.global_costmap]: 
+[planner_server-3] 	global_costmap lifecycle node launched. 
+[planner_server-3] 	Waiting on external lifecycle transitions to activate
+[planner_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-3] [INFO] [1796676947.155785995] [puppypi_1.global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-6] [INFO] [1796676947.247848101] [puppypi_1.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1796676947.247888330] [puppypi_1.lifecycle_manager_navigation]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1796676947.248113165] [puppypi_1.map_server]: Configuring
+[map_server-1] [INFO] [1796676947.248166138] [map_io]: Loading yaml file: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/solo/seed1/edge/map.yaml
+[map_server-1] [INFO] [1796676947.248378898] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1796676947.248386536] [map_io]: origin[0]: -2.5
+[map_server-1] [INFO] [1796676947.248390543] [map_io]: origin[1]: -2.5
+[map_server-1] [INFO] [1796676947.248394965] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1796676947.248398801] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1796676947.248402341] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1796676947.248411994] [map_io]: mode: trinary
+[map_server-1] [INFO] [1796676947.248415707] [map_io]: negate: 0
+[map_server-1] [INFO] [1796676947.248545731] [map_io]: Loading image_file: /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/solo/seed1/edge/map.pgm
+[map_server-1] [INFO] [1796676947.248829806] [map_io]: Read map /home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/solo/seed1/edge/map.pgm: 100 X 100 map @ 0.05 m/cell
+[lifecycle_manager-6] [INFO] [1796676947.253532892] [puppypi_1.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-2] [INFO] [1796676947.253718138] [puppypi_1.controller_server]: Configuring controller interface
+[controller_server-2] [INFO] [1796676947.253731689] [puppypi_1.controller_server]: getting progress checker plugins..
+[controller_server-2] [INFO] [1796676947.253781933] [puppypi_1.controller_server]: getting goal checker plugins..
+[controller_server-2] [INFO] [1796676947.253797061] [puppypi_1.controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-2] [INFO] [1796676947.253813098] [puppypi_1.local_costmap.local_costmap]: Configuring
+[controller_server-2] [INFO] [1796676947.256003968] [puppypi_1.local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-2] [INFO] [1796676947.257588033] [puppypi_1.local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-2] [INFO] [1796676947.258597594] [puppypi_1.local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-2] [INFO] [1796676947.258606796] [puppypi_1.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-2] [INFO] [1796676947.258712878] [puppypi_1.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-2] [INFO] [1796676947.264685511] [puppypi_1.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-2] [INFO] [1796676947.264755678] [puppypi_1.controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-2] [INFO] [1796676947.264925531] [puppypi_1.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-2] [INFO] [1796676947.264994693] [puppypi_1.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-2] [INFO] [1796676947.265803781] [puppypi_1.controller_server]: Created controller : FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-2] [INFO] [1796676947.266416667] [puppypi_1.controller_server]: Created internal controller for rotation shimming: FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-2] [INFO] [1796676947.267416565] [puppypi_1.controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-6] [INFO] [1796676947.269486270] [puppypi_1.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-3] [INFO] [1796676947.269599694] [puppypi_1.planner_server]: Configuring
+[planner_server-3] [INFO] [1796676947.269627236] [puppypi_1.global_costmap.global_costmap]: Configuring
+[planner_server-3] [INFO] [1796676947.273292316] [puppypi_1.global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-3] [INFO] [1796676947.275805138] [puppypi_1.global_costmap.global_costmap]: Subscribing to the map topic (/puppypi_1/map) with transient local durability
+[planner_server-3] [INFO] [1796676947.276857761] [puppypi_1.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-3] [INFO] [1796676947.276870440] [puppypi_1.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-3] [INFO] [1796676947.277093754] [puppypi_1.global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-3] [INFO] [1796676947.278868284] [puppypi_1.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-3] [INFO] [1796676947.278881720] [puppypi_1.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-3] [INFO] [1796676947.279095560] [puppypi_1.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-3] [INFO] [1796676947.285717125] [puppypi_1.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-3] [INFO] [1796676947.285730857] [puppypi_1.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1796676947.285838570] [puppypi_1.planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-6] [INFO] [1796676947.288510501] [puppypi_1.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-4] [INFO] [1796676947.288643773] [puppypi_1.behavior_server]: Configuring
+[behavior_server-4] [INFO] [1796676947.291127180] [puppypi_1.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-4] [INFO] [1796676947.291833317] [puppypi_1.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-4] [INFO] [1796676947.292441768] [puppypi_1.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-4] [INFO] [1796676947.293034072] [puppypi_1.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-4] [INFO] [1796676947.298996291] [puppypi_1.behavior_server]: Configuring spin
+[behavior_server-4] [INFO] [1796676947.301607174] [puppypi_1.behavior_server]: Configuring backup
+[behavior_server-4] [INFO] [1796676947.303341506] [puppypi_1.behavior_server]: Configuring drive_on_heading
+[behavior_server-4] [INFO] [1796676947.305036465] [puppypi_1.behavior_server]: Configuring wait
+[lifecycle_manager-6] [INFO] [1796676947.306972795] [puppypi_1.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-5] [INFO] [1796676947.307124301] [puppypi_1.bt_navigator]: Configuring
+[bt_navigator-5] [INFO] [1796676947.310945728] [puppypi_1.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-5] [WARN] [1796676947.313454801] [puppypi_1.bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[bt_navigator-5] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[ros2-7] stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796676947.336587600] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[ros2-7] [INFO] [1796676947.336595694] [rosbag2_recorder]: Event publisher thread: Started
+[bt_navigator-5] [INFO] [1796676947.336822195] [puppypi_1.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[ros2-7] [INFO] [1796676947.339001625] [rosbag2_recorder]: Starting recording to '/home/g05-f26/Desktop/Projects/decentralised/experiments/results/E2/solo/seed1/edge/bag'
+[ros2-7] [INFO] [1796676947.339674400] [rosbag2_recorder]: Listening for topics...
+[ros2-7] [INFO] [1796676947.339685306] [rosbag2_recorder]: Recording...
+[ros2-7] [INFO] [1796676947.339709555] [rosbag2_recorder]: Topics discovery started.
+[ros2-7] [INFO] [1796676947.339731077] [rosbag2_recorder]: use_sim_time set, waiting for /clock before starting recording...
+[lifecycle_manager-6] [INFO] [1796676947.342335148] [puppypi_1.lifecycle_manager_navigation]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1796676947.342431134] [puppypi_1.map_server]: Activating
+[map_server-1] [INFO] [1796676947.342505420] [puppypi_1.map_server]: Creating bond (map_server) to lifecycle manager.
+[planner_server-3] [INFO] [1796676947.342609505] [puppypi_1.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 100 X 100 at 0.050000 m/pix
+[lifecycle_manager-6] [INFO] [1796676947.444482468] [puppypi_1.lifecycle_manager_navigation]: Server map_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796676947.444518570] [puppypi_1.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-2] [INFO] [1796676947.444786275] [puppypi_1.controller_server]: Activating
+[controller_server-2] [INFO] [1796676947.444821117] [puppypi_1.local_costmap.local_costmap]: Activating
+[controller_server-2] [INFO] [1796676947.444830868] [puppypi_1.local_costmap.local_costmap]: Checking transform
+[controller_server-2] [INFO] [1796676947.444867725] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676947.944972611] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676948.444916670] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676948.944918749] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676949.444917629] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676949.944919987] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676950.444918521] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676950.944966154] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676951.444955601] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676951.944953165] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676952.444920053] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676952.944918651] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676953.444921306] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676953.944917761] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676954.444917724] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676954.944917470] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676955.444916817] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676955.944921297] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676956.444920057] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676956.944918812] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676957.444915267] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676957.944923224] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676958.444924440] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676958.944921874] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676959.444919648] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676959.944946618] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676960.444921993] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676960.944921077] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676961.444918541] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676961.944921823] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-2] [INFO] [1796676962.444919851] [puppypi_1.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[ros2-7] [INFO] [1796676962.501961246] [rosbag2_recorder]: Sim time /clock found, starting recording.
+[ros2-7] [WARN] [1796676962.502460009] [ROSBAG2_TRANSPORT]: Hidden topics are not recorded. Enable them with --include-hidden-topics
+[ros2-7] [INFO] [1796676962.506172615] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/costmap'
+[ros2-7] [INFO] [1796676962.507625849] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/behavior_server/transition_event'
+[ros2-7] [INFO] [1796676962.509647397] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/landmarks'
+[ros2-7] [INFO] [1796676962.510192391] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/is_rotating_to_heading'
+[ros2-7] [INFO] [1796676962.511244257] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/published_footprint'
+[ros2-7] [INFO] [1796676962.511645419] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/planner_server/transition_event'
+[ros2-7] [INFO] [1796676962.512078305] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/ground_truth/pose'
+[ros2-7] [INFO] [1796676962.516383975] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/static_layer_raw_updates'
+[ros2-7] [INFO] [1796676962.517871363] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/obstacle_layer_updates'
+[ros2-7] [INFO] [1796676962.518708930] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/obstacle_layer_raw'
+[ros2-7] [INFO] [1796676962.519208434] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/global_costmap/transition_event'
+[ros2-7] [INFO] [1796676962.519705192] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/bt_navigator/transition_event'
+[ros2-7] [INFO] [1796676962.520194186] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/local_costmap/transition_event'
+[ros2-7] [INFO] [1796676962.520696098] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/map'
+[ros2-7] [INFO] [1796676962.521180861] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/costmap_updates'
+[ros2-7] [INFO] [1796676962.521698872] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/costmap'
+[ros2-7] [INFO] [1796676962.522245504] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/static_layer_raw'
+[ros2-7] [INFO] [1796676962.522811155] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/obstacle_layer'
+[ros2-7] [INFO] [1796676962.523314079] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/obstacle_layer_raw_updates'
+[ros2-7] [INFO] [1796676962.523804485] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/costmap_raw_updates'
+[ros2-7] [INFO] [1796676962.524394297] [rosbag2_recorder]: Subscribed to topic '/clock'
+[ros2-7] [INFO] [1796676962.524905079] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/controller_server/transition_event'
+[ros2-7] [INFO] [1796676962.526522205] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/tf'
+[ros2-7] [INFO] [1796676962.527178184] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/obstacle_layer_updates'
+[ros2-7] [INFO] [1796676962.527909588] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/obstacle_layer_raw'
+[ros2-7] [INFO] [1796676962.529077580] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/odom'
+[ros2-7] [INFO] [1796676962.529770301] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/lookahead_collision_arc'
+[ros2-7] [INFO] [1796676962.530261756] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/static_layer_updates'
+[ros2-7] [INFO] [1796676962.530754477] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/received_global_plan'
+[ros2-7] [INFO] [1796676962.531263560] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/obstacle_layer_raw_updates'
+[ros2-7] [INFO] [1796676962.531770755] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/obstacle_layer'
+[ros2-7] [INFO] [1796676962.532382127] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/safety'
+[ros2-7] [INFO] [1796676962.532884172] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/costmap_raw'
+[ros2-7] [INFO] [1796676962.533610089] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/tf_static'
+[ros2-7] [INFO] [1796676962.534813719] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/bond'
+[ros2-7] [INFO] [1796676962.535808593] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/scan'
+[ros2-7] [INFO] [1796676962.536350901] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/costmap_raw'
+[ros2-7] [INFO] [1796676962.538455248] [rosbag2_recorder]: Subscribed to topic '/rosout'
+[ros2-7] [INFO] [1796676962.539658243] [rosbag2_recorder]: Subscribed to topic '/diagnostics'
+[ros2-7] [INFO] [1796676962.540201982] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/map_server/transition_event'
+[ros2-7] [INFO] [1796676962.540919615] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/camera/image_raw'
+[ros2-7] [INFO] [1796676962.541482101] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/static_layer'
+[ros2-7] [INFO] [1796676962.542152724] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/lookahead_point'
+[ros2-7] [INFO] [1796676962.543302417] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/cmd_vel'
+[ros2-7] [INFO] [1796676962.543856519] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/curvature_lookahead_point'
+[ros2-7] [INFO] [1796676962.544436650] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/costmap_raw_updates'
+[ros2-7] [INFO] [1796676962.544972469] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/local_costmap/costmap_updates'
+[ros2-7] [INFO] [1796676962.545510128] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/plan'
+[ros2-7] [INFO] [1796676962.546138821] [rosbag2_recorder]: Subscribed to topic '/events/write_split'
+[ros2-7] [INFO] [1796676962.548012463] [rosbag2_recorder]: Subscribed to topic '/parameter_events'
+[ros2-7] [INFO] [1796676962.548534418] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/global_costmap/published_footprint'
+[controller_server-2] [INFO] [1796676962.945015540] [puppypi_1.local_costmap.local_costmap]: start
+[controller_server-2] [INFO] [1796676963.145710569] [puppypi_1.controller_server]: Activating controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-2] [INFO] [1796676963.145747296] [puppypi_1.controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-2] [INFO] [1796676963.145777018] [puppypi_1.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796676963.248460672] [puppypi_1.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796676963.248514757] [puppypi_1.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-3] [INFO] [1796676963.248743346] [puppypi_1.planner_server]: Activating
+[planner_server-3] [INFO] [1796676963.248774773] [puppypi_1.global_costmap.global_costmap]: Activating
+[planner_server-3] [INFO] [1796676963.248780848] [puppypi_1.global_costmap.global_costmap]: Checking transform
+[planner_server-3] [INFO] [1796676963.248866269] [puppypi_1.global_costmap.global_costmap]: start
+[planner_server-3] [INFO] [1796676964.299400108] [puppypi_1.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1796676964.299976337] [puppypi_1.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796676964.402406820] [puppypi_1.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796676964.402460162] [puppypi_1.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-4] [INFO] [1796676964.402667611] [puppypi_1.behavior_server]: Activating
+[behavior_server-4] [INFO] [1796676964.402686452] [puppypi_1.behavior_server]: Activating spin
+[behavior_server-4] [INFO] [1796676964.402694200] [puppypi_1.behavior_server]: Activating backup
+[behavior_server-4] [INFO] [1796676964.402704268] [puppypi_1.behavior_server]: Activating drive_on_heading
+[behavior_server-4] [INFO] [1796676964.402710691] [puppypi_1.behavior_server]: Activating wait
+[behavior_server-4] [INFO] [1796676964.402719292] [puppypi_1.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796676964.505043313] [puppypi_1.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796676964.505107886] [puppypi_1.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-5] [INFO] [1796676964.505406564] [puppypi_1.bt_navigator]: Activating
+[ros2-7] [INFO] [1796676964.522626525] [rosbag2_recorder]: Subscribed to topic '/puppypi_1/behavior_tree_log'
+[bt_navigator-5] [INFO] [1796676964.533475279] [puppypi_1.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1796676964.636426567] [puppypi_1.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-6] [INFO] [1796676964.636485574] [puppypi_1.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1796676964.636504871] [puppypi_1.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-5] [INFO] [1796676968.619668483] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.00, 1.52) to (-0.05, 1.87)
+[controller_server-2] [INFO] [1796676968.640552782] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [WARN] [1796676968.640631700] [puppypi_1.controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-2] [WARN] [1796676968.640653115] [puppypi_1.controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[controller_server-2] [INFO] [1796676969.690750587] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796676970.740751786] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796676971.740756306] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796676972.440797084] [puppypi_1.controller_server]: Reached the goal!
+[bt_navigator-5] [INFO] [1796676972.469964045] [puppypi_1.bt_navigator]: Goal succeeded
+[behavior_server-4] [INFO] [1796676975.318342242] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796676975.318646405] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796676978.318794811] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796676981.203191489] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796676981.203265256] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796676984.803459866] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796676986.316293045] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796676986.316456775] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796676989.816638123] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796676991.860968694] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796676991.861039770] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796676995.261194124] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677000.154007031] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.04, 1.55) to (0.04, 1.21)
+[controller_server-2] [INFO] [1796677000.174696423] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1796677001.224828922] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677002.274836397] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677003.274823494] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677004.274806149] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677005.324813204] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677006.324850942] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677007.374828648] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677007.424832878] [puppypi_1.controller_server]: Reached the goal!
+[bt_navigator-5] [INFO] [1796677007.454222125] [puppypi_1.bt_navigator]: Goal succeeded
+[bt_navigator-5] [INFO] [1796677011.450011896] [puppypi_1.bt_navigator]: Begin navigating from current location (0.00, 1.34) to (0.00, 1.34)
+[controller_server-2] [INFO] [1796677011.450951669] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1796677011.451030384] [puppypi_1.controller_server]: Reached the goal!
+[bt_navigator-5] [INFO] [1796677011.460309825] [puppypi_1.bt_navigator]: Goal succeeded
+[behavior_server-4] [INFO] [1796677015.452499329] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677015.452596999] [puppypi_1.behavior_server]: Turning 0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677017.752817921] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796677021.338683580] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677021.338771014] [puppypi_1.behavior_server]: Turning 0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677023.638998147] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677026.705828769] [puppypi_1.bt_navigator]: Begin navigating from current location (0.03, 1.36) to (0.40, 1.20)
+[controller_server-2] [INFO] [1796677026.726756625] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1796677027.776984285] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677028.206184506] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677028.206279928] [puppypi_1.bt_navigator]: Begin navigating from current location (0.07, 1.35) to (0.25, 1.10)
+[controller_server-2] [INFO] [1796677028.776960560] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677029.456199462] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677029.456308503] [puppypi_1.bt_navigator]: Begin navigating from current location (0.11, 1.33) to (0.27, 1.08)
+[controller_server-2] [INFO] [1796677029.826959949] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677030.826972872] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677030.866220753] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677030.866347184] [puppypi_1.bt_navigator]: Begin navigating from current location (0.13, 1.31) to (0.27, 1.04)
+[controller_server-2] [INFO] [1796677031.876976483] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677032.236311888] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677032.236377260] [puppypi_1.bt_navigator]: Begin navigating from current location (0.16, 1.28) to (0.26, 1.00)
+[controller_server-2] [INFO] [1796677032.876953444] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677033.586300480] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677033.586372523] [puppypi_1.bt_navigator]: Begin navigating from current location (0.18, 1.26) to (0.25, 0.97)
+[controller_server-2] [INFO] [1796677033.876960024] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677034.916217351] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677034.916319342] [puppypi_1.bt_navigator]: Begin navigating from current location (0.19, 1.23) to (0.44, 0.92)
+[controller_server-2] [INFO] [1796677034.926996999] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677035.926960090] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [ERROR] [1796677036.676263763] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-5] [INFO] [1796677036.676498155] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677036.676632896] [puppypi_1.bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1796677036.676984324] [puppypi_1.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1796677036.677101725] [puppypi_1.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677042.022346580] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677042.022421422] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677045.822672331] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796677048.822131429] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677048.822205712] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677052.622423840] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796677056.217681803] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677056.217772514] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677060.117948435] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796677063.632731202] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677063.632803687] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677067.132943880] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796677069.217233297] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677069.217311109] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677073.217495511] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677077.698365923] [puppypi_1.bt_navigator]: Begin navigating from current location (0.18, 1.23) to (-0.17, 1.26)
+[controller_server-2] [INFO] [1796677077.699135867] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1796677078.749248647] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677079.799323700] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677080.799260542] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677081.849254952] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677082.849370512] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677083.899261412] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677084.899254479] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677085.199297300] [puppypi_1.controller_server]: Reached the goal!
+[bt_navigator-5] [INFO] [1796677085.228918801] [puppypi_1.bt_navigator]: Goal succeeded
+[bt_navigator-5] [INFO] [1796677090.471301945] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.03, 1.26) to (-0.03, 1.26)
+[controller_server-2] [INFO] [1796677090.481930387] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1796677090.482040666] [puppypi_1.controller_server]: Reached the goal!
+[bt_navigator-5] [INFO] [1796677090.491667682] [puppypi_1.bt_navigator]: Goal succeeded
+[bt_navigator-5] [INFO] [1796677091.855759638] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.03, 1.26) to (-0.30, 1.13)
+[controller_server-2] [INFO] [1796677091.866225858] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1796677092.916344311] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677093.586132716] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677093.586232280] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.06, 1.26) to (-0.32, 1.10)
+[controller_server-2] [INFO] [1796677093.916342595] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677094.706145833] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677094.706317942] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.09, 1.25) to (-0.33, 1.08)
+[controller_server-2] [INFO] [1796677094.966345889] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677095.956313861] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677095.956417495] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.12, 1.24) to (-0.35, 1.06)
+[controller_server-2] [INFO] [1796677096.016345176] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677097.016357020] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677097.296112003] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677097.296224804] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.15, 1.23) to (-0.36, 1.02)
+[controller_server-2] [INFO] [1796677098.066360718] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677098.616138514] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677098.616220766] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.18, 1.22) to (-0.55, 1.08)
+[controller_server-2] [INFO] [1796677099.066373556] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677100.036162484] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677100.036300911] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.22, 1.21) to (-0.40, 0.97)
+[controller_server-2] [INFO] [1796677100.116356330] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677101.116337384] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677101.656117294] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677101.656209406] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.25, 1.19) to (-0.61, 1.01)
+[controller_server-2] [INFO] [1796677102.166360230] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677102.886203416] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677102.886433160] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.28, 1.17) to (-0.44, 0.91)
+[controller_server-2] [INFO] [1796677103.166365756] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677104.166339415] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677104.296117010] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677104.296232504] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.32, 1.14) to (-0.65, 0.93)
+[controller_server-2] [INFO] [1796677105.216350289] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677105.816131659] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677105.816247232] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.35, 1.12) to (-0.67, 0.88)
+[controller_server-2] [INFO] [1796677106.266493586] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677107.076504358] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677107.076903479] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.39, 1.09) to (-0.68, 1.07)
+[controller_server-2] [INFO] [1796677107.266347161] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677108.316353649] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677108.546170810] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677108.546399333] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.42, 1.07) to (-0.72, 1.07)
+[controller_server-2] [INFO] [1796677109.316347236] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677109.746143222] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677109.746319444] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.45, 1.06) to (-0.82, 0.90)
+[controller_server-2] [INFO] [1796677110.366341947] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677111.336238431] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677111.336471946] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.50, 1.06) to (-0.69, 0.82)
+[controller_server-2] [INFO] [1796677111.366373401] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677112.416346825] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [ERROR] [1796677112.557376003] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-5] [INFO] [1796677112.557692315] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677112.557958361] [puppypi_1.bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1796677112.566367492] [puppypi_1.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1796677112.566467660] [puppypi_1.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677115.142139223] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677115.142231458] [puppypi_1.behavior_server]: Turning 0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677117.442546635] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677120.670638871] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.54, 1.01) to (-0.80, 0.71)
+[controller_server-2] [INFO] [1796677120.671539237] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1796677121.721676551] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677121.941053948] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677121.941169008] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.57, 0.98) to (-0.84, 0.69)
+[controller_server-2] [INFO] [1796677122.771673516] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677123.311032254] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677123.311150250] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.60, 0.95) to (-0.86, 0.65)
+[controller_server-2] [INFO] [1796677123.771666698] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [WARN] [1796677123.883176048] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 120.0000 Hz.
+[bt_navigator-5] [INFO] [1796677124.691121060] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677124.691217574] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.64, 0.91) to (-0.90, 0.61)
+[controller_server-2] [INFO] [1796677124.783336864] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677125.833338322] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677126.061003484] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677126.061082116] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.67, 0.88) to (-0.94, 0.58)
+[controller_server-2] [INFO] [1796677126.833354657] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677127.883308005] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677127.931049993] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677127.931193476] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.72, 0.82) to (-1.00, 0.73)
+[controller_server-2] [INFO] [1796677128.883342912] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677129.371029762] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677129.371163282] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.74, 0.80) to (-1.03, 0.71)
+[controller_server-2] [INFO] [1796677129.933246356] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [WARN] [1796677130.074434938] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 120.0000 Hz.
+[bt_navigator-5] [INFO] [1796677130.790996452] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677130.791072601] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.76, 0.78) to (-1.06, 0.74)
+[controller_server-2] [INFO] [1796677130.924541658] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677131.974542288] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677132.574575539] [puppypi_1.controller_server]: Reached the goal!
+[bt_navigator-5] [INFO] [1796677132.600861990] [puppypi_1.bt_navigator]: Goal succeeded
+[bt_navigator-5] [INFO] [1796677132.685409347] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.78, 0.79) to (-1.07, 0.83)
+[controller_server-2] [INFO] [1796677132.707094945] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-5] [INFO] [1796677133.215953346] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677133.216073192] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.78, 0.79) to (-1.08, 0.85)
+[controller_server-2] [INFO] [1796677133.757339103] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [ERROR] [1796677134.355929952] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-5] [INFO] [1796677134.356076497] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677134.356170480] [puppypi_1.bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1796677134.357384003] [puppypi_1.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1796677134.357451099] [puppypi_1.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677137.185197878] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677137.185285717] [puppypi_1.behavior_server]: Turning 0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677139.085479335] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796677143.366299381] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677143.366394805] [puppypi_1.behavior_server]: Turning -0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677145.566591561] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677149.209523201] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.78, 0.81) to (-1.18, 0.79)
+[planner_server-3] [WARN] [1796677149.210164473] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.78, 0.81) to (-1.18, 0.79): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677149.210198284] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677149.230117152] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677149.250872923] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.78, 0.81) to (-1.18, 0.79): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677149.250913628] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677149.269887259] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677149.270056175] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677150.039961534] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677150.040200116] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.78, 0.81) to (-1.03, 0.65)
+[planner_server-3] [WARN] [1796677150.250613143] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.78, 0.81) to (-1.18, 0.79): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677150.250643794] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677150.270061655] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677151.250758478] [puppypi_1.planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.7273 Hz
+[controller_server-2] [INFO] [1796677151.270090158] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [WARN] [1796677151.431252835] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 60.0000 Hz.
+[bt_navigator-5] [INFO] [1796677151.450085276] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677151.450169602] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.78, 0.81) to (-1.03, 0.64)
+[controller_server-2] [WARN] [1796677151.692479365] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 60.0000 Hz.
+[controller_server-2] [WARN] [1796677152.114195934] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 60.0000 Hz.
+[controller_server-2] [INFO] [1796677152.314306238] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [WARN] [1796677152.575265921] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 120.0000 Hz.
+[controller_server-2] [WARN] [1796677152.775863486] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 120.0000 Hz.
+[bt_navigator-5] [INFO] [1796677152.900053923] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677152.900355629] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.78, 0.79) to (-0.97, 0.56)
+[controller_server-2] [WARN] [1796677153.339095395] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 120.0000 Hz.
+[controller_server-2] [INFO] [1796677153.339124156] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [WARN] [1796677153.789986420] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 60.0000 Hz.
+[bt_navigator-5] [INFO] [1796677154.049898725] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677154.049972468] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.78, 0.79) to (-1.09, 0.53)
+[controller_server-2] [WARN] [1796677154.170839203] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 60.0000 Hz.
+[planner_server-3] [WARN] [1796677154.330146510] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.78, 0.78) to (-1.09, 0.53): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677154.330185301] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677154.349909257] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677155.250647906] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.79, 0.77) to (-1.09, 0.53): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677155.250687709] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677155.270940930] [puppypi_1.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1796677155.270991246] [puppypi_1.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677155.271282784] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677155.271365771] [puppypi_1.behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [ERROR] [1796677156.469937586] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for spin in node halt!
+[bt_navigator-5] [INFO] [1796677156.470034421] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677156.470092536] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [INFO] [1796677156.471454419] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677156.471505263] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677160.584747293] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677160.584822741] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677161.984917896] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677161.984988067] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677161.985516675] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677161.985579062] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677163.085684807] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677163.085781884] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677163.086566290] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677163.086619320] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677164.286670889] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677164.286735338] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677164.287169481] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677164.287230435] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677165.887348246] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677165.887411766] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677165.887883175] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677165.887942391] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677167.488033320] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677167.488138785] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677167.488987071] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677167.489054248] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677168.689190417] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677168.689278884] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677168.689700037] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677168.689784690] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677169.989882463] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677169.989957360] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677169.991032783] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677169.991090145] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677171.991175394] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677171.991281471] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677171.991960654] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677171.992025856] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677173.692133050] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677173.692216029] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677173.693135492] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677173.693200575] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677175.193399085] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677175.193492301] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677175.194367174] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677175.194438136] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677176.894541929] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677176.894680288] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677176.895492780] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677176.895647655] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677178.395769582] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677178.395839004] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677178.396186526] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677178.396250409] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677179.696352766] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677179.696527683] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677179.697083854] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677179.697145197] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677180.997224094] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677180.997303556] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677180.997635292] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677180.997710410] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677182.297817301] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677182.297939235] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677182.299340067] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.79, 0.77) to (-1.10, 0.51)
+[planner_server-3] [WARN] [1796677182.300515356] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.79, 0.77) to (-1.10, 0.51): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677182.300599444] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677182.320472062] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677183.251521933] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.79, 0.77) to (-1.10, 0.51): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677183.251573970] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677183.269943944] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677183.270285090] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677183.419709110] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677183.419832440] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.79, 0.77) to (-1.08, 0.69)
+[planner_server-3] [WARN] [1796677184.251227931] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.79, 0.77) to (-1.10, 0.51): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677184.251284811] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677184.269755892] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677185.250384624] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.79, 0.77) to (-1.08, 0.69): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677185.250427875] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO] [1796677185.270248317] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677185.270486354] [puppypi_1.behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [INFO] [1796677185.699625200] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677185.699768518] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.79, 0.76) to (-1.07, 0.66)
+[bt_navigator-5] [INFO] [1796677187.089621712] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677187.089710377] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.78, 0.75) to (-1.02, 0.56)
+[bt_navigator-5] [INFO] [1796677188.579637161] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677188.579720621] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.77, 0.75) to (-0.92, 0.48)
+[bt_navigator-5] [ERROR] [1796677190.049773288] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for spin in node halt!
+[bt_navigator-5] [INFO] [1796677190.049904875] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677190.050005277] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [ERROR] [1796677190.070619388] [puppypi_1.behavior_server]: Received a preemption request for spin, however feature is currently not implemented. Aborting and stopping.
+[behavior_server-4] [INFO] [1796677190.070705949] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677190.070773693] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677190.070808569] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677191.270887297] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677191.270937681] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677191.274537731] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677191.274620782] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677192.274697072] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677192.274760842] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677192.275567789] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677192.275622938] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677193.475721535] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677193.475850055] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677193.477131449] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677193.477232720] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677195.177375712] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677195.177615575] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677195.179579501] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677195.179734330] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677196.479853243] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677196.479942316] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677196.480972253] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.80, 0.75) to (-1.09, 0.74)
+[controller_server-2] [INFO] [1796677196.501660039] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1796677197.551783167] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677197.841449180] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677197.841603375] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.81, 0.76) to (-1.08, 0.88)
+[controller_server-2] [INFO] [1796677198.551792798] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677199.201818584] [puppypi_1.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1796677199.201957045] [puppypi_1.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677199.202338330] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677199.202558261] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [INFO] [1796677202.896123937] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677202.896267321] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677204.296394487] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677204.296586831] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677204.298504103] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677204.298687229] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677205.698834372] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677205.699026564] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677205.701586486] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677205.701681584] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677207.201768503] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677207.201842154] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677207.202507099] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677207.202576796] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677208.703348582] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677208.703427209] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677208.704195660] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677208.704265923] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677210.304349041] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677210.304390460] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677210.305184812] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677210.305242955] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677211.705340724] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677211.705412203] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677211.706082431] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677211.706188109] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677213.406297063] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677213.406384486] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677213.407087010] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677213.407149797] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677214.907224709] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677214.907275286] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677214.907820001] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677214.907881904] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677215.907965740] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677215.908028113] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677215.908851463] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677215.908928455] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677217.209025645] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677217.209109640] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677217.209750514] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677217.209807047] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677218.809919204] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677218.810064963] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677218.811831642] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677218.811900730] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677220.212530281] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677220.212676990] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677220.213991043] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677220.214064390] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677221.814173658] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677221.814270209] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677221.814852724] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677221.814921475] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677223.715151716] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677223.715240188] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677223.716268236] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677223.716357314] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677224.616496264] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677224.616707347] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677224.618981107] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.81, 0.75) to (-1.11, 0.75)
+[controller_server-2] [INFO] [1796677224.639743321] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1796677225.689900239] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677225.999494625] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677225.999608935] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.81, 0.77) to (-1.08, 0.90)
+[controller_server-2] [INFO] [1796677226.739907839] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677227.309515110] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677227.309703915] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.81, 0.78) to (-1.19, 0.90)
+[controller_server-2] [INFO] [1796677227.739898051] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677228.689955868] [puppypi_1.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1796677228.690022417] [puppypi_1.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677228.690241035] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677228.690387811] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [INFO] [1796677228.691724259] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677228.691817405] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677230.791965964] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677230.792066435] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677230.792628892] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677230.792689639] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677232.292775418] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677232.292851797] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677232.293625627] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677232.293662486] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677233.893763124] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677233.893926022] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677233.895453955] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677233.895571657] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677235.695682837] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677235.695767158] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677235.696371769] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677235.696433564] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677236.996526370] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677236.996610297] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677236.997705799] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677236.997781478] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677238.597908408] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677238.598149083] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677238.599423559] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677238.599612752] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677239.699751196] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677239.699849537] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677239.700376675] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677239.700445638] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677240.900608674] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677240.900731655] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677240.901628429] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677240.901720279] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677242.601828730] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677242.601885607] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677242.602728152] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677242.602784792] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677243.702871573] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677243.702975236] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677243.703725645] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677243.703807180] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677245.103896707] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677245.103970930] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677245.104319533] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677245.104391770] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677246.504481753] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677246.504545080] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677246.505021468] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677246.505108686] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677248.305288069] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677248.305446963] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677248.307417299] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677248.307515826] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677249.407610467] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677249.407713474] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677249.408970649] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.81, 0.76) to (-1.10, 0.85)
+[controller_server-2] [INFO] [1796677249.429741938] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1796677250.479945837] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677250.909389006] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677250.909555200] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.81, 0.78) to (-1.20, 0.86)
+[controller_server-2] [WARN] [1796677251.150764854] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 120.0000 Hz.
+[controller_server-2] [INFO] [1796677251.500880629] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [WARN] [1796677251.651486528] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 120.0000 Hz.
+[controller_server-2] [INFO] [1796677252.551580504] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677252.889388019] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677252.889522978] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.83, 0.80) to (-1.12, 0.83)
+[controller_server-2] [INFO] [1796677253.551566584] [puppypi_1.controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1796677254.251575992] [puppypi_1.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1796677254.251619923] [puppypi_1.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677254.251718667] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677254.251769534] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [INFO] [1796677254.252443495] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677254.252505143] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677256.052599891] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677256.052671328] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677256.053478830] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677256.053529975] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677257.153609205] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677257.153685056] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677257.154476360] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677257.154529942] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677258.154613260] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677258.154715259] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677258.155672737] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.86, 0.80) to (-1.07, 0.58)
+[controller_server-2] [INFO] [1796677258.176052276] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1796677259.226165319] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677259.316022139] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677259.316095291] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.87, 0.80) to (-1.03, 0.55)
+[controller_server-2] [WARN] [1796677259.907649701] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 120.0000 Hz.
+[controller_server-2] [INFO] [1796677260.257769811] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [ERROR] [1796677260.636096493] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-5] [INFO] [1796677260.636213158] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677260.636303674] [puppypi_1.bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1796677260.657793424] [puppypi_1.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1796677260.657836468] [puppypi_1.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677263.356338375] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677263.356408011] [puppypi_1.behavior_server]: Turning -0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677265.656573047] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677268.695583906] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.87, 0.80) to (-1.23, 0.63)
+[planner_server-3] [WARN] [1796677268.697078681] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.87, 0.80) to (-1.23, 0.63): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677268.697197298] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677268.716165635] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677269.257032906] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.87, 0.80) to (-1.23, 0.63): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677269.257069124] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677269.276245253] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677269.276622442] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677270.216025926] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677270.216132235] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.87, 0.80) to (-1.23, 0.63)
+[planner_server-3] [WARN] [1796677270.257515535] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.87, 0.80) to (-1.23, 0.63): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677270.257576783] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677270.276143696] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677271.256839448] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.87, 0.80) to (-1.23, 0.63): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677271.256893289] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO] [1796677271.276563195] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677271.276670659] [puppypi_1.behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [INFO] [1796677271.345883138] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677271.346014358] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.87, 0.80) to (-1.23, 0.63)
+[bt_navigator-5] [ERROR] [1796677272.646192737] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for spin in node halt!
+[bt_navigator-5] [INFO] [1796677272.646335915] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677272.646449380] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [INFO] [1796677272.676769899] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677272.676902927] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677275.299513298] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677275.299599867] [puppypi_1.behavior_server]: Turning -0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677277.499775686] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677280.805074211] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.88, 0.80) to (-1.25, 0.64)
+[planner_server-3] [WARN] [1796677280.805829304] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.88, 0.80) to (-1.25, 0.64): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677280.805878990] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677280.825542796] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677281.256293308] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.88, 0.80) to (-1.25, 0.64): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677281.256336772] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677281.275489581] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677281.275682058] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677282.256923852] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.88, 0.80) to (-1.25, 0.64): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677282.257051228] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677282.275559869] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677282.305468641] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677282.305642593] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.88, 0.80) to (-1.25, 0.64)
+[planner_server-3] [WARN] [1796677283.256194422] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.88, 0.80) to (-1.25, 0.64): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677283.256234671] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO] [1796677283.275652339] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677283.275741800] [puppypi_1.behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [INFO] [1796677283.815419162] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677283.815789784] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.87, 0.80) to (-1.20, 0.58)
+[behavior_server-4] [INFO] [1796677284.875828660] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677284.875893198] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677284.875987369] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677284.876056095] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [INFO] [1796677288.102203146] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677288.102378377] [puppypi_1.behavior_server]: Turning -0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677290.502585988] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796677293.323166899] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677293.323244262] [puppypi_1.behavior_server]: Turning 0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677295.523389093] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677298.929903063] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.87, 0.78) to (-1.09, 0.45)
+[planner_server-3] [WARN] [1796677298.930726427] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.87, 0.78) to (-1.09, 0.45): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677298.930787099] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677298.950543455] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677299.251479511] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.87, 0.78) to (-1.09, 0.45): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677299.251523325] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677299.270278788] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677299.270663757] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677300.251252810] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.87, 0.78) to (-1.09, 0.45): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677300.251290412] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677300.270298970] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677300.350290059] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677300.350447217] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.87, 0.78) to (-1.14, 0.65)
+[planner_server-3] [WARN] [1796677301.251051744] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.87, 0.78) to (-1.09, 0.45): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677301.251112985] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO] [1796677301.271059630] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677301.271291692] [puppypi_1.behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [INFO] [1796677302.030181747] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677302.030404560] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.86, 0.78) to (-1.10, 0.60)
+[bt_navigator-5] [INFO] [1796677303.850168565] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677303.850336671] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.85, 0.77) to (-0.97, 0.50)
+[bt_navigator-5] [ERROR] [1796677305.050470610] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for spin in node halt!
+[bt_navigator-5] [INFO] [1796677305.050726822] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677305.050996188] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [ERROR] [1796677305.071399968] [puppypi_1.behavior_server]: Received a preemption request for spin, however feature is currently not implemented. Aborting and stopping.
+[behavior_server-4] [INFO] [1796677305.071537803] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677305.071621696] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677305.071670496] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677306.371755115] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677306.371806534] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677306.372585486] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677306.372636859] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677307.872724198] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677307.872789488] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677307.873311555] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677307.873375110] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677308.873464400] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677308.873531592] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677308.873959936] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677308.874021920] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677310.674117428] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677310.674202461] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677310.674722537] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677310.674800132] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677311.774887745] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677311.774972785] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677311.775748644] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.88, 0.79) to (-1.18, 0.85)
+[controller_server-2] [INFO] [1796677311.796337838] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [WARN] [1796677311.956946972] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 120.0000 Hz.
+[controller_server-2] [INFO] [1796677312.857058736] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677312.876342821] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677312.876652765] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.89, 0.80) to (-1.29, 0.80)
+[controller_server-2] [WARN] [1796677313.788316675] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 60.0000 Hz.
+[planner_server-3] [WARN] [1796677313.826498131] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.89, 0.80) to (-1.29, 0.80): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677313.826552073] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677313.846144751] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677314.256646835] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.89, 0.81) to (-1.29, 0.80): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677314.256685066] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677314.288418086] [puppypi_1.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1796677314.288456482] [puppypi_1.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1796677314.288705609] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677314.288870238] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677315.056142371] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677315.056255761] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.89, 0.81) to (-1.19, 0.78)
+[planner_server-3] [WARN] [1796677315.249659489] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.89, 0.81) to (-1.29, 0.80): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677315.249704512] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677315.266100282] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677316.256698178] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.89, 0.81) to (-1.19, 0.78): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677316.256744460] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO] [1796677316.276345515] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677316.276420410] [puppypi_1.behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [ERROR] [1796677316.476144630] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for spin in node halt!
+[bt_navigator-5] [INFO] [1796677316.476375145] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677316.476498490] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [INFO] [1796677316.476508018] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677316.476581463] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677316.478254817] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677316.478378207] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677317.978471809] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677317.978542160] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677317.979196138] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677317.979240489] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677319.379329321] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677319.379416379] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677319.380197744] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677319.380264222] [puppypi_1.behavior_server]: Turning 0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677320.880385088] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677320.880466567] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677320.881136038] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.90, 0.78) to (-1.01, 0.50)
+[controller_server-2] [INFO] [1796677320.901993300] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [WARN] [1796677321.343538277] [puppypi_1.controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 60.0000 Hz.
+[bt_navigator-5] [ERROR] [1796677321.741561505] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-5] [INFO] [1796677321.741678735] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677321.741772046] [puppypi_1.bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1796677321.743654223] [puppypi_1.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1796677321.743707023] [puppypi_1.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677324.579039860] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677324.579112717] [puppypi_1.behavior_server]: Turning -0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677326.879357108] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796677330.050026397] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677330.050096856] [puppypi_1.behavior_server]: Turning 0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677332.250294288] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677335.369476963] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.90, 0.77) to (-1.11, 0.43)
+[planner_server-3] [WARN] [1796677335.370228561] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.90, 0.77) to (-1.11, 0.43): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677335.370283052] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677335.390091017] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677336.251078434] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.90, 0.77) to (-1.11, 0.43): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677336.251117012] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677336.269906659] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677336.270090291] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677336.749884893] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677336.750099375] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.90, 0.77) to (-1.16, 0.63)
+[planner_server-3] [WARN] [1796677337.250792041] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.90, 0.77) to (-1.11, 0.43): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677337.250828300] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677337.269914517] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677338.059818112] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677338.059910873] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.90, 0.77) to (-1.16, 0.63)
+[planner_server-3] [WARN] [1796677338.250731621] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.90, 0.77) to (-1.16, 0.63): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677338.250778831] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO] [1796677338.269993222] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677338.270054520] [puppypi_1.behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [INFO] [1796677339.479743730] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677339.479871959] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.89, 0.76) to (-1.10, 0.55)
+[behavior_server-4] [INFO] [1796677341.370168297] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677341.370354470] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677341.370774058] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677341.370987322] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [INFO] [1796677341.374655888] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677341.374803940] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677342.374913296] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677342.375068730] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677342.376224654] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677342.376289603] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677343.676350501] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677343.676450665] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677343.677227244] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677343.677291477] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677345.177357931] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677345.177485639] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677345.179084896] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677345.179179213] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677346.679261392] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677346.679307397] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677346.679817367] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677346.679888823] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677348.679981758] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677348.680057707] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677352.470786021] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677352.470869036] [puppypi_1.behavior_server]: Turning 0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677354.571039679] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796677357.640620757] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677357.640704050] [puppypi_1.behavior_server]: Turning -0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677359.940887345] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677363.036497492] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.90, 0.81) to (-1.30, 0.76)
+[planner_server-3] [WARN] [1796677363.037172206] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.90, 0.81) to (-1.30, 0.76): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677363.037221363] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677363.057166110] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677363.257934094] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.90, 0.81) to (-1.30, 0.76): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677363.257968411] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677363.276923954] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677363.277124864] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677364.257979888] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.90, 0.81) to (-1.30, 0.76): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677364.258042395] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677364.276951949] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677365.106842646] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677365.106930453] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.90, 0.81) to (-1.14, 0.63)
+[planner_server-3] [WARN] [1796677365.257682590] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.90, 0.81) to (-1.30, 0.76): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677365.257727182] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO] [1796677365.277048651] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677365.277106116] [puppypi_1.behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [INFO] [1796677366.536738437] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677366.536890667] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.80) to (-1.10, 0.57)
+[bt_navigator-5] [INFO] [1796677368.196761078] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677368.196929049] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.90, 0.79) to (-0.99, 0.51)
+[bt_navigator-5] [ERROR] [1796677368.976996141] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for spin in node halt!
+[behavior_server-4] [INFO] [1796677368.977223579] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677368.977425215] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677368.977364254] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677368.977670148] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [INFO] [1796677372.125739924] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677372.125813292] [puppypi_1.behavior_server]: Turning -0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677374.125988826] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677377.538120943] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.80) to (-1.25, 0.59)
+[planner_server-3] [WARN] [1796677377.539019815] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.80) to (-1.25, 0.59): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677377.539084756] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677377.558576739] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677378.259289653] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.80) to (-1.25, 0.59): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677378.259343942] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677378.278786115] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677378.279051868] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [ERROR] [1796677378.558549697] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for compute_path_to_pose in node halt!
+[bt_navigator-5] [INFO] [1796677378.558646751] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677378.558711363] [puppypi_1.bt_navigator]: Goal canceled
+[planner_server-3] [INFO] [1796677379.249663564] [puppypi_1.planner_server]: Goal was canceled. Canceling planning action.
+[planner_server-3] [INFO] [1796677379.249712790] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677381.048789768] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.80) to (-1.25, 0.59)
+[planner_server-3] [WARN] [1796677381.049507809] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.80) to (-1.25, 0.59): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677381.049555771] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677381.069271757] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677381.250042622] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.80) to (-1.25, 0.59): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677381.250094202] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677381.269145740] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677381.269376794] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677382.250471835] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.80) to (-1.25, 0.59): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677382.250571766] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677382.269184906] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [ERROR] [1796677382.679356902] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for compute_path_to_pose in node halt!
+[bt_navigator-5] [INFO] [1796677382.679522709] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677382.679635216] [puppypi_1.bt_navigator]: Goal canceled
+[planner_server-3] [INFO] [1796677383.249793079] [puppypi_1.planner_server]: Goal was canceled. Canceling planning action.
+[planner_server-3] [INFO] [1796677383.249843562] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677385.341995075] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.80) to (-1.25, 0.59)
+[planner_server-3] [WARN] [1796677385.342862567] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.80) to (-1.25, 0.59): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677385.342909235] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677385.362386800] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677386.253043554] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.80) to (-1.25, 0.59): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677386.253096293] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677386.272388034] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677386.272594777] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677386.892332914] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677386.892422977] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.80) to (-1.25, 0.59)
+[planner_server-3] [WARN] [1796677387.253289034] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.80) to (-1.25, 0.59): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677387.253340778] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677387.272452170] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677388.132389622] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677388.132538300] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.80) to (-1.25, 0.59)
+[planner_server-3] [WARN] [1796677388.253074406] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.80) to (-1.25, 0.59): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677388.253108840] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO] [1796677388.272601239] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677388.272668831] [puppypi_1.behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [INFO] [1796677389.382262544] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677389.382374827] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.79) to (-1.17, 0.49)
+[bt_navigator-5] [INFO] [1796677391.292241296] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677391.292378385] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.89, 0.79) to (-1.08, 0.56)
+[bt_navigator-5] [ERROR] [1796677392.542401013] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for spin in node halt!
+[bt_navigator-5] [INFO] [1796677392.542509379] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677392.542573371] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [ERROR] [1796677392.572762095] [puppypi_1.behavior_server]: Received a preemption request for spin, however feature is currently not implemented. Aborting and stopping.
+[behavior_server-4] [INFO] [1796677392.572893002] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677392.572978237] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677392.573023004] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677393.773115438] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677393.773218809] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677393.773961150] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677393.774024236] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677395.074148781] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677395.074212079] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677395.074592424] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677395.074656176] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677396.474738953] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677396.474810334] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677396.475420210] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677396.475488427] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677397.875581166] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677397.875686584] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677397.876652826] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.81) to (-1.21, 0.78)
+[planner_server-3] [WARN] [1796677397.877393192] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.81) to (-1.21, 0.78): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677397.877439317] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677397.897039466] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677398.257620993] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.81) to (-1.21, 0.78): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677398.257652427] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677398.277358770] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677398.277879836] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677399.057011107] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677399.057116031] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.81) to (-1.26, 0.62)
+[planner_server-3] [WARN] [1796677399.258884723] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.81) to (-1.21, 0.78): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677399.258941367] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677399.277181772] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677400.258041733] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.81) to (-1.26, 0.62): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677400.258108951] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO] [1796677400.277408929] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677400.277517115] [puppypi_1.behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [ERROR] [1796677400.307033045] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for spin in node halt!
+[bt_navigator-5] [INFO] [1796677400.307231269] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677400.307408670] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [INFO] [1796677400.377623068] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677400.377729411] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677403.245877166] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677403.245957710] [puppypi_1.behavior_server]: Turning 0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677405.246141202] [puppypi_1.behavior_server]: spin completed successfully
+[behavior_server-4] [INFO] [1796677408.941116620] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677408.941222484] [puppypi_1.behavior_server]: Turning -0.45 for spin behavior.
+[behavior_server-4] [INFO] [1796677411.141581890] [puppypi_1.behavior_server]: spin completed successfully
+[bt_navigator-5] [INFO] [1796677414.810616286] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.81) to (-1.26, 0.61)
+[planner_server-3] [WARN] [1796677414.811342787] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.81) to (-1.26, 0.61): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677414.811387723] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677414.831205620] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677415.252045999] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.81) to (-1.26, 0.61): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677415.252115012] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677415.271119489] [puppypi_1.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO] [1796677415.271374819] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677415.970997562] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677415.971156779] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.81) to (-1.06, 0.55)
+[planner_server-3] [WARN] [1796677416.252279168] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.91, 0.81) to (-1.26, 0.61): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677416.252358063] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677416.271191357] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN] [1796677417.252108827] [puppypi_1.planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.5532 Hz
+[controller_server-2] [INFO] [1796677417.271197619] [puppypi_1.controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-5] [INFO] [1796677417.671014602] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677417.671174165] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.91, 0.81) to (-1.05, 0.54)
+[controller_server-2] [INFO] [1796677418.321353449] [puppypi_1.controller_server]: Passing new path to controller.
+[bt_navigator-5] [INFO] [1796677418.681166096] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677418.681322088] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.90, 0.80) to (-1.20, 0.52)
+[planner_server-3] [WARN] [1796677419.301411603] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.90, 0.80) to (-1.20, 0.52): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677419.301465834] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO] [1796677419.321074335] [puppypi_1.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796677420.231021249] [puppypi_1.bt_navigator]: Received goal preemption request
+[bt_navigator-5] [INFO] [1796677420.231145682] [puppypi_1.bt_navigator]: Begin navigating from current location (-0.89, 0.80) to (-1.13, 0.61)
+[planner_server-3] [WARN] [1796677420.251722320] [puppypi_1.planner_server]: GridBased plugin failed to plan from (-0.89, 0.80) to (-1.20, 0.52): "Failed to create plan with tolerance of: 0.200000"
+[planner_server-3] [WARN] [1796677420.251761463] [puppypi_1.planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1796677420.271340401] [puppypi_1.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1796677420.271371568] [puppypi_1.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677420.271598853] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677420.271665916] [puppypi_1.behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [ERROR] [1796677422.200998901] [puppypi_1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for spin in node halt!
+[bt_navigator-5] [INFO] [1796677422.201176434] [puppypi_1.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796677422.201297539] [puppypi_1.bt_navigator]: Goal canceled
+[behavior_server-4] [INFO] [1796677422.203171067] [puppypi_1.behavior_server]: Running backup
+[behavior_server-4] [INFO] [1796677422.271751423] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677422.271809443] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677423.303325004] [puppypi_1.behavior_server]: Canceling backup
+[behavior_server-4] [INFO] [1796677423.303382708] [puppypi_1.behavior_server]: [backup] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677423.303927968] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677423.303982578] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677425.004066939] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677425.004110754] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677425.004752392] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677425.004816370] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677426.004901232] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677426.004967197] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677426.005368314] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677426.005440715] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677427.405538301] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677427.405600441] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO] [1796677427.405952107] [puppypi_1.behavior_server]: Running spin
+[behavior_server-4] [INFO] [1796677427.406013581] [puppypi_1.behavior_server]: Turning -0.79 for spin behavior.
+[behavior_server-4] [INFO] [1796677428.506098822] [puppypi_1.behavior_server]: Canceling spin
+[behavior_server-4] [INFO] [1796677428.506167644] [puppypi_1.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[lifecycle_manager-6] [INFO] [1796677428.616239233] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-4] [INFO] [1796677428.616241452] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-4] [INFO] [1796677428.616293816] [puppypi_1.behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[planner_server-3] [INFO] [1796677428.616244904] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-3] [INFO] [1796677428.616293455] [puppypi_1.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[lifecycle_manager-6] [INFO] [1796677428.616309065] [puppypi_1.lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-6] [INFO] [1796677428.616358188] [puppypi_1.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[controller_server-2] [INFO] [1796677428.616253642] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-2] [INFO] [1796677428.616299129] [puppypi_1.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-2] [INFO] [1796677428.616386203] [puppypi_1.controller_server]: Deactivating
+[map_server-1] [INFO] [1796677428.616277846] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1796677428.616360464] [puppypi_1.map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[controller_server-2] [INFO] [1796677428.616409245] [puppypi_1.controller_server]: Deactivating controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-2] [INFO] [1796677428.616432632] [puppypi_1.controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-2] [INFO] [1796677428.616469821] [puppypi_1.local_costmap.local_costmap]: Deactivating
+[behavior_server-4] [INFO] [1796677428.616385230] [puppypi_1.behavior_server]: Deactivating
+[behavior_server-4] [INFO] [1796677428.616419625] [puppypi_1.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[planner_server-3] [INFO] [1796677428.616385124] [puppypi_1.planner_server]: Deactivating
+[planner_server-3] [INFO] [1796677428.616434550] [puppypi_1.global_costmap.global_costmap]: Deactivating
+[map_server-1] [INFO] [1796677428.616421290] [puppypi_1.map_server]: Deactivating
+[map_server-1] [INFO] [1796677428.616449224] [puppypi_1.map_server]: Destroying bond (map_server) to lifecycle manager.
+[bt_navigator-5] [INFO] [1796677428.616582365] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-5] [INFO] [1796677428.616628322] [puppypi_1.bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-5] [INFO] [1796677428.616694655] [puppypi_1.bt_navigator]: Deactivating
+[bt_navigator-5] [INFO] [1796677428.616731789] [puppypi_1.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[behavior_server-4] [INFO] [1796677428.626671818] [puppypi_1.behavior_server]: Cleaning up
+[map_server-1] [INFO] [1796677428.626676125] [puppypi_1.map_server]: Cleaning up
+[map_server-1] [INFO] [1796677428.626724424] [puppypi_1.map_server]: Destroying bond (map_server) to lifecycle manager.
+[bt_navigator-5] [INFO] [1796677428.626953881] [puppypi_1.bt_navigator]: Cleaning up
+[behavior_server-4] [INFO] [1796677428.627509621] [puppypi_1.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[map_server-1] [INFO] [1796677428.628335746] [puppypi_1.map_server]: Destroying
+[behavior_server-4] [INFO] [1796677428.632391602] [puppypi_1.behavior_server]: Destroying
+[bt_navigator-5] [INFO] [1796677428.652656017] [puppypi_1.bt_navigator]: Completed Cleaning up
+[bt_navigator-5] [INFO] [1796677428.652690546] [puppypi_1.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-5] [INFO] [1796677428.655110333] [puppypi_1.bt_navigator]: Destroying
+[lifecycle_manager-6] [INFO] [1796677428.673402963] [puppypi_1.lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [map_server-1]: process has finished cleanly [pid 677897]
+[controller_server-2] [INFO] [1796677428.745477014] [puppypi_1.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [behavior_server-4]: process has finished cleanly [pid 677900]
+[controller_server-2] [INFO] [1796677428.755849002] [puppypi_1.controller_server]: Cleaning up
+[controller_server-2] [INFO] [1796677428.755902829] [puppypi_1.controller_server]: Cleaning up controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-2] [INFO] [1796677428.755931132] [puppypi_1.controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-2] [INFO] [1796677428.756062655] [puppypi_1.local_costmap.local_costmap]: Cleaning up
+[INFO] [bt_navigator-5]: process has finished cleanly [pid 677901]
+[controller_server-2] [INFO] [1796677428.764125807] [puppypi_1.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-2] [INFO] [1796677428.766313898] [puppypi_1.local_costmap.local_costmap]: Destroying
+[controller_server-2] [INFO] [1796677428.767833324] [puppypi_1.controller_server]: Destroying
+[INFO] [lifecycle_manager-6]: process has finished cleanly [pid 677902]
+[INFO] [controller_server-2]: process has finished cleanly [pid 677898]
+[planner_server-3] [INFO] [1796677429.249418542] [puppypi_1.planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1796677429.249469835] [puppypi_1.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-3] [INFO] [1796677429.259870208] [puppypi_1.planner_server]: Cleaning up
+[planner_server-3] [INFO] [1796677429.265774775] [puppypi_1.global_costmap.global_costmap]: Cleaning up
+[planner_server-3] [INFO] [1796677429.269154560] [puppypi_1.planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1796677429.269485718] [puppypi_1.planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1796677429.274080546] [puppypi_1.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-3] [INFO] [1796677429.275461589] [puppypi_1.global_costmap.global_costmap]: Destroying
+[planner_server-3] [INFO] [1796677429.279186308] [puppypi_1.planner_server]: Destroying
+[INFO] [planner_server-3]: process has finished cleanly [pid 677899]

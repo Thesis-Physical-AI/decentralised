@@ -1,0 +1,11 @@
+{
+  "mission_id": "E4-amb_which_room-repair-rep2",
+  "status": "needs_clarification",
+  "questions": [
+    "Which specific room should be searched, as there are multiple rooms available in the world (kitchen, living_room)?",
+    "What specific object or target are we searching for within the room?"
+  ],
+  "reasons": [
+    "The mission statement 'Search the room.' is ambiguous because the world contains multiple rooms (kitchen, living_room) and does not specify a target object to search for."
+  ]
+}
