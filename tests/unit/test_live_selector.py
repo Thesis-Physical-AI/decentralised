@@ -27,9 +27,9 @@ def live_executor(robot, perceiver, events=None, **config):
 class Scripted:
     """Plays a list of actions, then hands over to a fallback perceiver (or repeats the last action)."""
 
-    def __init__(self, actions, latency_s=0.0, fallback=None, robot=None, visible=True, near=True):
+    def __init__(self, actions, latency_s=0.0, fallback=None, robot=None, visible=True, near=True, where="center"):
         self.actions, self.latency_s, self.fallback, self.robot = list(actions), latency_s, fallback, robot
-        self.visible, self.near = visible, near
+        self.visible, self.near, self.where = visible, near, where
         self.moving_when_asked = []
 
     def analyze(self, image, questions, entity):
@@ -38,6 +38,7 @@ class Scripted:
         if self.actions:
             action = self.actions.pop(0) if len(self.actions) > 1 or self.fallback else self.actions[0]
             return FrameAnalysis("vlm", self.latency_s, {}, visible=self.visible, near=self.near,
+                                 where=self.where(self.robot) if callable(self.where) else self.where,
                                  action=action, action_scores={action: 0.9},
                                  target=f"scripted {action}")
         analysis = self.fallback.analyze(image, questions, entity)
@@ -242,3 +243,85 @@ def test_find_crate_then_reach_apple_and_stop():
     assert arrived.status == c.SUCCEEDED, arrived.reason
     assert math.hypot(robot.pose.x - 1.5, robot.pose.y) <= 0.6
     assert robot.vx == robot.wz == 0.0
+
+
+def test_arrival_confirmed_by_visible_and_near_even_if_the_still_vote_says_forward():
+    # Live run 20261207-111952: next to the crate the live frame said "arrived", the still frame said
+    # visible=yes near=yes but voted "forward", and the robot kept driving into the crate until blocked.
+    # Now: the first such claim is rejected (could be premature), the second independent one is accepted.
+    robot, events = KinematicRobot(x=1.0), []
+    frames = ["arrived", "forward", "arrived", "forward"]  # live claim, still vote, live claim, still vote
+    result = live_executor(robot, Scripted(frames + ["forward"]), events).execute(
+        step("inspect", {"target": "table"}), "puppypi_1")
+    assert result.status == c.SUCCEEDED, result.reason
+    assert commands(events) == ["forward"]  # one push after the first rejection, none after the second
+    assert sum(e["event"] == "rejected" and "1/2" in e["reason"] for e in events) == 1
+
+
+def test_single_close_still_frame_voting_forward_is_not_an_arrival():
+    robot, events = KinematicRobot(), []
+    executor = live_executor(robot, Scripted(["arrived", "forward"]), events)
+    executor.config.max_queries = 12
+    executor.execute(step("inspect", {"target": "table"}), "puppypi_1")
+    first_claim = next(e for e in events if e["event"] == "rejected" and "still image" in e["reason"])
+    assert "1/2" in first_claim["reason"]  # the first claim alone was not accepted...
+    assert commands(events)[:1] == ["forward"]  # ...so the robot kept approaching
+
+
+def test_off_centre_arrival_turns_to_face_the_target_first():
+    # Live run 20261207-114454: the still image said visible+near but "left"; the robot stopped beside the crate.
+    robot, events = KinematicRobot(x=1.0, yaw=0.6), []
+    side = lambda r: "center" if abs(r.pose.yaw) < 0.2 else ("right" if r.pose.yaw > 0 else "left")
+    perceiver = Scripted(["arrived"], where=side, robot=robot)
+    result = live_executor(robot, perceiver, events).execute(step("inspect", {"target": "table"}), "puppypi_1")
+    assert result.status == c.SUCCEEDED, result.reason
+    assert any(e["event"] == "centre" and e["from"] == "right" for e in events)
+    assert abs(robot.pose.yaw) < 0.2
+
+
+def test_target_never_centred_is_not_an_arrival():
+    robot, events = KinematicRobot(x=1.0), []
+    executor = live_executor(robot, Scripted(["arrived"], where="left"), events)
+    executor.config.max_queries = 12
+    result = executor.execute(step("inspect", {"target": "table"}), "puppypi_1")
+    assert result.status != c.SUCCEEDED
+    assert any("where=left" in e.get("reason", "") for e in events if e["event"] == "rejected")
+
+
+def test_search_turns_toward_the_side_the_target_was_last_seen_on():
+    # Live run 20261207-132531: the last turn was "left" but the apple had slipped off the right edge;
+    # searching left needed ~315 degrees of spinning to find it again, over and over.
+    assert motion_for("search", Pose2D(0, 0, 0), ["left", "forward"], seen_side="right").angle < 0
+    assert motion_for("search", Pose2D(0, 0, 0), ["right"], seen_side="left").angle > 0
+
+
+def test_forward_vote_with_target_off_to_one_side_steers_toward_it():
+    robot, events = KinematicRobot(), []
+    executor = live_executor(robot, Scripted(["forward"], where="right"), events)
+    executor.config.max_queries = 6
+    executor.execute(step("movetowards", {"target": "table"}), "puppypi_1")
+    assert "right" in commands(events) and "forward" not in commands(events)
+    assert any(e["event"] == "steer" and e["from"] == "forward" and e["to"] == "right" for e in events)
+
+
+def test_arrival_still_that_loses_the_target_searches_back_instead_of_walking_blind():
+    # Live run 20261207-133119: a centring turn went past the apple, the still image no longer saw it,
+    # and the robot walked "forward" blind, then spun 270 degrees the wrong way.
+    robot, events = KinematicRobot(x=1.0), []
+
+    class TurnedPast:
+        def __init__(self):
+            self.calls = 0
+
+        def analyze(self, image, questions, entity):
+            self.calls += 1
+            seen = self.calls <= 2  # live frame and first still: arrived, on the left; after the turn it is gone
+            return FrameAnalysis("vlm", 0.0, {}, visible=seen, near=seen, where="left" if seen else "none",
+                                 action="arrived" if seen else "forward", action_scores={})
+
+    executor = live_executor(robot, TurnedPast(), events)
+    executor.config.max_queries = 8
+    executor.execute(step("inspect", {"target": "table"}), "puppypi_1")
+    assert any(e["event"] == "centre" and e["from"] == "left" for e in events)  # turned left, past it
+    moves = [e for e in events if e["event"] == "command"]
+    assert moves and moves[0]["action"] == "search" and moves[0]["angle_deg"] < 0  # so look back right

@@ -34,7 +34,8 @@ class SeesBeyond:
     def analyze(self, image, questions, entity):
         visible = self.robot.odom().x > self.beyond
         return FrameAnalysis("vlm", 0.0, {}, visible=visible, visible_p=float(visible),
-                             action="arrived" if visible else "search", near=visible)
+                             action="arrived" if visible else "search", near=visible,
+                             where="center" if visible else "none")
 
 
 def explorer(robot, perceiver, grid, events):

@@ -62,8 +62,9 @@ def last_seen_side(history):
     return "left"
 
 
-def motion_for(action, pose, history, limits=None):
-    """A bounded navigator command for a validated action."""
+def motion_for(action, pose, history, limits=None, seen_side=None):
+    """A bounded navigator command for a validated action. seen_side ("left"/"right"), when known, is the
+    side of the image the target was last seen on; search turns that way (else toward the last turn)."""
     limits = limits or MotionLimits()
     if action == "forward":
         return Motion("go_to", _ahead(pose, 0.0, limits.step_m))
@@ -71,7 +72,7 @@ def motion_for(action, pose, history, limits=None):
         bearing = limits.veer_rad if action == "left" else -limits.veer_rad
         return Motion("go_to", _ahead(pose, bearing, limits.veer_m))
     if action == "search":
-        sign = 1.0 if last_seen_side(history) == "left" else -1.0
+        sign = 1.0 if (seen_side or last_seen_side(history)) == "left" else -1.0
         return Motion("spin", angle=sign * limits.search_rad)
     if action == "back":
         return Motion("back_up", distance=limits.back_m)

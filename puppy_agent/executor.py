@@ -58,6 +58,7 @@ class ExecutorConfig:
     open_tokens: int = 32  # length cap of each open (worded) answer
     max_decision_age_s: float = 6.0  # discard a decision whose image is older than this when it arrives
     confirm_arrival: bool = True  # "arrived" while moving: stop, and accept only if a still image agrees
+    arrival_centre_turns: int = 2  # turns toward a target the still image sees left/right before judging
     # exploration (autonomous SLAM mode: an occupancy source is given to the executor)
     explore_min_frontier_m: float = 0.3  # ignore frontiers shorter than this
     explore_max_goals: int = 40  # frontier goals per step before giving up (DECISION_LIMIT)
@@ -154,9 +155,13 @@ class StepExecutor:
             return self._approach_visually(entity)
         if self.config.approach == "live":
             return self._approach_live(entity)
-        if entity.approach is None:
+        approach = entity.approach
+        if approach is None:  # an object on furniture is reached from its surface/container's approach pose
+            parent = self.map.get(entity.parent) if entity.parent else None
+            approach = parent.approach if parent is not None and parent.kind != "room" else None
+        if approach is None:
             raise _StepEnded(c.REJECTED, "INVALID_ARGS", f"'{target}' has no approach pose in the semantic map")
-        self._navigate_to(entity.approach)
+        self._navigate_to(approach)
         if not self._look_for(entity).visible:
             raise _StepEnded(c.BLOCKED, "OBJECT_NOT_FOUND", f"arrived at {target} but it is not in view")
         return f"at {target}"
@@ -209,7 +214,9 @@ class StepExecutor:
     def _approach_live(self, entity):
         """Live selector loop on the camera feed: each analysed frame's action is validated and acted on
         while the robot keeps executing its last command."""
-        history, rotation = [], Rotation()
+        history, rotation, seen_side = [], Rotation(), None
+        self._lost_side = None
+        self._close_confirmations = 0  # still frames that agreed "visible and near" while voting otherwise
         self._open_feed(entity, history)
         self._revisit(entity)
         while True:
@@ -227,6 +234,14 @@ class StepExecutor:
                 if action != "search":
                     self._event("rejected", analysis, f"{entity.name} not visible; searching instead of {action}")
                 action = "search"
+            if analysis.visible and analysis.where in ("left", "right"):
+                seen_side = analysis.where
+                if action in ("forward", "search"):
+                    # The model's own "where" answer says the target is off to one side: walking straight
+                    # (or turning on the spot) loses it off that edge of the image. Steer toward it instead.
+                    self.on_event({"step_id": self.step.step_id, "event": "steer", "entity": entity.name,
+                                   "from": action, "to": analysis.where})
+                    action = analysis.where
             if action == "arrived":
                 arrived, why = self._accept_arrival(entity)
                 if arrived:
@@ -234,7 +249,11 @@ class StepExecutor:
                     self._observe("entity_located", entity.name, self.landmarks.observation_value(mark), self._confirmed)
                     return f"at {entity.name} (live selector, {len(history)} decisions)"
                 self._event("rejected", analysis, why)
-                action = "forward"  # not there yet: keep approaching
+                if self._confirmed is not None and not self._confirmed.visible:
+                    # The still image lost it (often after a centring turn went past it): look, don't walk blind.
+                    action, seen_side = "search", self._lost_side or seen_side
+                else:
+                    action = "forward"  # in view but not there yet: keep approaching
                 rotation.reset()
             if action == "search" and searched >= 2 * math.pi:
                 if self.occupancy is None:
@@ -244,7 +263,7 @@ class StepExecutor:
                 history.append("explore")
                 continue
             history.append(action)
-            self._start(motion_for(action, self.robot.odom(), history, self.config.motion), action)
+            self._start(motion_for(action, self.robot.odom(), history, self.config.motion, seen_side), action)
 
     def _search_live(self, target, region):
         """Turn in search_turns increments while the feed is analysed; a frame where the object is visible
@@ -433,7 +452,18 @@ class StepExecutor:
         return False
 
     def _accept_arrival(self, entity):
-        """Deterministic checks before an "arrived" claim ends the step."""
+        """Deterministic checks before an "arrived" claim ends the step.
+
+        The live frame already chose "arrived"; a still image must confirm it: visible, near, and an
+        "arrived" vote. Right next to a large target the still frame's action vote flips between "forward"
+        and "arrived" while visible/near stay yes; requiring the vote every time made the robot keep driving
+        into a target it had already reached (stuck, then PATH_BLOCKED). So a second independent still
+        confirmation of visible and near (after moving on from the first) also accepts the arrival, while
+        a single, possibly premature claim with a "forward" vote is still rejected.
+        Every confirmation must also see the target centred: a still image with it to the left or right
+        first turns the robot toward it (live run 20261207-114454 stopped beside the crate, which was
+        "near" but off to the side and out of view by the end).
+        """
         self.nav.cancel()
         self.robot.set_cmd_vel(0.0, 0.0)
         map_near = self.config.near_source == "map" and entity.position is not None
@@ -442,9 +472,29 @@ class StepExecutor:
         if not self.config.confirm_arrival:
             return True, ""
         analysis = self._still_analysis()
+        self._lost_side = None  # where to look if a centring turn loses the target: back the way it came
+        for _ in range(self.config.arrival_centre_turns):
+            if not (analysis.visible and analysis.where in ("left", "right")):
+                break
+            # Beside the target is not at it: face it, then judge on a fresh still image.
+            angle = direction_bearing(analysis.where, self.config.camera_hfov_rad)
+            self.on_event({"step_id": self.step.step_id, "event": "centre", "entity": entity.name,
+                           "from": analysis.where, "angle_deg": round(math.degrees(angle), 1)})
+            self._spin(angle)
+            self._lost_side = "right" if analysis.where == "left" else "left"
+            analysis = self._still_analysis()
         self._confirmed = Detection(analysis.visible, analysis.visible_p, analysis.source)
-        return (analysis.visible and (map_near or analysis.near) and validate(analysis.action) == "arrived",
-                f"not confirmed on a still image (action={analysis.action}, visible={analysis.visible}, near={analysis.near})")
+        centred = analysis.where == "center"
+        close = analysis.visible and (map_near or analysis.near) and centred
+        if close and validate(analysis.action) == "arrived":
+            return True, ""
+        if close:
+            self._close_confirmations += 1
+            if self._close_confirmations >= 2:
+                return True, ""
+        return (False, f"not confirmed on a still image (action={analysis.action}, visible={analysis.visible}, "
+                       f"near={analysis.near}, where={analysis.where}, "
+                       f"centred visible+near confirmations {self._close_confirmations}/2)")
 
     # -- live feed ---------------------------------------------------------------------------
     def _open_feed(self, entity, history):

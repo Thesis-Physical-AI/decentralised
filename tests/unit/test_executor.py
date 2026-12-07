@@ -114,3 +114,11 @@ def test_result_contract_invariants():
         c.StepResult("M", 0, "S", "r", 1, c.FAILED, reason_code="")
     with pytest.raises(c.ContractError):
         c.StepAssignment.from_dict({"mission_id": "M"})
+
+
+def test_object_on_furniture_is_reached_from_its_surface_approach():
+    executor, robot, perceiver = make([True])
+    result = executor.execute(step("movetowards", {"target": "apple"}), "puppypi_1")
+    assert result.status == c.SUCCEEDED, result.reason
+    assert robot.odom().x == pytest.approx(0.9, abs=0.1)
+    assert perceiver.calls == ["apple"]  # arrival still needs the object itself in view
