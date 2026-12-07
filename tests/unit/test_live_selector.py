@@ -113,7 +113,7 @@ def test_robot_keeps_moving_while_the_model_thinks():
 
 def test_off_menu_answers_are_never_executed():
     robot, events = KinematicRobot(), []
-    perceiver = Scripted(["jump", "turn_left", "forward"], fallback=ground_truth(robot))
+    perceiver = Scripted(["jump", "turn_left", "forward"], fallback=ground_truth(robot), near=False)  # 1.5 m away
     executor = live_executor(robot, perceiver, events)
     result = executor.execute(step("movetowards", {"target": "table"}), "puppypi_1")
     assert result.status == c.SUCCEEDED, result.reason
@@ -156,7 +156,7 @@ def test_target_never_seen_ends_blocked_after_a_full_turn():
 
 def test_decision_cap_bounds_a_model_that_never_arrives():
     robot = KinematicRobot(yaw=math.pi / 2)  # walks along +y, never toward the table
-    executor = live_executor(robot, Scripted(["forward"]))
+    executor = live_executor(robot, Scripted(["forward"], near=False))
     executor.config.max_queries = 10
     result = executor.execute(step("movetowards", {"target": "table"}, timeout_s=600), "puppypi_1")
     assert (result.status, result.reason_code) == (c.FAILED, "DECISION_LIMIT")
@@ -325,3 +325,29 @@ def test_arrival_still_that_loses_the_target_searches_back_instead_of_walking_bl
     assert any(e["event"] == "centre" and e["from"] == "left" for e in events)  # turned left, past it
     moves = [e for e in events if e["event"] == "command"]
     assert moves and moves[0]["action"] == "search" and moves[0]["angle_deg"] < 0  # so look back right
+
+
+
+@pytest.mark.parametrize("near_centre_arrives", [True, False])
+def test_centred_and_near_with_a_forward_vote_is_an_arrival_claim(near_centre_arrives):
+    # E1 vlm_live seed 1: at the apple the model said visible, centred and near for 6 s but kept voting
+    # "forward"; the robot drove into the table, lost the apple, circled and timed out.
+    robot, events = KinematicRobot(x=1.0), []
+    executor = live_executor(robot, Scripted(["forward"]), events, near_centre_arrives=near_centre_arrives)
+    executor.config.max_queries = 12
+    result = executor.execute(step("inspect", {"target": "table"}), "puppypi_1")
+    if near_centre_arrives:
+        assert result.status == c.SUCCEEDED, result.reason  # two still confirmations of centred + near
+        assert any(e["event"] == "arrival_claim" for e in events)
+        assert commands(events).count("forward") <= 1
+    else:
+        assert result.status != c.SUCCEEDED and commands(events).count("forward") >= 3
+
+
+def test_centred_but_not_near_keeps_approaching():
+    robot, events = KinematicRobot(), []
+    executor = live_executor(robot, Scripted(["forward"], near=False), events)
+    executor.config.max_queries = 6
+    executor.execute(step("inspect", {"target": "table"}), "puppypi_1")
+    assert not any(e["event"] == "arrival_claim" for e in events)
+    assert commands(events)[:3] == ["forward", "forward", "forward"]

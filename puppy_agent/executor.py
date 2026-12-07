@@ -58,6 +58,7 @@ class ExecutorConfig:
     open_tokens: int = 32  # length cap of each open (worded) answer
     max_decision_age_s: float = 6.0  # discard a decision whose image is older than this when it arrives
     confirm_arrival: bool = True  # "arrived" while moving: stop, and accept only if a still image agrees
+    near_centre_arrives: bool = True  # live: "visible, centred and near" is an arrival claim, whatever the vote
     arrival_centre_turns: int = 2  # turns toward a target the still image sees left/right before judging
     # exploration (autonomous SLAM mode: an occupancy source is given to the executor)
     explore_min_frontier_m: float = 0.3  # ignore frontiers shorter than this
@@ -242,6 +243,15 @@ class StepExecutor:
                     self.on_event({"step_id": self.step.step_id, "event": "steer", "entity": entity.name,
                                    "from": action, "to": analysis.where})
                     action = analysis.where
+            if (self.config.near_centre_arrives and action == "forward" and analysis.visible
+                    and analysis.where == "center" and analysis.near):
+                # The model's own answers say the target is centred and near, but its action vote still says
+                # "forward": walking on drives into the target's furniture, loses it and starts the robot
+                # circling (E1 vlm_live: 6 s of centred+near "forward" votes at the apple, then a timeout).
+                # Claim arrival; the still-image confirmation below still has to agree.
+                self.on_event({"step_id": self.step.step_id, "event": "arrival_claim", "entity": entity.name,
+                               "from": action})
+                action = "arrived"
             if action == "arrived":
                 arrived, why = self._accept_arrival(entity)
                 if arrived:

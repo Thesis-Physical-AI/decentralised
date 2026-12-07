@@ -72,6 +72,8 @@ def format_event(event):
     elif event["event"] == "answer":
         answer = event.get("direction", event.get("visible", event.get("near")))
         text = f"ask {event['question']:7s} \"{event['phrase']}\" -> {answer}  [{event['detail']}] ({event['latency_s']} s)"
+    elif event["event"] == "arrival_claim":
+        text = f"arrival claim: {event['entity']} centred and near (VLM voted {event['from']}); checking a still image"
     elif event["event"] == "near_check":
         text = f"near?   map distance {event['distance_m']} m -> {event['near']}"
     else:
